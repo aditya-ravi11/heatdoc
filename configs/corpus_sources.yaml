@@ -1,0 +1,310 @@
+# HeatDoc corpus source list.
+#
+# Each entry is downloaded by scripts/fetch_corpus.py into data/raw/<doc_id>.pdf
+# and its provenance is recorded in data/raw/sources.json. URLs live here rather
+# than in code so the corpus can be extended without a code change.
+#
+# Government portals rot. The fetcher verifies that each response is genuinely a
+# PDF and reports anything that fails, so a dead link degrades the corpus rather
+# than corrupting it. To add a document: append an entry and re-run the fetcher.
+#
+# Categories:
+#   imd_bulletin     -- IMD forecasts, outlooks, and heat wave warnings
+#   national_guideline -- NDMA / NIDM national guidance and frameworks
+#   state_hap        -- state and city Heat Action Plans
+#   health_circular  -- health department advisories on heat illness
+#   research_report  -- non-government analyses of HAP implementation
+
+documents:
+
+  # --- IMD bulletins and seasonal outlooks --------------------------------
+  - doc_id: imd_hot_weather_outlook_apr_jun_2026
+    url: https://internal.imd.gov.in/press_release/20260331_pr_4853.pdf
+    title: Updated Seasonal Outlook for Hot Weather Season (April to June) 2026 and Monthly Outlook for April 2026
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_seasonal_temperature_outlook_mar_may_2026
+    url: https://internal.imd.gov.in/press_release/20260228_pr_4773.pdf
+    title: Outlook for Seasonal Temperatures during the Hot Weather Season (March to May) 2026
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_heatwave_northwest_central_20260425
+    url: https://internal.imd.gov.in/press_release/20260425_pr_4920.pdf
+    title: Heat Wave Conditions Likely over Northwest and Central India (25 April 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_heatwave_persistence_20260522
+    url: https://internal.imd.gov.in/press_release/20260522_pr_5004.pdf
+    title: Heat Wave Conditions Forecast (22 May 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_heatwave_abatement_20260529
+    url: https://internal.imd.gov.in/press_release/20260529_pr_5035.pdf
+    title: Heat Wave Abatement Notice (29 May 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  # --- NDMA and NIDM national guidance ------------------------------------
+  - doc_id: ndma_heat_wave_guidelines
+    url: http://ndma.gov.in/images/guidelines/guidelines-heat-wave.pdf
+    title: NDMA Guidelines for Preparation of Action Plan - Prevention and Management of Heat Wave
+    issuing_body: National Disaster Management Authority
+    year: 2019
+    category: national_guideline
+
+  - doc_id: ndma_heatwave_guidelines_portal
+    url: https://www.ndma.gov.in/sites/default/files/PDF/Guidelines/heatwaveguidelines.pdf
+    title: NDMA Heat Wave Guidelines
+    issuing_body: National Disaster Management Authority
+    year: 2019
+    category: national_guideline
+
+  - doc_id: ndma_beating_the_heat_booklet
+    url: https://ndma.gov.in/sites/default/files/IEC/Booklets/HeatWave%20A5%20BOOK%20Final.pdf
+    title: Beating the Heat - NDMA Public Awareness Booklet
+    issuing_body: National Disaster Management Authority
+    year: 2023
+    category: national_guideline
+
+  - doc_id: ndma_national_framework_heatwave_2024
+    url: https://ndma.gov.in/sites/default/files/PDF/Heatwave-workshop/14012024/Wrap_UP_Session/M_KSV_NDMA.pdf
+    title: National Framework for Heat Wave Management and Mitigation
+    issuing_body: National Disaster Management Authority
+    year: 2024
+    category: national_guideline
+
+  - doc_id: nidm_heatwave_guidelines_2017
+    url: https://nidm.gov.in/pdf/guidelines/new/heatwaveguidelines2017.pdf
+    title: Guidelines for Preparation of Action Plan - Prevention and Management of Heat Wave (2017)
+    issuing_body: National Institute of Disaster Management
+    year: 2017
+    category: national_guideline
+
+  - doc_id: nidm_prevention_management_heat_wave
+    url: https://nidm.gov.in/PDF/pubs/NDMA/27.pdf
+    title: Prevention and Management of Heat Wave
+    issuing_body: National Institute of Disaster Management
+    year: 2016
+    category: national_guideline
+
+  - doc_id: nidm_heat_wave_in_india_2018
+    url: https://nidm.gov.in/PDF/pubs/heat_wave_18.pdf
+    title: Heat Wave in India - Documentation of State of Kerala and Odisha
+    issuing_body: National Institute of Disaster Management
+    year: 2018
+    category: national_guideline
+
+  - doc_id: nidm_national_workshop_heatwave_2023
+    url: https://npdrr.nidm.gov.in/pdf/cn/Report_PE_3.pdf
+    title: National Workshop on Heat Wave 2023 - Proceedings
+    issuing_body: National Institute of Disaster Management
+    year: 2023
+    category: national_guideline
+
+  # --- State and city Heat Action Plans -----------------------------------
+  - doc_id: delhi_heat_action_plan_2024_25
+    url: https://ddma.delhi.gov.in/sites/default/files/ddma/generic_multiple_files/final_hap_12.04.2024.pdf
+    title: Delhi Heat Action Plan 2024-25
+    issuing_body: Delhi Disaster Management Authority
+    year: 2024
+    category: state_hap
+
+  - doc_id: heathealth_heat_wave_action_plan_2024
+    url: https://heathealth.info/wp-content/uploads/Heat-Wave-action-Plan-2024-final-2.pdf
+    title: Heat Wave Action Plan 2024
+    issuing_body: State Disaster Management Authority
+    year: 2024
+    category: state_hap
+
+  # --- Health department circulars on heat illness ------------------------
+  - doc_id: ncdc_advisory_state_health_2024
+    url: https://ncdc.mohfw.gov.in/wp-content/uploads/2024/03/Advisory-for-State-Health-Department-on-heat-wave-season-2024_NPCCHH.pdf
+    title: Advisory for State Health Department on Heat Wave Season 2024
+    issuing_body: National Centre for Disease Control, MoHFW
+    year: 2024
+    category: health_circular
+
+  - doc_id: ncdc_advisory_summer_2025
+    url: https://ncdc.mohfw.gov.in/wp-content/uploads/2025/03/2.-Advisory-for-State-Health-Departments-for-Summer-2025.pdf
+    title: Advisory for State Health Departments for Summer 2025
+    issuing_body: National Centre for Disease Control, MoHFW
+    year: 2025
+    category: health_circular
+
+  - doc_id: ncdc_heat_wave_advisory_2026
+    url: https://ncdc.mohfw.gov.in/uploads/pdf/1.%20Heat%20wave%20advisory%20for%20State%20Health%20department_2026.pdf
+    title: Heat Wave Advisory for State Health Department 2026
+    issuing_body: National Centre for Disease Control, MoHFW
+    year: 2026
+    category: health_circular
+
+  - doc_id: ncdc_strengthening_health_systems_hri
+    url: https://ncdc.mohfw.gov.in/wp-content/uploads/2024/03/4_Strengthening-Health-Systems-Preparedness-for-Heat-Related-Illnesses-HRI-in-India_180423.pdf
+    title: Strengthening Health Systems Preparedness for Heat Related Illnesses in India
+    issuing_body: National Centre for Disease Control, MoHFW
+    year: 2023
+    category: health_circular
+
+  - doc_id: ncdc_emergency_cooling_hri
+    url: https://ncdc.mohfw.gov.in/wp-content/uploads/2024/03/Emergency-Cooling-for-Severe-Heat-Related-Illnesses_March2024_NPCCHH.pdf
+    title: Guidelines on Emergency Cooling for Severe Heat-Related Illnesses
+    issuing_body: National Centre for Disease Control, MoHFW
+    year: 2024
+    category: health_circular
+
+  - doc_id: ncdc_autopsy_heat_related_deaths
+    url: https://ncdc.mohfw.gov.in/wp-content/uploads/2024/03/Autopsy-Findings-in-Heat-Related-Deaths_March24_NPCCHH.pdf
+    title: Guidelines on Autopsy Findings in Heat Related Deaths
+    issuing_body: National Centre for Disease Control, MoHFW
+    year: 2024
+    category: health_circular
+
+  - doc_id: ncdc_public_health_advisory_extreme_heat_2024
+    url: https://ncdc.mohfw.gov.in/wp-content/uploads/2024/03/NPCCHH_Public-health-advisory_Extreme-heat_Heatwave_2024.pdf
+    title: Public Health Advisory - Extreme Heat and Heat Wave 2024
+    issuing_body: National Centre for Disease Control, MoHFW
+    year: 2024
+    category: health_circular
+
+  - doc_id: ncdc_heatwave_management_preparedness
+    url: https://ncdc.mohfw.gov.in/wp-content/uploads/2024/05/3-PPT-Heat-wave-Management-Preparedness-and-response-NDMA.pdf
+    title: Heat Wave Management - Preparedness and Response through Heat Action Plan
+    issuing_body: National Centre for Disease Control, MoHFW
+    year: 2024
+    category: health_circular
+
+  # --- Research analyses of HAP implementation ----------------------------
+  - doc_id: nrdc_expanding_heat_resilience_india
+    url: https://www.nrdc.org/sites/default/files/india-heat-resilience-20220406.pdf
+    title: Expanding Heat Resilience Across India - Heat Action Plan Highlights
+    issuing_body: Natural Resources Defense Council
+    year: 2022
+    category: research_report
+
+  - doc_id: nrdc_india_heat_resilient_cities
+    url: https://www.nrdc.org/sites/default/files/india-heat-resilient-cities-ib.pdf
+    title: India Heat Resilient Cities - Issue Brief
+    issuing_body: Natural Resources Defense Council
+    year: 2022
+    category: research_report
+
+  - doc_id: aidmi_extreme_heat_maharashtra
+    url: https://aidmi.org/wp-content/uploads/2025/11/226-Snet_Extreme-Heat_Maharashtra.pdf
+    title: Maharashtra's Leadership in Climate Action - Extreme Heat
+    issuing_body: All India Disaster Mitigation Institute
+    year: 2025
+    category: research_report
+
+  # --- Additional IMD bulletins -------------------------------------------
+  # The IMD press-release archive is the most reliable public source in this
+  # corpus and follows a stable URL pattern:
+  #   https://internal.imd.gov.in/press_release/YYYYMMDD_pr_NNNN.pdf
+  # To extend the corpus, add entries here from the listing at
+  # https://internal.imd.gov.in/pages/press_release_mausam.php
+
+  - doc_id: imd_heatwave_severe_continue_20260521
+    url: https://internal.imd.gov.in/press_release/20260521_pr_5002.pdf
+    title: Heat Wave to Severe Heat Wave Conditions Likely to Continue (21 May 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_heatwave_northwest_central_20260520
+    url: https://internal.imd.gov.in/press_release/20260520_pr_5000.pdf
+    title: Heat Conditions to Continue over Northwest and Central India (20 May 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_heatwave_severe_forecast_20260526
+    url: https://internal.imd.gov.in/press_release/20260526_pr_5019.pdf
+    title: Heat Wave to Severe Heat Wave Conditions Forecast (26 May 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_heatwave_abate_20260528
+    url: https://internal.imd.gov.in/press_release/20260528_pr_5024.pdf
+    title: Heat Wave to Severe Heat Wave Conditions Likely to Abate (28 May 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_heatwave_prevail_20260518
+    url: https://internal.imd.gov.in/press_release/20260518_pr_4995.pdf
+    title: Heat Wave to Severe Heat Wave Conditions Likely to Prevail (18 May 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_lrf_southwest_monsoon_2026
+    url: https://internal.imd.gov.in/press_release/20260415_pr_4893.pdf
+    title: Long Range Forecast for the 2026 Southwest Monsoon Season Rainfall
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_monsoon_second_half_outlook_2026
+    url: https://internal.imd.gov.in/press_release/20260731_pr_5200.pdf
+    title: Outlook for Rainfall during the Second Half of the Southwest Monsoon Season (August-September 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_lrf_monsoon_seasonal_rainfall_20260529
+    url: https://internal.imd.gov.in/press_release/20260529_pr_5029.pdf
+    title: Long Range Forecast for Southwest Monsoon Seasonal Rainfall (June-September 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_monsoon_onset_kerala_forecast_20260515
+    url: https://internal.imd.gov.in/press_release/20260515_pr_4983.pdf
+    title: Southwest Monsoon Likely to Set in over Kerala on 26 May 2026
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_monsoon_onset_kerala_20260604
+    url: https://internal.imd.gov.in/press_release/20260604_pr_5051.pdf
+    title: Southwest Monsoon Has Set in over Kerala (4 June 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_extended_range_20260820
+    url: https://internal.imd.gov.in/press_release/20260820_pr_5249.pdf
+    title: Current Weather Status and Extended Range Forecast for the Next Two Weeks (20 August 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_extended_range_20260430
+    url: https://internal.imd.gov.in/press_release/20260430_pr_4937.pdf
+    title: Weather Status and Extended Range Forecast (30 April to 13 May 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_extended_range_20260625
+    url: https://internal.imd.gov.in/press_release/20260625_pr_5098.pdf
+    title: Weather Status and Extended Range Forecast (25 June to 8 July 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin
+
+  - doc_id: imd_extreme_rainfall_valsad_20260723
+    url: https://internal.imd.gov.in/press_release/20260723_pr_5179.pdf
+    title: Exceptionally Heavy Rainfall Event over Valsad District, Gujarat (23 July 2026)
+    issuing_body: India Meteorological Department
+    year: 2026
+    category: imd_bulletin

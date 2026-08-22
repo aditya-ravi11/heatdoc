@@ -1,0 +1,207 @@
+# HeatDoc default configuration.
+#
+# Every tunable in the system lives here. Module bodies must not hardcode
+# values that appear in this file. Ablation configs under configs/ablations/
+# are deep-merged on top of this file, so they only need to state their diff.
+
+seed: 42
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  cache: data/cache
+  manifest: data/manifest.csv
+  models: models
+  results: results
+  index: data/index
+
+# --- Stage 1: ingestion and per-page routing ------------------------------
+ingest:
+  routing:
+    # A page whose embedded text layer yields fewer alphanumeric characters
+    # than this, per square inch of page area, is treated as image-only.
+    # Calibrated on the 714-page corpus with scripts/calibrate_routing.py, which
+    # writes results/routing_calibration.csv. The measured distribution is
+    # bimodal: 150 pages carry no text layer at all (density exactly 0), 470 sit
+    # above 10, and the bridge between them is flat and sparse. The per-band page
+    # counts bottom out over 4-6, so the threshold is placed at 5.0. Pages in the
+    # bridge are mostly scans whose only text layer is a header stamp, plus a few
+    # born-digital figure pages where routing to OCR costs time but loses nothing.
+    min_chars_per_sq_inch: 5.0
+    # Guards against "poisoned" text layers: PDFs that carry an embedded text
+    # layer produced by someone else's bad OCR. If more than this share of
+    # tokens fail the dictionary-shape heuristic, we distrust the layer and
+    # re-OCR the page ourselves.
+    max_gibberish_ratio: 0.35
+    # null | text_layer | ocr -- forces every page down one path. Debug only.
+    force: null
+  raster_dpi: 300
+  # Lower-resolution render used by the citation viewer in the frontend.
+  view_dpi: 150
+  cache_rasters: true
+
+# --- Stage 2: image preprocessing (OCR pages only) ------------------------
+# Each step is individually toggleable; this section is Ablation 1.
+preprocess:
+  enabled: true
+  grayscale: true
+  deskew:
+    enabled: true
+    # projection_profile | min_area_rect | hough
+    # projection_profile is the default: it is the only one of the three that
+    # survives a heavy scan border. See core/preprocess.estimate_skew_angle.
+    method: projection_profile
+    # Search grid for projection_profile, in degrees.
+    coarse_step_deg: 0.5
+    fine_step_deg: 0.05
+    # Width the page is downsampled to before the angle search.
+    search_width_px: 800
+    # Estimates beyond this magnitude are treated as junk (stamps, borders and
+    # marginalia routinely produce wild angles) and the page is left unrotated.
+    max_abs_angle_deg: 15.0
+    min_abs_angle_deg: 0.1     # below this, rotation is not worth the resample
+  denoise:
+    enabled: true
+    method: fast_nl_means      # fast_nl_means | median
+    strength: 7
+  threshold:
+    enabled: true
+    method: adaptive_gaussian  # adaptive_gaussian | adaptive_mean | otsu
+    block_size: 35             # must be odd
+    c: 11
+  border_cleanup:
+    enabled: true
+    border_px: 12
+
+# --- Stage 3: OCR ---------------------------------------------------------
+ocr:
+  lang: eng
+  psm: 3                       # 3=auto, 6=uniform block, 11=sparse text
+  oem: 3
+  timeout_s: 120
+  # Words below this confidence are still stored, but are flagged. Retrieval
+  # gating uses retrieve.confidence_gate, not this.
+  low_conf_threshold: 60.0
+  # Vertical tolerance (as a fraction of median word height) for grouping
+  # words into lines when Tesseract's own line ids are unreliable.
+  line_merge_tolerance: 0.6
+
+# --- Stage 4: OCR post-correction (our trained model) ---------------------
+correct:
+  enabled: true
+  model_dir: models/ocr_corrector
+  base_model: google/byt5-small
+  device: auto                 # auto | cpu | mps
+  max_input_chars: 512
+  max_new_tokens: 640
+  batch_size: 8
+  # Only route lines through the corrector when they look damaged; clean lines
+  # are passed through untouched to avoid the model introducing new errors.
+  apply_below_conf: 90.0
+  num_beams: 1
+
+# --- Stage 5: chunking ----------------------------------------------------
+chunk:
+  target_tokens: 425
+  min_tokens: 120
+  max_tokens: 500
+  overlap_tokens: 60
+  respect_blocks: true
+  detect_headings: true
+  heading_max_words: 14
+
+# --- Stage 6: indexing ----------------------------------------------------
+index:
+  embedding_model: BAAI/bge-small-en-v1.5
+  embedding_device: cpu
+  embedding_batch_size: 32
+  # bge models expect this prefix on queries but not on passages.
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  normalize_embeddings: true
+  faiss_index_type: flat_ip
+  sqlite_file: metadata.sqlite3
+
+# --- Stage 7: retrieval ---------------------------------------------------
+# This section is Ablations 3 and 4.
+retrieve:
+  mode: hybrid                 # dense | bm25 | hybrid
+  top_k: 10
+  candidate_k: 40              # per-retriever depth before fusion
+  rrf_k: 60
+  rerank:
+    enabled: true
+    model: cross-encoder/ms-marco-MiniLM-L-6-v2
+    device: cpu
+    top_n: 20                  # rerank this many fused candidates
+  confidence_gate:
+    enabled: true
+    # Chunks whose mean OCR confidence falls below this are down-weighted
+    # rather than dropped, so a low-confidence page can still win on a
+    # strong lexical match.
+    min_mean_conf: 65.0
+    penalty: 0.35              # multiplicative score penalty when below
+
+# --- Stage 8: generation --------------------------------------------------
+llm:
+  backend: ollama              # ollama | groq
+  temperature: 0.0
+  max_tokens: 1024
+  timeout_s: 180
+  ollama:
+    host_env: OLLAMA_HOST
+    default_host: http://localhost:11434
+    model: llama3.2:3b
+  groq:
+    api_key_env: GROQ_API_KEY
+    model: llama-3.3-70b-versatile
+    base_url: https://api.groq.com/openai/v1
+
+generate:
+  max_evidence: 8
+  max_evidence_chars: 1400     # per evidence block, truncated with a marker
+  schema_retries: 1
+  prompt_file: eval/prompts/answer.txt
+
+# --- Stage 9: verification and abstention ---------------------------------
+# This section is Ablation 5.
+verify:
+  enabled: true
+  # A claim must overlap its cited chunk by at least one of these two signals.
+  min_lexical_overlap: 0.18    # content-word Jaccard
+  min_semantic_similarity: 0.55
+  # What to do with a claim that cites nothing, or cites an id that does not
+  # exist, or fails both overlap checks.
+  on_unsupported_claim: strip  # strip | abstain
+  # If stripping leaves fewer than this many supported claims, abstain outright.
+  min_supported_claims: 1
+  abstain:
+    enabled: true
+    # Abstain before generating when the best retrieval score is this weak.
+    min_top_score: 0.20
+    # Abstain when the supporting evidence is mostly low-confidence OCR.
+    min_evidence_mean_conf: 55.0
+
+# --- Stage 10: advisory mode ----------------------------------------------
+advisory:
+  prompt_file: eval/prompts/advisory.txt
+  max_words: 220
+  retrieve_top_k: 8
+
+# --- Evaluation -----------------------------------------------------------
+eval:
+  gold_file: eval/gold.jsonl
+  ocr_gold_dir: eval/ocr_gold
+  judge:
+    enabled: true
+    prompt_file: eval/prompts/judge.txt
+    # Which llm.backend to use as judge. Recorded in every results row so the
+    # paper can disclose judge identity.
+    backend: ollama
+  recall_at: [1, 5, 10]
+  fuzzy_match_threshold: 85
+  bootstrap_samples: 1000
+
+logging:
+  level: INFO
+  json: true
+  file: results/heatdoc.log

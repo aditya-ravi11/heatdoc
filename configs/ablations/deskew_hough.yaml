@@ -1,0 +1,4 @@
+# Ablation 1, method comparison: Hough-transform skew estimation.
+preprocess:
+  deskew:
+    method: hough

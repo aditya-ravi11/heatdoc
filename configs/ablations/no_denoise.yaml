@@ -1,0 +1,6 @@
+# Ablation 1: denoising is the most expensive preprocessing step (roughly 1.4 s
+# per page at 300 DPI), so its accuracy contribution is worth isolating against
+# its cost in the latency table.
+preprocess:
+  denoise:
+    enabled: false

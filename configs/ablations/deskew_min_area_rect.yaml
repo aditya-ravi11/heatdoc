@@ -1,0 +1,11 @@
+# Ablation 1, method comparison: swap the projection-profile skew estimator for
+# the common minAreaRect approach.
+#
+# tests/test_preprocess.py pins the expected failure: minAreaRect fits a rotated
+# box to the entire ink cloud, so a full-page scan border is the largest
+# structure present and the fit locks to the page edges, reporting ~0 degrees
+# regardless of true skew. This arm quantifies that on the real corpus rather
+# than asserting it from a synthetic fixture.
+preprocess:
+  deskew:
+    method: min_area_rect

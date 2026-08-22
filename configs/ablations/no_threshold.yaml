@@ -1,0 +1,6 @@
+# Ablation 1: leave the page grayscale rather than binarising it. Tesseract does
+# its own Otsu internally, so this arm tests whether our adaptive threshold
+# actually helps on unevenly lit scans.
+preprocess:
+  threshold:
+    enabled: false

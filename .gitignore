@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+.DS_Store
+
+# Large or regenerable artifacts
+data/raw/*.pdf
+data/processed/*.json
+data/cache/
+models/**/*.bin
+models/**/*.safetensors
+frontend/node_modules/
+frontend/dist/
+*.faiss
+*.sqlite3
+
+# Results are committed deliberately (they back the paper); figures too.
+!results/**

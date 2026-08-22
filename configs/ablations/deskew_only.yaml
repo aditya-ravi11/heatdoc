@@ -1,0 +1,8 @@
+# Ablation 1: deskew alone, no denoise/threshold/border cleanup.
+preprocess:
+  denoise:
+    enabled: false
+  threshold:
+    enabled: false
+  border_cleanup:
+    enabled: false

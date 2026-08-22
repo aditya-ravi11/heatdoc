@@ -1,0 +1,5 @@
+# Ablation 1: full preprocessing except deskew. Isolates the contribution of
+# straightening the page from that of denoising and binarisation.
+preprocess:
+  deskew:
+    enabled: false

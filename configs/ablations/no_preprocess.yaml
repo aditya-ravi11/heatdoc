@@ -1,0 +1,3 @@
+# Ablation 1, baseline arm: OCR the raw 300 DPI render with no image processing.
+preprocess:
+  enabled: false
