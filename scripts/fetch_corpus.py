@@ -20,6 +20,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -76,13 +77,33 @@ def looks_like_pdf(content: bytes, content_type: str) -> bool:
     return "pdf" in content_type.lower() and len(content) > 1024 and PDF_MAGIC in content[:2048]
 
 
-def download_one(entry: dict[str, Any], raw_dir: Path, session: requests.Session, overwrite: bool) -> dict[str, Any]:
+def sha256_of(content: bytes) -> str:
+    """Content checksum, used to detect the same PDF served from two portals."""
+    return hashlib.sha256(content).hexdigest()
+
+
+def download_one(
+    entry: dict[str, Any],
+    raw_dir: Path,
+    session: requests.Session,
+    overwrite: bool,
+    seen_hashes: dict[str, str] | None = None,
+) -> dict[str, Any]:
     """Fetch a single document.
+
+    Args:
+        seen_hashes: Maps content checksum to the ``doc_id`` that claimed it.
+            Government documents are routinely mirrored across portals (NDMA
+            guidelines also appear on the NIDM site), and indexing the same
+            bytes under two ids makes retrieval ground truth ambiguous. When a
+            checksum repeats, the later entry is recorded as ``duplicate`` and
+            no file is written. Updated in place.
 
     Returns:
         A provenance record with a ``status`` of ``downloaded``, ``cached``,
-        ``not_pdf``, or ``error``. Failures are recorded, never raised, so one
-        dead government link does not abort the whole corpus fetch.
+        ``duplicate``, ``not_pdf``, or ``error``. Failures are recorded, never
+        raised, so one dead government link does not abort the whole corpus
+        fetch.
     """
     doc_id = entry["doc_id"]
     destination = raw_dir / f"{doc_id}.pdf"
@@ -92,7 +113,10 @@ def download_one(entry: dict[str, Any], raw_dir: Path, session: requests.Session
     }
 
     if destination.exists() and not overwrite:
-        return {**base, "status": "cached", "bytes": destination.stat().st_size,
+        digest = sha256_of(destination.read_bytes())
+        if seen_hashes is not None:
+            seen_hashes.setdefault(digest, doc_id)
+        return {**base, "status": "cached", "bytes": destination.stat().st_size, "sha256": digest,
                 "retrieved_at": datetime.fromtimestamp(destination.stat().st_mtime, timezone.utc).isoformat()}
 
     try:
@@ -111,10 +135,22 @@ def download_one(entry: dict[str, Any], raw_dir: Path, session: requests.Session
         )
         return {**base, "status": "not_pdf", "bytes": len(content)}
 
+    digest = sha256_of(content)
+    if seen_hashes is not None and digest in seen_hashes:
+        original = seen_hashes[digest]
+        log.warning(
+            "identical PDF already fetched under another doc_id; skipping",
+            extra={"doc_id": doc_id, "duplicate_of": original, "url": entry["url"], "sha256": digest},
+        )
+        return {**base, "status": "duplicate", "duplicate_of": original, "sha256": digest,
+                "bytes": len(content)}
+
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(content)
+    if seen_hashes is not None:
+        seen_hashes[digest] = doc_id
     log.info("downloaded", extra={"doc_id": doc_id, "bytes": len(content), "path": str(destination)})
-    return {**base, "status": "downloaded", "bytes": len(content),
+    return {**base, "status": "downloaded", "bytes": len(content), "sha256": digest,
             "retrieved_at": datetime.now(timezone.utc).isoformat()}
 
 
@@ -153,8 +189,13 @@ def main(argv: list[str] | None = None) -> int:
     if sources_path.exists():
         records = json.loads(sources_path.read_text())
 
+    # Seed from what is already on disk so a re-run cannot re-introduce a mirror.
+    seen_hashes: dict[str, str] = {}
+    for existing in sorted(raw_dir.glob("*.pdf")):
+        seen_hashes.setdefault(sha256_of(existing.read_bytes()), existing.stem)
+
     for i, entry in enumerate(entries):
-        records[entry["doc_id"]] = download_one(entry, raw_dir, session, args.overwrite)
+        records[entry["doc_id"]] = download_one(entry, raw_dir, session, args.overwrite, seen_hashes)
         if args.delay and i < len(entries) - 1:
             time.sleep(args.delay)
 
@@ -166,6 +207,9 @@ def main(argv: list[str] | None = None) -> int:
     log.info("fetch complete", extra={"sources_json": str(sources_path), **tally})
 
     for record in sorted(records.values(), key=lambda r: r["doc_id"]):
+        if record["status"] == "duplicate":
+            log.warning("duplicate", extra={"doc_id": record["doc_id"],
+                                            "duplicate_of": record["duplicate_of"], "url": record["url"]})
         if record["status"] in ("error", "not_pdf"):
             log.warning("unavailable", extra={"doc_id": record["doc_id"], "status": record["status"],
                                               "url": record["url"]})

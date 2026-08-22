@@ -1,0 +1,7 @@
+# Ablation 3: BM25 and dense fused with RRF, but no cross-encoder. Separates
+# the gain from fusion from the gain from reranking, which are otherwise
+# reported as one number.
+retrieve:
+  mode: hybrid
+  rerank:
+    enabled: false

@@ -1,0 +1,10 @@
+# Ablation 4: retrieval with the OCR confidence gate switched off.
+#
+# The gate exists because 41% of corpus pages are OCR and a misread digit in a
+# heat threshold is a harmful error, not a cosmetic one. Turning it off should
+# raise raw recall slightly -- nothing is down-weighted -- while lowering
+# citation precision on low-confidence pages. If it does not, the gate is not
+# earning its place and the paper should say so.
+retrieve:
+  confidence_gate:
+    enabled: false

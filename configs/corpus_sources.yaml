@@ -134,7 +134,7 @@ documents:
     category: health_circular
 
   - doc_id: ncdc_advisory_summer_2025
-    url: https://ncdc.mohfw.gov.in/wp-content/uploads/2025/03/2.-Advisory-for-State-Health-Departments-for-Summer-2025.pdf
+    url: https://ncdc.mohfw.gov.in/uploads/pdf/heat1.pdf
     title: Advisory for State Health Departments for Summer 2025
     issuing_body: National Centre for Disease Control, MoHFW
     year: 2025
@@ -155,7 +155,7 @@ documents:
     category: health_circular
 
   - doc_id: ncdc_emergency_cooling_hri
-    url: https://ncdc.mohfw.gov.in/wp-content/uploads/2024/03/Emergency-Cooling-for-Severe-Heat-Related-Illnesses_March2024_NPCCHH.pdf
+    url: https://ncdc.mohfw.gov.in/uploads/resource/1769333089_Emergency-Cooling-for-Severe-Heat-Related-Illnesses_March2024_NPCCHH.pdf
     title: Guidelines on Emergency Cooling for Severe Heat-Related Illnesses
     issuing_body: National Centre for Disease Control, MoHFW
     year: 2024
@@ -308,3 +308,30 @@ documents:
     issuing_body: India Meteorological Department
     year: 2026
     category: imd_bulletin
+
+  # --- Municipal / city Heat Action Plans ---------------------------------
+  # Added to cover the municipal-advisory document class, which the initial
+  # fetch under-represented. These are also the most likely to be scanned.
+  - doc_id: ahmedabad_heat_action_plan_2017
+    url: https://www.nrdc.org/sites/default/files/ahmedabad-heat-action-plan-2017.pdf
+    title: Ahmedabad Heat Action Plan 2017 - Guide to Extreme Heat Planning
+    issuing_body: Ahmedabad Municipal Corporation
+    year: 2017
+    category: state_hap
+
+  - doc_id: bhubaneswar_heat_wave_action_plan_2025
+    url: https://cms.bhubaneswarone.in/uploadDocuments/content/HEAT_WA_VE_ACTION_PLAN_BMC_19.3.25.pdf
+    title: Heat Wave Action Plan 2025 - Bhubaneswar Municipal Corporation
+    issuing_body: Bhubaneswar Municipal Corporation
+    year: 2025
+    category: state_hap
+
+  - doc_id: surat_heat_wave_action_plan
+    url: https://www.apn-gcr.org/wp-content/uploads/2023/06/Climate-Adaptive-and-Gender-Integrated-Heat-Wave-Action-Plan-of-Surat-City.pdf
+    title: Climate Adaptive and Gender Integrated Heat Wave Action Plan of Surat City
+    issuing_body: Surat Municipal Corporation
+    year: 2023
+    category: state_hap
+
+  # --- Health department circulars on heat illness ------------------------
+

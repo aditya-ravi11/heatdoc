@@ -1,0 +1,8 @@
+# Ablation 3: lexical retrieval alone. The mirror of dense-only: strong on
+# exact numerals and proper nouns, blind to paraphrase. On OCR text it is also
+# the arm most exposed to character errors, since a misread token simply fails
+# to match.
+retrieve:
+  mode: bm25
+  rerank:
+    enabled: false

@@ -1,0 +1,8 @@
+# Ablation 3: dense retrieval alone, no lexical channel and no reranking.
+# Isolates what the bi-encoder can find on its own. Expected weakness is exact
+# tokens -- section numbers, district names, specific temperatures -- which
+# embeddings blur together.
+retrieve:
+  mode: dense
+  rerank:
+    enabled: false

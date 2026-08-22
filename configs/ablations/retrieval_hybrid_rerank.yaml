@@ -1,0 +1,7 @@
+# Ablation 3: the full retrieval stack. This is the default configuration,
+# restated explicitly so the ablation table has a named row for it rather than
+# an implicit baseline.
+retrieve:
+  mode: hybrid
+  rerank:
+    enabled: true

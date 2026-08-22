@@ -1,4 +1,16 @@
 {
+  "ahmedabad_heat_action_plan_2017": {
+    "bytes": 6490759,
+    "category": "state_hap",
+    "doc_id": "ahmedabad_heat_action_plan_2017",
+    "issuing_body": "Ahmedabad Municipal Corporation",
+    "retrieved_at": "2026-08-22T10:05:02.107241+00:00",
+    "sha256": "0c5ff0332df11e81b9faa05aa0fb052a53c3e207e9411ff6b40af3f2270339ea",
+    "status": "downloaded",
+    "title": "Ahmedabad Heat Action Plan 2017 - Guide to Extreme Heat Planning",
+    "url": "https://www.nrdc.org/sites/default/files/ahmedabad-heat-action-plan-2017.pdf",
+    "year": 2017
+  },
   "aidmi_extreme_heat_maharashtra": {
     "bytes": 1458042,
     "category": "research_report",
@@ -8,6 +20,18 @@
     "status": "cached",
     "title": "Maharashtra's Leadership in Climate Action - Extreme Heat",
     "url": "https://aidmi.org/wp-content/uploads/2025/11/226-Snet_Extreme-Heat_Maharashtra.pdf",
+    "year": 2025
+  },
+  "bhubaneswar_heat_wave_action_plan_2025": {
+    "bytes": 12021647,
+    "category": "state_hap",
+    "doc_id": "bhubaneswar_heat_wave_action_plan_2025",
+    "issuing_body": "Bhubaneswar Municipal Corporation",
+    "retrieved_at": "2026-08-22T10:05:06.463521+00:00",
+    "sha256": "fffd5f38035b4691662c807abcdafb0e540ee33fc00b6e2f38cddf8545422f26",
+    "status": "downloaded",
+    "title": "Heat Wave Action Plan 2025 - Bhubaneswar Municipal Corporation",
+    "url": "https://cms.bhubaneswarone.in/uploadDocuments/content/HEAT_WA_VE_ACTION_PLAN_BMC_19.3.25.pdf",
     "year": 2025
   },
   "delhi_heat_action_plan_2024_25": {
@@ -250,13 +274,15 @@
     "year": 2024
   },
   "ncdc_advisory_summer_2025": {
+    "bytes": 197193,
     "category": "health_circular",
     "doc_id": "ncdc_advisory_summer_2025",
-    "error": "404 Client Error: Not Found for url: https://ncdc.mohfw.gov.in/wp-content/uploads/2025/03/2.-Advisory-for-State-Health-Departments-for-Summer-2025.pdf",
     "issuing_body": "National Centre for Disease Control, MoHFW",
-    "status": "error",
+    "retrieved_at": "2026-08-22T10:05:08.004749+00:00",
+    "sha256": "91de5f02ba63abd5ab3da4c2e86509e250319ef6498353d9f0804db5e25666b6",
+    "status": "downloaded",
     "title": "Advisory for State Health Departments for Summer 2025",
-    "url": "https://ncdc.mohfw.gov.in/wp-content/uploads/2025/03/2.-Advisory-for-State-Health-Departments-for-Summer-2025.pdf",
+    "url": "https://ncdc.mohfw.gov.in/uploads/pdf/heat1.pdf",
     "year": 2025
   },
   "ncdc_autopsy_heat_related_deaths": {
@@ -270,13 +296,15 @@
     "year": 2024
   },
   "ncdc_emergency_cooling_hri": {
+    "bytes": 1921479,
     "category": "health_circular",
     "doc_id": "ncdc_emergency_cooling_hri",
-    "error": "404 Client Error: Not Found for url: https://ncdc.mohfw.gov.in/wp-content/uploads/2024/03/Emergency-Cooling-for-Severe-Heat-Related-Illnesses_March2024_NPCCHH.pdf",
     "issuing_body": "National Centre for Disease Control, MoHFW",
-    "status": "error",
+    "retrieved_at": "2026-08-22T10:05:08.792218+00:00",
+    "sha256": "565ac2b026b7e6b9055b8fe48230c9d4dc66186eebf088e8eeff0fc1fbbc51fb",
+    "status": "downloaded",
     "title": "Guidelines on Emergency Cooling for Severe Heat-Related Illnesses",
-    "url": "https://ncdc.mohfw.gov.in/wp-content/uploads/2024/03/Emergency-Cooling-for-Severe-Heat-Related-Illnesses_March2024_NPCCHH.pdf",
+    "url": "https://ncdc.mohfw.gov.in/uploads/resource/1769333089_Emergency-Cooling-for-Severe-Heat-Related-Illnesses_March2024_NPCCHH.pdf",
     "year": 2024
   },
   "ncdc_heat_wave_advisory_2026": {
@@ -428,5 +456,17 @@
     "title": "India Heat Resilient Cities - Issue Brief",
     "url": "https://www.nrdc.org/sites/default/files/india-heat-resilient-cities-ib.pdf",
     "year": 2022
+  },
+  "surat_heat_wave_action_plan": {
+    "bytes": 3855609,
+    "category": "state_hap",
+    "doc_id": "surat_heat_wave_action_plan",
+    "issuing_body": "Surat Municipal Corporation",
+    "retrieved_at": "2026-08-22T10:05:07.263241+00:00",
+    "sha256": "ddf31182b1eb6ac57bb69e2c6faa631e51b4633c44e5fdf69951bc895aa1be52",
+    "status": "downloaded",
+    "title": "Climate Adaptive and Gender Integrated Heat Wave Action Plan of Surat City",
+    "url": "https://www.apn-gcr.org/wp-content/uploads/2023/06/Climate-Adaptive-and-Gender-Integrated-Heat-Wave-Action-Plan-of-Surat-City.pdf",
+    "year": 2023
   }
 }
