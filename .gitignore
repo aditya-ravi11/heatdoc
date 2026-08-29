@@ -22,3 +22,5 @@ data/index/
 train/data/*.jsonl
 eval/ocr_gold/pages/
 models/ocr_corrector/
+frontend/node_modules/
+frontend/dist/

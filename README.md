@@ -1,156 +1,312 @@
 # HeatDoc
 
-Question answering over Indian government heatwave and disaster-management
-documents. Most of the corpus is scanned PDFs — skewed, stamped, low-contrast,
-multi-column — so the system routes each page between the embedded text layer
-and OCR, keeps word-level confidence and geometry throughout, and grounds every
-generated claim in a document, page, and bounding box. When the evidence is weak
-or the supporting OCR spans are low-confidence, it abstains rather than guessing.
+OCR-aware retrieval-augmented generation over Indian government heatwave and
+disaster management documents. Every answer carries citations at the level of
+document, page, and bounding box — or the system refuses to answer.
 
-> **Status: Phase 1 complete** (ingestion, routing, OCR with confidence capture,
-> processed JSON store). Phases 2–7 — chunking/retrieval, generation with
-> verification, the trained OCR corrector, the evaluation harness, and the
-> API/frontend — are not built yet. See *Build phases* below.
+Built for a Generative AI course assignment with two deliverables: a running
+application and a research paper. That second deliverable is why the repository
+is arranged the way it is — every configuration is switchable, every run stamps
+its git commit and config hash, and no metric is ever imputed.
 
-## Requirements
+---
 
-- macOS on Apple Silicon (CPU/MPS; no CUDA anywhere in the pipeline)
-- **Python 3.11** — not 3.12 or 3.13, several dependencies break
-- **Tesseract 5.x** with English data
-- **Ollama** running locally with `llama3.2:3b` pulled (needed from Phase 3 on)
-- Node 20+ (frontend only, Phase 6)
+## What it does
+
+Most of the corpus is scanned: skewed pages, stamps, multi-column tables, and
+figures whose axis labels defeat OCR entirely. A text-layer extractor returns
+nothing useful for 33% of the pages here. So the pipeline decides per page how
+to read it, keeps word-level OCR confidence and geometry throughout, and refuses
+to answer when the evidence behind an answer is too weak or too damaged.
+
+| | |
+| --- | --- |
+| Corpus | 34 documents, 875 pages, 288 (33%) routed to OCR |
+| Index | 1,056 chunks, FAISS + BM25 + SQLite |
+| OCR records | 206,398 words with confidence and bounding boxes |
+| Backends | Ollama `llama3.2:3b` (default), Groq (optional) |
+| Runs on | Apple Silicon, CPU/MPS, no CUDA |
+
+---
 
 ## Setup
 
+### 1. System dependencies
+
 ```bash
 brew install tesseract
+```
+
+Tesseract is required. If it is missing the pipeline fails immediately with the
+install command rather than producing empty pages.
+
+Ollama, for the default LLM backend:
+
+```bash
+ollama serve
+ollama pull llama3.2:3b
+```
+
+### 2. Python
+
+**Python 3.11 is required.** Several pinned dependencies break on 3.13.
+
+```bash
+cd heatdoc
 python3.11 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-cp .env.example .env      # optional: add GROQ_API_KEY for the second backend
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-If Tesseract is missing, the pipeline fails immediately with installation
-instructions rather than silently skipping scanned pages.
-
-## Getting the corpus
+### 3. Configuration
 
 ```bash
-python scripts/fetch_corpus.py --dry-run    # list what will be fetched
-python scripts/fetch_corpus.py              # download into data/raw/
+cp .env.example .env
 ```
 
-Source URLs live in `configs/corpus_sources.yaml`, not in code. Each download is
-verified to be a real PDF — several government portals answer a dead link with an
-HTML error page and HTTP 200 — and provenance is recorded in
-`data/raw/sources.json`.
+`.env` is only needed for the optional Groq backend. Everything runs end to end
+with no API key and no paid service.
 
-**Government portals rot.** Some entries will fail; the fetcher reports them and
-carries on. To add documents, append entries to `configs/corpus_sources.yaml` and
-re-run. The IMD press-release archive is the most reliable source and follows a
-stable pattern:
+---
 
-```
-https://internal.imd.gov.in/press_release/YYYYMMDD_pr_NNNN.pdf
-```
+## Running it
 
-listed at <https://internal.imd.gov.in/pages/press_release_mausam.php>.
-
-To use your own PDFs instead, drop them into `data/raw/` — the filename stem
-becomes the document id — and skip the fetch step.
-
-## Running the pipeline
+### Build the corpus and index
 
 ```bash
-python scripts/calibrate_routing.py     # measure the routing signals (fast, no OCR)
-python scripts/ingest_all.py            # route, preprocess, OCR, persist
-python scripts/build_manifest.py        # write data/manifest.csv
+python scripts/fetch_corpus.py       # download PDFs into data/raw/
+python scripts/ingest_all.py         # route, OCR, persist (resumable)
+python scripts/build_manifest.py     # data/manifest.csv
+python scripts/build_index.py        # FAISS + BM25 + SQLite
 ```
 
-Ingestion is resumable: a document whose source bytes and ingest-relevant config
-are both unchanged is skipped. Pass `--force` to re-ingest.
+Ingestion is resumable and content-hash cached, so re-running only processes
+what changed. A full cold ingest of this corpus takes roughly 30–60 minutes,
+dominated by Tesseract.
 
-Inspect the result of any page, with the stored boxes drawn on a fresh render:
+### Ask something
 
 ```bash
-python scripts/inspect_page.py --doc <doc_id> --page 4 --level word
+python scripts/ask.py "What is the heat wave criterion for coastal areas in India?"
 ```
 
-## How a page is routed
+```
+ANSWER
+  Coastal areas require a departure of 4.5 degrees or more from normal,
+  provided the actual max temperature is 37°C or more.
 
-Each page is decided independently, because a single Heat Action Plan routinely
-carries born-digital body text with scanned annexures bolted on the end. Two
-signals drive it:
+CITATIONS
+  [1] ndma_national_framework_heatwave_2024 p3 [text_layer, conf 100%/100%]
+      bbox(pdf_points): 38,88 -> 688,395
 
-- **Character density** — alphanumeric characters from the text layer per square
-  inch of page. A near-empty text layer means the page is an image.
-- **Gibberish ratio** — the share of tokens failing a word-shape heuristic. This
-  catches *poisoned* text layers: PDFs already carrying a text layer from
-  somebody else's poor OCR pass. Density alone would accept those and inherit
-  their errors.
+VERIFICATION: passed -- 1/1 claims supported
+```
 
-`scripts/calibrate_routing.py` reports the measured distribution, so the
-threshold is defended by data rather than assumed.
-
-## Coordinate spaces
-
-Three spaces appear in this pipeline, and confusing them produces citations that
-look plausible while pointing at the wrong text — the worst failure mode
-available, because it is invisible in the UI.
-
-| Space | Meaning |
-|---|---|
-| `PDF_POINTS` | PyMuPDF page space, 72/inch, top-left origin. **Canonical.** |
-| `RASTER_PX` | Pixels of the page rendered at `ingest.raster_dpi` |
-| `DESKEWED_PX` | Pixels after deskew rotated the raster — what Tesseract reports |
-
-Every box persisted to `data/processed/` is in `PDF_POINTS`. `PageTransform`
-carries the affine needed to get there, and `BBox` refuses to union boxes across
-spaces. Only deskew is permitted to change geometry: border cleanup *paints* the
-margin white rather than cropping, so the mapping stays a single affine.
-
-## Configuration
-
-All tunables live in `configs/default.yaml`; module bodies do not hardcode values
-that appear there. Ablation configs state only their diff and are deep-merged on
-top. Secrets go in `.env` (gitignored); `.env.example` is committed.
-
-Every results file carries a config hash and the git commit that produced it,
-with `-dirty` appended when the working tree has uncommitted changes.
-
-## Tests
+Ask something outside the corpus and it declines:
 
 ```bash
-.venv/bin/python -m pytest tests/ -v
+python scripts/ask.py "Who won the 2019 cricket world cup?"
 ```
 
-Covers page routing (including the poisoned-text-layer case), the coordinate
-round-trip through deskew, deskew robustness against scan borders, and
-preprocessing toggles.
+```
+ABSTAINED (weak_retrieval)
+  reason: best passage similarity 0.565 is below the 0.62 floor;
+          the corpus does not appear to cover this question
+```
 
-## Build phases
+### Draft an advisory
 
-| Phase | Scope | Status |
-|---|---|---|
-| 1 | Ingestion, routing, OCR with confidence, processed store | done |
-| 2 | Chunking, FAISS + BM25 indexing, hybrid retrieval, CLI query | not started |
-| 3 | Generation with strict schema, verification, abstention | not started |
-| 4 | Noise generator, byt5-small corrector (Colab), integration | not started |
-| 5 | Evaluation harness and ablation runner | not started |
-| 6 | FastAPI backend and React frontend | not started |
-| 7 | Figures, results tables, README completion | not started |
+```bash
+python scripts/ask.py --advisory --district Ahmedabad --temp 44
+```
 
-## Repository layout
+### Inspect retrieval without the LLM
+
+```bash
+python scripts/query.py "yellow alert threshold" --mode bm25 --k 5
+python scripts/query.py "cool roofs" --no-rerank --show-text
+```
+
+### Run the evaluation
+
+```bash
+python -m eval.run_all            # everything
+python -m eval.run_all --quick    # retrieval arms only, no LLM calls
+```
+
+Writes `results/metrics.csv`, `results/ablations.csv`, `results/ocr_metrics.json`,
+`results/run_card.json`, and figures into `results/figures/`.
+
+### Web app
+
+```bash
+# terminal 1
+uvicorn app.main:app --reload
+
+# terminal 2
+cd frontend && npm install && npm run dev
+```
+
+Open http://localhost:5173. Three views: **Ask** (answers with citation chips
+that open the source page with the cited region boxed), **Corpus** (per-document
+and per-page routing), **Evaluation** (the results dashboard).
+
+---
+
+## Pipeline
+
+| Stage | Module | What it does |
+| --- | --- | --- |
+| 1 | `core/ingest.py` | Per-page routing on character density **and** a gibberish ratio |
+| 2 | `core/preprocess.py` | Grayscale, deskew, denoise, threshold, border cleanup — each toggleable |
+| 3 | `core/ocr.py` | `image_to_data`: per-word text, confidence, bbox, block/line ids |
+| 4 | `core/correct.py` | Fine-tuned byt5-small OCR correction, applied selectively |
+| 5 | `core/chunk.py` | Layout-aware chunking that respects blocks and headings |
+| 6 | `core/index.py` | FAISS + BM25 + SQLite over one chunk order |
+| 7 | `core/retrieve.py` | BM25 ∥ dense → RRF → cross-encoder → OCR confidence gate |
+| 8 | `core/generate.py` | Numbered evidence, strict JSON schema, one informed retry |
+| 9 | `core/verify.py` | Citation resolution, support checking, numeric containment |
+| 10 | `core/advisory.py` | District + forecast temperature → grounded public advisory |
+
+### Three decisions worth knowing about
+
+**One coordinate space.** OCR boxes come from a 300 DPI raster, PyMuPDF boxes
+come in PDF points, and deskew rotates the raster again. All three are
+normalised back to PDF points with the per-page affine transform stored
+alongside. Without this, citation highlights land in the wrong place *while
+looking correct* — the failure mode that no amount of downstream testing
+catches. `scripts/inspect_page.py` renders a page with its stored boxes drawn on
+top, which is the check that this actually holds.
+
+**Chunks never span pages.** A chunk maps to exactly one page image and one
+bounding box, so a citation chip can always be rendered. That costs a little
+context at page boundaries and is worth it.
+
+**Abstention is gated on corpus similarity, not retrieval score.** The retrieval
+score means something different in every mode — on one query the same top-ranked
+chunk scored 8.13 reranked, 0.031 as RRF, 18.03 under BM25, and 0.80 under dense
+retrieval. A fixed floor on that would make the abstention decision an artifact
+of which retriever was switched on. The gate uses a corpus-wide cosine
+similarity instead, which is identical across all arms.
+
+---
+
+## Trained component
+
+`google/byt5-small`, fine-tuned for OCR error correction. Byte-level, because a
+subword tokenizer shatters `Tamporature` into fragments sharing almost nothing
+with `Temperature`, while at byte level the two are a few edits apart.
+
+Training data is synthetic, built from clean born-digital text corrupted by
+`train/noise_generator.py`. Every substitution class in that generator was read
+off real low-confidence lines in this corpus:
+
+| Observed OCR | Truth |
+| --- | --- |
+| `Maxamum Tamporature` | Maximum Temperature |
+| `Whan minum lemparntuce` | When minimum temperature |
+| `Departum from nornot` | Departure from normal |
+| `Sevore Cycianic Storm` | Severe Cyclonic Storm |
+| `Wind spood` / `apeod` | Wind speed |
+| `fanoraccess` | fans or access |
+| `4.5 "S to -6.4 4G` | 4.5 °C to -6.4 °C |
+
+Noise rates are sampled from the confidence distribution measured over the
+corpus's 50,003 real OCR words, which is strongly bimodal (p25 = 49, p50 = 93).
+Training at a uniform rate would model a world that does not exist here.
+
+```bash
+python scripts/export_training_data.py   # writes train/data/
+# upload train/data/ to train/ocr_correction_colab.ipynb, run, download
+unzip ~/Downloads/ocr_corrector.zip -d models/
+```
+
+If the corrector turns out to hurt performance, that result is reported as it
+stands. A negative result with analysis is a valid finding.
+
+---
+
+## Evaluation
+
+`eval/gold.jsonl` holds the question set: factual lookup, numeric threshold,
+table lookup, and unanswerable. Every expected answer was verified against the
+source text, not written from memory.
+
+Metrics: recall@{1,5,10} and MRR against expected source pages; numeric and
+fuzzy answer match; citation precision; true/false abstention rates; CER/WER on
+hand-transcribed pages; per-stage median and p95 latency.
+
+Ablations run **one factor at a time** from a fixed baseline. The full
+factorial would be hundreds of configurations at ~25 s per generation, which is
+days of compute for claims the paper does not make. Retrieval-only arms
+(Ablations 1, 3, 4) run with **no LLM call at all**.
+
+### What is deliberately not measured
+
+Three things report `NOT_AVAILABLE` rather than a number:
+
+- **CER/WER** until `eval/ocr_gold/` contains hand-transcribed pages. The
+  synthetic held-out set is development signal only — a corrector scored against
+  the noise generator that trained it measures whether it can invert one Python
+  function.
+- **Ablation 2** (raw vs corrected text) until the corrector is trained.
+- **Ablation 6** (Groq) without `GROQ_API_KEY`.
+
+To produce the OCR ground truth:
+
+```bash
+python scripts/pick_ocr_gold.py --render
+```
+
+This selects 20 pages stratified across confidence bands — not worst-first,
+which would measure only uncorrectable chart axes, and not at random, which
+would draw mostly from the clean mode — and renders them for transcription. See
+`eval/ocr_gold/README.md`.
+
+---
+
+## Testing
+
+```bash
+pytest tests/ -v
+```
+
+Covers page routing, the coordinate round-trip through deskew, chunk metadata
+integrity, citation resolution, verification (including a fluent paraphrase that
+changes 37 to 45), and the noise generator's calibration.
+
+---
+
+## Layout
 
 ```
-app/       FastAPI backend (Phase 6)
-core/      pipeline modules, one per stage
-configs/   default.yaml, corpus_sources.yaml, ablation overlays
-data/      raw PDFs, processed JSON, manifest, caches
-eval/      gold set, runners, judge prompts (Phase 5)
-frontend/  Vite + React (Phase 6)
-models/    exported weights (Phase 4)
-results/   metrics, ablations, figures
-scripts/   CLI entry points
-tests/     pytest suite
-train/     noise generator and Colab notebook (Phase 4)
+heatdoc/
+  app/          FastAPI backend
+  frontend/     Vite + React + Tailwind
+  core/         the pipeline, one module per stage
+  train/        noise generator and Colab notebook
+  eval/         gold set, metrics, ablation runner, figures
+  configs/      default.yaml plus one overlay per ablation
+  data/         raw, processed, manifest, index
+  results/      metrics, ablations, figures
+  scripts/      CLI entry points
+  tests/
 ```
+
+All tunables live in `configs/default.yaml`. Ablation overlays state only their
+diff and are deep-merged on top of it. Secrets live in `.env`.
+
+---
+
+## Notes for reproduction
+
+`core/__init__.py` pins `OMP_NUM_THREADS=1` before any submodule imports torch
+or faiss. This is not tuning — both libraries ship their own OpenMP runtime, and
+on this machine the first sentence-transformers encode aborts the process at 2 or
+4 threads and succeeds only at 1. The failure is import-order dependent and
+therefore intermittent, which makes it exactly the fault that kills a long
+evaluation sweep halfway through.
+
+Seeds are fixed, LLM temperature is 0, and every results file records the git
+commit, config hash, seed, the answering model's digest, and the judge model's
+identity.

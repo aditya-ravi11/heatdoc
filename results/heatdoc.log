@@ -1135,3 +1135,456 @@
 {"ts": "2026-08-29T16:44:37", "level": "INFO", "logger": "__main__", "msg": "confidence distribution measured", "ocr_lines": 8181, "p50": 87.0, "p10": 24.5}
 {"ts": "2026-08-29T16:45:00", "level": "INFO", "logger": "__main__", "msg": "confidence distribution measured", "ocr_lines": 8181, "p50": 87.0, "p10": 24.5}
 {"ts": "2026-08-29T16:45:04", "level": "INFO", "logger": "__main__", "msg": "training data exported", "out": "train/data", "train_pairs": 25282, "val_pairs": 3606, "train_documents": 29, "val_documents": 3}
+{"ts": "2026-08-29T16:55:40", "level": "INFO", "logger": "faiss.loader", "msg": "Loading faiss."}
+{"ts": "2026-08-29T16:55:40", "level": "INFO", "logger": "faiss.loader", "msg": "Successfully loaded faiss."}
+{"ts": "2026-08-29T16:55:40", "level": "INFO", "logger": "core.index", "msg": "index loaded", "chunks": 1056, "dim": 384}
+{"ts": "2026-08-29T16:55:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/modules.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/modules.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config_sentence_transformers.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config_sentence_transformers.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:44", "level": "INFO", "logger": "sentence_transformers.base.model", "msg": "Loading SentenceTransformer model from BAAI/bge-small-en-v1.5."}
+{"ts": "2026-08-29T16:55:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config_sentence_transformers.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config_sentence_transformers.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/README.md \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/modules.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/modules.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/sentence_bert_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/sentence_bert_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/adapter_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:46", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/processor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:46", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:46", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/video_preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:46", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:47", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:47", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:47", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:47", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:47", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:47", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:47", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:47", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:48", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:48", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/tree/main?recursive=true&expand=false \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:48", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/1_Pooling/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:48", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/1_Pooling%2Fconfig.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/2_Normalize/config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8285}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.778}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8134}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8349}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7944}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7776}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7931}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7856}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8557}
+{"ts": "2026-08-29T16:55:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8031}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7471}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8143}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7678}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7924}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7689}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.5653}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.4556}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7151}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7404}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 31.1279}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 18.8116}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 38.1041}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 31.6828}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 41.4638}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 50.9154}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 27.2296}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 46.1022}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 71.8291}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 19.7015}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 31.8405}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 24.863}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 23.3875}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 16.1376}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 42.6671}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 13.8511}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 15.6297}
+{"ts": "2026-08-29T16:55:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 18.8116}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 21.7884}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0323}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0318}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0325}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0325}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0323}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0325}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0315}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0164}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T16:55:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0264}
+{"ts": "2026-08-29T16:55:52", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/modules.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:52", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/modules.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:52", "level": "INFO", "logger": "sentence_transformers.base.model", "msg": "No modules.json found for cross-encoder/ms-marco-MiniLM-L-6-v2, initializing a new CrossEncoder model."}
+{"ts": "2026-08-29T16:55:52", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2 \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:53", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:53", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:53", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:53", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:53", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/adapter_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:54", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/adapter_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:54", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:54", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:54", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:54", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/processor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:55", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/processor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:55", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:55", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:55", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/video_preprocessor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:56", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/video_preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:56", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:56", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:56", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:56", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:57", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:57", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:57", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:57", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:57", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:58", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:58", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:58", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:58", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:58", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:55:58", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:59", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:55:59", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main?recursive=true&expand=false \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:55:59", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main?recursive=true&expand=false \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:56:01", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T16:56:02", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T16:56:04", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T16:56:05", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T16:56:07", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T16:56:08", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T16:56:10", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T16:56:11", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T16:56:13", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T16:56:14", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T16:56:16", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T16:56:17", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T16:56:19", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T16:56:20", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T16:56:22", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T16:56:23", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T16:56:25", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T16:56:26", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T16:56:28", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T16:56:29", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T16:56:31", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T16:56:32", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T16:56:34", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T16:56:35", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T16:56:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T16:56:39", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T16:56:40", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T16:56:42", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T16:56:43", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T16:56:45", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T16:56:46", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T16:56:48", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T16:56:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T16:56:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T16:56:52", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T16:56:54", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T16:56:55", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T16:56:57", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T16:56:58", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T16:57:00", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T16:57:01", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T16:57:03", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T16:57:04", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T16:57:06", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T16:57:07", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T16:57:09", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T16:57:10", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T16:57:12", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T16:57:13", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T16:57:15", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T16:57:17", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T16:57:18", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T16:57:20", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T16:57:21", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T16:57:23", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T16:57:24", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T16:57:26", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T16:57:27", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/retrieval_curves.png"}
+{"ts": "2026-08-29T16:57:27", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/confidence_vs_accuracy.png"}
+{"ts": "2026-08-29T16:57:27", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/cer_before_after.png"}
+{"ts": "2026-08-29T16:57:28", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/latency_breakdown.png"}
+{"ts": "2026-08-29T16:57:28", "level": "WARNING", "logger": "eval.figures", "msg": "no arms with abstention data; skipping figure"}
+{"ts": "2026-08-29T16:57:28", "level": "WARNING", "logger": "eval.figures", "msg": "no generation arms with answer scores; skipping figure"}
+{"ts": "2026-08-29T16:57:28", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/corpus_routing.png"}
+{"ts": "2026-08-29T16:58:27", "level": "INFO", "logger": "faiss.loader", "msg": "Loading faiss."}
+{"ts": "2026-08-29T16:58:27", "level": "INFO", "logger": "faiss.loader", "msg": "Successfully loaded faiss."}
+{"ts": "2026-08-29T16:58:27", "level": "INFO", "logger": "core.index", "msg": "index loaded", "chunks": 1056, "dim": 384}
+{"ts": "2026-08-29T16:58:30", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/modules.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:30", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/modules.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config_sentence_transformers.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config_sentence_transformers.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:31", "level": "INFO", "logger": "sentence_transformers.base.model", "msg": "Loading SentenceTransformer model from BAAI/bge-small-en-v1.5."}
+{"ts": "2026-08-29T16:58:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config_sentence_transformers.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config_sentence_transformers.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/README.md \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/modules.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/modules.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:32", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/sentence_bert_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:32", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/sentence_bert_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:32", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/adapter_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:32", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:32", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:33", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/processor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:33", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:33", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/video_preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:33", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:35", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:35", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/tree/main?recursive=true&expand=false \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:35", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/1_Pooling/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:35", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/1_Pooling%2Fconfig.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:35", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/2_Normalize/config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8285}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.778}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8134}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8349}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7944}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7776}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7931}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7856}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8557}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8031}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7471}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8143}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7678}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7924}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7689}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.5653}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.4556}
+{"ts": "2026-08-29T16:58:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7151}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7404}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 31.1279}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 18.8116}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 38.1041}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 31.6828}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 41.4638}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 50.9154}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 27.2296}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 46.1022}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 71.8291}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 19.7015}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 31.8405}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 24.863}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 23.3875}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 16.1376}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 42.6671}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 13.8511}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 15.6297}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 18.8116}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 21.7884}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0323}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0318}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:58:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0325}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0325}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0323}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0325}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0315}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0164}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0264}
+{"ts": "2026-08-29T16:58:38", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/modules.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:39", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/modules.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:39", "level": "INFO", "logger": "sentence_transformers.base.model", "msg": "No modules.json found for cross-encoder/ms-marco-MiniLM-L-6-v2, initializing a new CrossEncoder model."}
+{"ts": "2026-08-29T16:58:39", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2 \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:39", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:39", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:40", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:40", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:40", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/adapter_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:40", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/adapter_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:40", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:41", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:41", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:41", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/processor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:41", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/processor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:41", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:42", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:42", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/video_preprocessor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:42", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/video_preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:42", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T16:58:46", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main?recursive=true&expand=false \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T16:58:46", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main?recursive=true&expand=false \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T16:58:47", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T16:58:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T16:58:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T16:58:52", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T16:58:54", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T16:58:55", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T16:58:57", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T16:58:58", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T16:59:00", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T16:59:01", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T16:59:03", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T16:59:04", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T16:59:06", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T16:59:07", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T16:59:09", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T16:59:10", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T16:59:12", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T16:59:13", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T16:59:15", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T16:59:17", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T16:59:18", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T16:59:20", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T16:59:21", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T16:59:23", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T16:59:24", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T16:59:26", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T16:59:27", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T16:59:29", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T16:59:31", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T16:59:32", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T16:59:34", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T16:59:35", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T16:59:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T16:59:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T16:59:40", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T16:59:41", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T16:59:43", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T16:59:45", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T16:59:46", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T16:59:48", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T16:59:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T16:59:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T16:59:53", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T16:59:54", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T16:59:56", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T16:59:57", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T16:59:59", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T17:00:00", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T17:00:02", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T17:00:04", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T17:00:05", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T17:00:07", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T17:00:08", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T17:00:10", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T17:00:11", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T17:00:13", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T17:00:14", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T17:00:16", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T17:00:37", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:00:43", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 8, "total_ms": 28476.6}
+{"ts": "2026-08-29T17:00:59", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T17:01:17", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:01:23", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "schema_invalid", "reason": "model did not produce a valid response after 2 attempts: claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:01:23", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "schema_invalid", "claims": 0, "citations": 0, "total_ms": 25144.8}
+{"ts": "2026-08-29T17:01:24", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T17:01:45", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:01:50", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "schema_invalid", "reason": "model did not produce a valid response after 2 attempts: claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:01:50", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "schema_invalid", "claims": 0, "citations": 0, "total_ms": 27981.3}
+{"ts": "2026-08-29T17:01:52", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T17:02:12", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:02:17", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 3, "total_ms": 26069.4}
+{"ts": "2026-08-29T17:02:35", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T17:03:01", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 2, "citations": 2, "total_ms": 27959.1}
+{"ts": "2026-08-29T17:03:15", "level": "INFO", "logger": "faiss.loader", "msg": "Loading faiss."}
+{"ts": "2026-08-29T17:03:15", "level": "INFO", "logger": "faiss.loader", "msg": "Successfully loaded faiss."}
+{"ts": "2026-08-29T17:03:16", "level": "INFO", "logger": "core.index", "msg": "index loaded", "chunks": 1056, "dim": 384}
+{"ts": "2026-08-29T17:03:26", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T17:03:47", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:03:54", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 29313.5}
+{"ts": "2026-08-29T17:04:11", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T17:04:31", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 6, "total_ms": 21616.2}
+{"ts": "2026-08-29T17:04:47", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T17:05:07", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:05:13", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "schema_invalid", "reason": "model did not produce a valid response after 2 attempts: claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:05:13", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "schema_invalid", "claims": 0, "citations": 0, "total_ms": 27851.5}
+{"ts": "2026-08-29T17:05:15", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T17:05:36", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:05:45", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 31241.7}
+{"ts": "2026-08-29T17:06:08", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T17:06:29", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:06:34", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "schema_invalid", "reason": "model did not produce a valid response after 2 attempts: claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:06:34", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "schema_invalid", "claims": 0, "citations": 0, "total_ms": 28013.6}
+{"ts": "2026-08-29T17:06:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T17:06:56", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:07:02", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "schema_invalid", "reason": "model did not produce a valid response after 2 attempts: claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:07:02", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "schema_invalid", "claims": 0, "citations": 0, "total_ms": 27351.9}
+{"ts": "2026-08-29T17:07:03", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T17:07:36", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 3, "citations": 3, "total_ms": 34654.2}
+{"ts": "2026-08-29T17:07:58", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "faiss.loader", "msg": "Loading faiss."}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "faiss.loader", "msg": "Successfully loaded faiss."}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "core.index", "msg": "index loaded", "chunks": 1056, "dim": 384}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/health \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/documents \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/documents/definitely_not_a_document \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/documents \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/documents/ahmedabad_heat_action_plan_2017 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/api/ask \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/api/ask \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/api/ask \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/api/ask \"HTTP/1.1 422 Unprocessable Entity\""}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/api/advisory \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/api/advisory \"HTTP/1.1 422 Unprocessable Entity\""}
+{"ts": "2026-08-29T17:08:12", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/documents \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:13", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/page/ahmedabad_heat_action_plan_2017/1 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:13", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/documents \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:13", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/page/ahmedabad_heat_action_plan_2017/99999 \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T17:08:13", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/documents \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:14", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/page/ahmedabad_heat_action_plan_2017/1?boxes=not+json \"HTTP/1.1 400 Bad Request\""}
+{"ts": "2026-08-29T17:08:14", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/api/documents/upload \"HTTP/1.1 400 Bad Request\""}
+{"ts": "2026-08-29T17:08:14", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/jobs/deadbeef \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T17:08:14", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/metrics \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T17:08:14", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/api/figures/..%2Fconfig.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T17:08:22", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:08:28", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "schema_invalid", "reason": "model did not produce a valid response after 2 attempts: claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T17:08:28", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "schema_invalid", "claims": 0, "citations": 0, "total_ms": 32523.0}
+{"ts": "2026-08-29T17:08:30", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}

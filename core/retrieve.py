@@ -301,7 +301,8 @@ def retrieve(
         head, tail = results[:top_n], results[top_n:]
         with StageTimer("retrieve.rerank", log, candidates=len(head)):
             reranker = load_reranker(cfg)
-            scores = reranker.predict([(query, r.chunk.text) for r in head])
+            scores = reranker.predict([(query, r.chunk.text) for r in head],
+                                      show_progress_bar=False)
         for r, s in zip(head, scores):
             r.rerank_score = float(s)
             r.score = float(s)

@@ -1,0 +1,5 @@
+{
+  "status": "NOT_AVAILABLE",
+  "reason": "no hand-transcribed pages in /Users/aditya/Downloads/genai IA1/heatdoc/eval/ocr_gold. Run scripts/pick_ocr_gold.py to choose the 20 pages, transcribe them, then re-run. Synthetic noise is NOT substituted here.",
+  "n_pages": 0
+}
