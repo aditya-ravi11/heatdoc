@@ -112,7 +112,7 @@ does not.
 | dense only | 0.533 | 0.800 | 0.867 | 0.665 | 43 ms |
 | BM25 only | 0.667 | 1.000 | 1.000 | 0.774 | 32 ms |
 | hybrid, no rerank | 0.600 | 0.933 | 1.000 | 0.741 | 47 ms |
-| **hybrid + rerank** | **0.800** | **1.000** | **1.000** | **0.889** | 1,508 ms |
+| **hybrid + rerank** | **0.800** | **1.000** | **1.000** | **0.889** | 1,481 ms |
 
 **Three findings.**
 
@@ -126,7 +126,7 @@ does not.
 2. **The cross-encoder recovers and then exceeds it** (MRR 0.889). Reranking is
    doing the work that fusion alone did not.
 
-3. **That gain costs 30–45× in latency** (1,508 ms vs 32–47 ms) for +0.13 R@1.
+3. **That gain costs 30–45× in latency** (1,481 ms vs 33–49 ms) for +0.13 R@1.
    Whether that trade is worth making depends on the deployment, and the
    evidence for both sides is in the table.
 
@@ -233,28 +233,59 @@ single aggregate rate would have hidden them.
 
 ## 5. Latency
 
-**What it shows.** Where the wall clock goes, per stage.
+Measured on a clean machine with nothing else running. An earlier run had the
+test suite executing concurrently and reported 3,290 ms where the clean figure
+is 1,481 ms; those numbers were discarded rather than published with a caveat.
 
-- Retrieval without reranking: ~16 ms warm.
-- Retrieval with the cross-encoder: ~1,500 ms.
-- Generation on local `llama3.2:3b`: ~20,000–28,000 ms, dominating everything.
-- Verification: ~1–2 ms, negligible.
+**Retrieval, per arm (p50 / p95, ms):**
 
-**The point.** Verification is effectively free, so the argument for it is not a
-cost-benefit trade. Generation dominates, which is why the retrieval-only
-ablations are run without an LLM at all — that decision is what makes the sweep
-finish in ~35 minutes rather than hours.
+| Arm | p50 | p95 |
+| --- | --- | --- |
+| BM25 only | 33 | 38 |
+| dense only | 46 | 946 |
+| hybrid, no rerank | 49 | 54 |
+| hybrid + rerank | 1,481 | 2,316 |
 
-**Also worth reporting.** Two engineering faults found while measuring, both of
-which would have corrupted this table:
+**Full pipeline, per stage (baseline arm, ms):**
 
-1. The query embedder was being reloaded from disk on every call. Retrieval was
-   5,240 ms; memoising it made it 16 ms. The latency table would otherwise have
-   been reporting model loading, not retrieval.
-2. FAISS and PyTorch each bundle their own OpenMP runtime, and the process
-   aborts when the second initialises. Measured on this machine, it survives
-   only at `OMP_NUM_THREADS=1`. The failure is import-order dependent and
-   therefore intermittent.
+| Stage | p50 | p95 |
+| --- | --- | --- |
+| retrieve | 1,600 | 1,924 |
+| generate | 25,460 | 29,986 |
+| verify | **1** | **2** |
+| **total** | **26,925** | **31,560** |
+
+**Finding 1 — verification is free.** 1 ms against a 26,925 ms total: four
+orders of magnitude below generation. The case for keeping the verification
+stage is therefore not a cost-benefit trade at all. Whatever it buys, it buys
+for nothing.
+
+**Finding 2 — generation dominates completely**, at 95% of wall clock. This is
+what justifies running Ablations 1, 3 and 4 with no LLM call: those arms finish
+in seconds rather than the ~12 minutes a generation arm takes, and the full
+sweep lands in ~36 minutes instead of hours.
+
+**Finding 3 — reranking is the only meaningful retrieval cost**, 1,481 ms
+against 33–49 ms for every other configuration. Against a 25 s generation step
+it disappears; in a retrieval-only deployment it would be the dominant cost, and
+the R@1 gain of +0.13 would have to justify it.
+
+**Two engineering faults found while measuring latency**, both of which would
+have corrupted this table:
+
+1. The query embedder was rebuilt from disk on every call. Retrieval measured
+   5,240 ms; memoising it gives 16 ms without reranking. The table would have
+   been reporting model loading rather than retrieval.
+2. FAISS and PyTorch each bundle their own OpenMP runtime and the process aborts
+   when the second initialises. Measured on this machine, it survives only at
+   `OMP_NUM_THREADS=1`. The failure is import-order dependent and therefore
+   intermittent — the worst kind for a long sweep.
+
+**Reproducibility note.** This run's quality metrics are identical to the
+previous one to three decimal places (numeric 0.852, citation precision 1.000,
+faithfulness 0.800, abstention 1.000/0.000) despite different machine load,
+which is the fixed seeds and temperature 0 behaving as intended. Only latency
+moved.
 
 `results/figures/latency_breakdown.png`.
 

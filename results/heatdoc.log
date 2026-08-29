@@ -3216,3 +3216,378 @@
 {"ts": "2026-08-29T19:19:17", "level": "WARNING", "logger": "core.verify", "msg": "unsupported claim", "claim": "The threshold is 45 degrees.", "reason": "asserts number(s) 45 that appear in no cited evidence"}
 {"ts": "2026-08-29T19:19:17", "level": "WARNING", "logger": "core.verify", "msg": "unsupported claim", "claim": "The threshold is 45 degrees.", "reason": "asserts number(s) 45 that appear in no cited evidence"}
 {"ts": "2026-08-29T19:19:17", "level": "WARNING", "logger": "core.verify", "msg": "unsupported claim", "claim": "The threshold is 45 degrees.", "reason": "asserts number(s) 45 that appear in no cited evidence"}
+{"ts": "2026-08-29T19:19:26", "level": "INFO", "logger": "faiss.loader", "msg": "Loading faiss."}
+{"ts": "2026-08-29T19:19:26", "level": "INFO", "logger": "faiss.loader", "msg": "Successfully loaded faiss."}
+{"ts": "2026-08-29T19:19:26", "level": "INFO", "logger": "core.index", "msg": "index loaded", "chunks": 1056, "dim": 384}
+{"ts": "2026-08-29T19:19:30", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/modules.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:30", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/modules.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:30", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config_sentence_transformers.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:30", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config_sentence_transformers.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:30", "level": "INFO", "logger": "sentence_transformers.base.model", "msg": "Loading SentenceTransformer model from BAAI/bge-small-en-v1.5."}
+{"ts": "2026-08-29T19:19:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config_sentence_transformers.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config_sentence_transformers.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/README.md \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/modules.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/modules.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/sentence_bert_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:31", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/sentence_bert_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:32", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/adapter_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:32", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:32", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:32", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/processor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:33", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:33", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/video_preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:33", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:33", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:33", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:34", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:35", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/tree/main?recursive=true&expand=false \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:35", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/1_Pooling/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:35", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/1_Pooling%2Fconfig.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:35", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/2_Normalize/config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:35", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:35", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8285}
+{"ts": "2026-08-29T19:19:35", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.778}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8134}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8349}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7944}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7776}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7931}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7856}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8557}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8031}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7471}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.8143}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7678}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7924}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7689}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.5653}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.4556}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7151}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "dense", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.7404}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 31.1279}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 18.8116}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 38.1041}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 31.6828}
+{"ts": "2026-08-29T19:19:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 41.4638}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 50.9154}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 27.2296}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 46.1022}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 71.8291}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 19.7015}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 31.8405}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 24.863}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 23.3875}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 16.1376}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 42.6671}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 13.8511}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 15.6297}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 18.8116}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "bm25", "returned": 10, "candidates": 10, "reranked": false, "top_score": 21.7884}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0323}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0318}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0325}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0325}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T19:19:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0323}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0325}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0328}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0315}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0164}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.032}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": false, "top_score": 0.0264}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/modules.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:38", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/modules.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:39", "level": "INFO", "logger": "sentence_transformers.base.model", "msg": "No modules.json found for cross-encoder/ms-marco-MiniLM-L-6-v2, initializing a new CrossEncoder model."}
+{"ts": "2026-08-29T19:19:39", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2 \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:39", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:39", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:40", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:40", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:40", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/adapter_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:40", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/adapter_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:40", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:41", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:41", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:41", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/processor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:41", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/processor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:41", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:42", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:42", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/video_preprocessor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:42", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/video_preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:42", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:42", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/preprocessor_config.json \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:43", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/tokenizer_config.json \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:44", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/cross-encoder/ms-marco-MiniLM-L6-v2/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer_config.json \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false \"HTTP/1.1 404 Not Found\""}
+{"ts": "2026-08-29T19:19:45", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main?recursive=true&expand=false \"HTTP/1.1 307 Temporary Redirect\""}
+{"ts": "2026-08-29T19:19:46", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main?recursive=true&expand=false \"HTTP/1.1 200 OK\""}
+{"ts": "2026-08-29T19:19:47", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T19:19:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T19:19:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T19:19:52", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T19:19:53", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T19:19:55", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T19:19:56", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T19:19:58", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T19:19:59", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T19:20:01", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T19:20:02", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T19:20:04", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T19:20:05", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T19:20:07", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T19:20:08", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T19:20:10", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:20:11", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:20:13", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T19:20:14", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T19:20:16", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T19:20:17", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T19:20:19", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T19:20:20", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T19:20:22", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T19:20:23", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T19:20:25", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T19:20:26", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T19:20:28", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T19:20:29", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T19:20:31", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T19:20:32", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T19:20:34", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T19:20:35", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T19:20:37", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T19:20:38", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:20:40", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:20:41", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T19:20:43", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T19:20:44", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T19:20:46", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T19:20:47", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T19:20:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T19:20:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T19:20:52", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T19:20:53", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T19:20:55", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T19:20:56", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T19:20:58", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T19:20:59", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T19:21:01", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T19:21:02", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T19:21:03", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T19:21:05", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T19:21:06", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:21:08", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:21:09", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T19:21:11", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T19:21:13", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T19:21:32", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:21:38", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 8, "total_ms": 27126.9}
+{"ts": "2026-08-29T19:21:54", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T19:22:12", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:22:16", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:22:16", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 24135.2}
+{"ts": "2026-08-29T19:22:32", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T19:22:52", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:22:58", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:22:58", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 26923.6}
+{"ts": "2026-08-29T19:23:14", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T19:23:35", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:23:39", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 3, "total_ms": 26074.7}
+{"ts": "2026-08-29T19:23:56", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T19:24:15", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 2, "citations": 2, "total_ms": 20538.2}
+{"ts": "2026-08-29T19:24:34", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T19:24:55", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:25:01", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 28848.9}
+{"ts": "2026-08-29T19:25:17", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T19:25:36", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 6, "total_ms": 20197.5}
+{"ts": "2026-08-29T19:25:51", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T19:26:11", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:26:17", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:26:17", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 5, "total_ms": 26855.2}
+{"ts": "2026-08-29T19:26:33", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T19:26:54", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:27:02", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 30577.5}
+{"ts": "2026-08-29T19:27:25", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T19:27:45", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:27:50", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:27:50", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27066.7}
+{"ts": "2026-08-29T19:28:07", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T19:28:28", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:28:33", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:28:33", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27306.4}
+{"ts": "2026-08-29T19:28:50", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T19:29:22", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 3, "citations": 3, "total_ms": 33116.1}
+{"ts": "2026-08-29T19:29:43", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T19:30:05", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:30:12", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:30:12", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 7, "total_ms": 30253.5}
+{"ts": "2026-08-29T19:30:29", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T19:30:59", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 6, "citations": 6, "total_ms": 31385.5}
+{"ts": "2026-08-29T19:31:15", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T19:31:35", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:31:40", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:31:40", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27602.3}
+{"ts": "2026-08-29T19:31:59", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:31:59", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "weak_retrieval", "reason": "best passage similarity 0.565 is below the 0.62 floor; the corpus does not appear to cover this question"}
+{"ts": "2026-08-29T19:31:59", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "weak_retrieval", "claims": 0, "citations": 0, "total_ms": 1902.4}
+{"ts": "2026-08-29T19:32:01", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:32:01", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "weak_retrieval", "reason": "best passage similarity 0.501 is below the 0.62 floor; the corpus does not appear to cover this question"}
+{"ts": "2026-08-29T19:32:01", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "weak_retrieval", "claims": 0, "citations": 0, "total_ms": 1726.9}
+{"ts": "2026-08-29T19:32:03", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T19:32:22", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "model_abstained", "reason": "The specific temperature threshold for Reykjavik, Iceland is not mentioned in the provided evidence."}
+{"ts": "2026-08-29T19:32:22", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "model_abstained", "claims": 0, "citations": 0, "total_ms": 21361.7}
+{"ts": "2026-08-29T19:32:24", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T19:32:38", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "model_abstained", "reason": "The evidence does not contain the answer. The heat wave alert threshold for Chennai in 2031 is not mentioned in the provided documents."}
+{"ts": "2026-08-29T19:32:38", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "model_abstained", "claims": 0, "citations": 0, "total_ms": 16285.9}
+{"ts": "2026-08-29T19:32:40", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T19:32:58", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:33:04", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 8, "total_ms": 25461.8}
+{"ts": "2026-08-29T19:33:20", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T19:33:37", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:33:42", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:33:42", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 24017.6}
+{"ts": "2026-08-29T19:33:58", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T19:34:17", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:34:23", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:34:23", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27063.2}
+{"ts": "2026-08-29T19:34:40", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T19:35:00", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:35:04", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 3, "total_ms": 25312.5}
+{"ts": "2026-08-29T19:35:21", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T19:35:40", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 2, "citations": 2, "total_ms": 21000.2}
+{"ts": "2026-08-29T19:35:59", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T19:36:19", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:36:25", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27507.2}
+{"ts": "2026-08-29T19:36:41", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T19:37:00", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 6, "total_ms": 20528.1}
+{"ts": "2026-08-29T19:37:15", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T19:37:35", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:37:41", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:37:41", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 5, "total_ms": 26965.1}
+{"ts": "2026-08-29T19:37:57", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T19:38:18", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:38:27", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 30914.5}
+{"ts": "2026-08-29T19:38:49", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T19:39:09", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:39:14", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:39:14", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27122.2}
+{"ts": "2026-08-29T19:39:32", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T19:39:52", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:39:57", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:39:57", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 26951.9}
+{"ts": "2026-08-29T19:40:15", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T19:40:46", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 3, "citations": 3, "total_ms": 33284.4}
+{"ts": "2026-08-29T19:41:07", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T19:41:29", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:41:35", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:41:35", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 7, "total_ms": 30116.1}
+{"ts": "2026-08-29T19:41:53", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T19:42:23", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 6, "citations": 6, "total_ms": 31849.4}
+{"ts": "2026-08-29T19:42:39", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T19:42:59", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:43:04", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:43:04", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27211.0}
+{"ts": "2026-08-29T19:43:23", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:43:39", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "model_abstained", "reason": "The evidence does not contain information about the winner of the 2019 Cricket World Cup."}
+{"ts": "2026-08-29T19:43:39", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "model_abstained", "claims": 0, "citations": 0, "total_ms": 18722.5}
+{"ts": "2026-08-29T19:43:41", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:43:57", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "model_abstained", "reason": "The evidence does not contain information about the capital of France."}
+{"ts": "2026-08-29T19:43:57", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "model_abstained", "claims": 0, "citations": 0, "total_ms": 18057.4}
+{"ts": "2026-08-29T19:43:59", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T19:44:18", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "model_abstained", "reason": "The specific temperature threshold for Reykjavik, Iceland is not mentioned in the provided evidence."}
+{"ts": "2026-08-29T19:44:18", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "model_abstained", "claims": 0, "citations": 0, "total_ms": 20422.4}
+{"ts": "2026-08-29T19:44:20", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T19:44:34", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "model_abstained", "reason": "The evidence does not contain the answer. The heat wave alert threshold for Chennai in 2031 is not mentioned in the provided documents."}
+{"ts": "2026-08-29T19:44:34", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "model_abstained", "claims": 0, "citations": 0, "total_ms": 16157.1}
+{"ts": "2026-08-29T19:44:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.316}
+{"ts": "2026-08-29T19:44:53", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:44:59", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 8, "total_ms": 25418.0}
+{"ts": "2026-08-29T19:45:15", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.5847}
+{"ts": "2026-08-29T19:45:33", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:45:38", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:45:38", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 24048.7}
+{"ts": "2026-08-29T19:45:54", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.2209}
+{"ts": "2026-08-29T19:46:13", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:46:19", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:46:19", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27312.0}
+{"ts": "2026-08-29T19:46:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.2391}
+{"ts": "2026-08-29T19:46:55", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:46:59", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 3, "total_ms": 25289.0}
+{"ts": "2026-08-29T19:47:17", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.3968}
+{"ts": "2026-08-29T19:47:36", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 2, "citations": 2, "total_ms": 20921.8}
+{"ts": "2026-08-29T19:47:55", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 2.8542}
+{"ts": "2026-08-29T19:48:14", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:48:20", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27241.1}
+{"ts": "2026-08-29T19:48:36", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.141}
+{"ts": "2026-08-29T19:48:55", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 6, "total_ms": 20308.3}
+{"ts": "2026-08-29T19:49:11", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.7333}
+{"ts": "2026-08-29T19:49:30", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:49:36", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:49:36", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 5, "total_ms": 26954.8}
+{"ts": "2026-08-29T19:49:53", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.9399}
+{"ts": "2026-08-29T19:50:13", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:50:21", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 30736.4}
+{"ts": "2026-08-29T19:50:44", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.4856}
+{"ts": "2026-08-29T19:51:04", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:51:09", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:51:09", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27127.8}
+{"ts": "2026-08-29T19:51:27", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 7.9354}
+{"ts": "2026-08-29T19:51:47", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:51:52", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:51:52", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27046.0}
+{"ts": "2026-08-29T19:52:10", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 6.8182}
+{"ts": "2026-08-29T19:52:41", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 3, "citations": 3, "total_ms": 33144.4}
+{"ts": "2026-08-29T19:53:01", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 5.015}
+{"ts": "2026-08-29T19:53:23", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:53:30", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:53:30", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 7, "total_ms": 30421.7}
+{"ts": "2026-08-29T19:53:48", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 8.4907}
+{"ts": "2026-08-29T19:54:17", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 6, "citations": 6, "total_ms": 31425.7}
+{"ts": "2026-08-29T19:54:33", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 4.1528}
+{"ts": "2026-08-29T19:54:53", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}
+{"ts": "2026-08-29T19:54:58", "level": "INFO", "logger": "core.generate", "msg": "repaired question-echo claims after retry", "claims": 1}
+{"ts": "2026-08-29T19:54:58", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": false, "abstain_reason": null, "claims": 1, "citations": 2, "total_ms": 27131.1}
+{"ts": "2026-08-29T19:55:17", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:55:17", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "weak_retrieval", "reason": "best passage similarity 0.565 is below the 0.62 floor; the corpus does not appear to cover this question"}
+{"ts": "2026-08-29T19:55:17", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "weak_retrieval", "claims": 0, "citations": 0, "total_ms": 1654.1}
+{"ts": "2026-08-29T19:55:18", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0141}
+{"ts": "2026-08-29T19:55:18", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "weak_retrieval", "reason": "best passage similarity 0.501 is below the 0.62 floor; the corpus does not appear to cover this question"}
+{"ts": "2026-08-29T19:55:18", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "weak_retrieval", "claims": 0, "citations": 0, "total_ms": 1633.1}
+{"ts": "2026-08-29T19:55:20", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0143}
+{"ts": "2026-08-29T19:55:39", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "model_abstained", "reason": "The specific temperature threshold for Reykjavik, Iceland is not mentioned in the provided evidence."}
+{"ts": "2026-08-29T19:55:39", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "model_abstained", "claims": 0, "citations": 0, "total_ms": 21109.1}
+{"ts": "2026-08-29T19:55:41", "level": "INFO", "logger": "core.retrieve", "msg": "retrieved", "mode": "hybrid", "returned": 10, "candidates": 10, "reranked": true, "top_score": 0.0147}
+{"ts": "2026-08-29T19:55:56", "level": "INFO", "logger": "core.generate", "msg": "abstained", "abstain_reason": "model_abstained", "reason": "The evidence does not contain the answer. The heat wave alert threshold for Chennai in 2031 is not mentioned in the provided documents."}
+{"ts": "2026-08-29T19:55:56", "level": "INFO", "logger": "core.advisory", "msg": "answered", "abstained": true, "abstain_reason": "model_abstained", "claims": 0, "citations": 0, "total_ms": 16131.4}
+{"ts": "2026-08-29T19:55:57", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/retrieval_curves.png"}
+{"ts": "2026-08-29T19:55:58", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/confidence_vs_accuracy.png"}
+{"ts": "2026-08-29T19:55:58", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/cer_before_after.png"}
+{"ts": "2026-08-29T19:55:58", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/latency_breakdown.png"}
+{"ts": "2026-08-29T19:55:58", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/abstention_rates.png"}
+{"ts": "2026-08-29T19:55:58", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/answer_quality.png"}
+{"ts": "2026-08-29T19:55:59", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/corpus_routing.png"}
