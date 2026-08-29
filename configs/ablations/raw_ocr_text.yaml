@@ -9,3 +9,11 @@ correct:
   enabled: false
 chunk:
   use_corrected_text: false
+
+# Its own index directory. ``chunk.use_corrected_text`` is consumed by the
+# chunker at index-build time, not at query time, so pointing this arm at the
+# default index would silently re-run the baseline: same chunks, same
+# retrieval, and at temperature 0 the same generations. Build it with
+#     python scripts/build_index.py --overlay configs/ablations/raw_ocr_text.yaml
+paths:
+  index: data/index_raw

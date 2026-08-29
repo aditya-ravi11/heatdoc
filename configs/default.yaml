@@ -92,12 +92,32 @@ correct:
   model_dir: models/ocr_corrector
   base_model: google/byt5-small
   device: auto                 # auto | cpu | mps
-  max_input_chars: 512
-  max_new_tokens: 640
-  batch_size: 8
+  # Must match the width the model was trained at (train/train_local.py pads to
+  # 128 bytes). Lines longer than this are passed through untouched rather than
+  # sent to a model that never saw sequences that long.
+  max_input_chars: 128
+  # Outputs are the same length as inputs for a correction task, so 640 decoder
+  # steps is five times what any line needs and costs proportionally.
+  max_new_tokens: 192
+  batch_size: 16
   # Only route lines through the corrector when they look damaged; clean lines
   # are passed through untouched to avoid the model introducing new errors.
   apply_below_conf: 90.0
+  # Confidence alone is the wrong admission test. The bottom tier of this
+  # corpus is chart axis labels, rotated captions, and Odia/Gujarati/Hindi
+  # pages OCR'd with lang: eng -- not damaged English, so not repairable, and
+  # a byt5 corrector handed unrepairable input invents rather than declines.
+  #
+  # The grid in results/correction_gate_calibration.csv (36 gates over 4,318
+  # stored raw/corrected pairs) shows length, not confidence, is what predicts
+  # damage. A conf>=60 floor costs 63% of coverage to halve severe shrink;
+  # min_chars=10 costs 23% to cut it 5.5x and eliminate all 96 emptied lines.
+  # 15 is the knee: 68% coverage, 0.5% severe shrink, 0 emptied.
+  min_chars: 15
+  # Deliberately inert. The same grid shows a confidence floor buys ~0.2pp of
+  # severe shrink beyond what min_chars already gives, for 18-26 points of
+  # coverage. Kept as a switch so the claim stays falsifiable.
+  apply_above_conf: 0.0
   num_beams: 1
 
 # --- Stage 5: chunking ----------------------------------------------------

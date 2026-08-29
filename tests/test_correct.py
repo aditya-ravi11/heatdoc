@@ -153,12 +153,35 @@ class TestCorrectDocument:
         assert stats.lines_seen == 0
 
     def test_stats_report_the_change_rate(self, cfg: Config) -> None:
-        lines = [_line("aaa bbb ccc", 50.0), _line("ddd eee fff", 50.0)]
+        # Long enough to clear correct.min_chars: this test is about the
+        # change-rate arithmetic, not about the admission gate.
+        lines = [_line("aaa bbb ccc ddd eee", 50.0), _line("fff ggg hhh iii jjj", 50.0)]
         stats = correct_document(_FakeDoc([_FakePage(lines)]), cfg, corrector=_StubCorrector())
 
         assert stats.lines_corrected == 2
         assert stats.lines_changed == 2
         assert stats.to_dict()["change_rate"] == 1.0
+
+    def test_short_lines_are_rejected_and_counted_separately(self, cfg: Config) -> None:
+        """A length rejection must not be reported as a confidence rejection.
+
+        The gate in results/correction_gate_calibration.csv was chosen because
+        length, not confidence, predicts whether the corrector damages a line.
+        If both rejections landed in one counter, that distinction would be
+        invisible in every report the counter feeds.
+        """
+        cfg = cfg.with_override("correct.min_chars", 15)
+        short = _line("oon oe", 50.0)          # 6 chars, low confidence
+        long = _line("severe haat wava today", 50.0)
+        stub = _StubCorrector()
+
+        stats = correct_document(_FakeDoc([_FakePage([short, long])]), cfg, corrector=stub)
+
+        assert stub.seen == ["severe haat wava today"]
+        assert short.corrected_text is None
+        assert stats.lines_skipped_too_short == 1
+        assert stats.lines_skipped_high_conf == 0
+        assert stats.lines_corrected == 1
 
 
 class TestChunkUsesConfiguredText:

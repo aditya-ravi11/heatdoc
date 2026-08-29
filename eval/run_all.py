@@ -117,9 +117,24 @@ def preflight(arm: Arm, cfg: Config) -> str | None:
     """
     if arm.name == "llm_groq" and not groq_available(cfg):
         return "SKIPPED: no GROQ_API_KEY"
-    if arm.name == "raw_ocr_text" and not weights_available(cfg):
-        return ("SKIPPED: no trained corrector at models/ocr_corrector, so corrected and raw "
-                "text are identical and the comparison is vacuous")
+    if arm.name == "raw_ocr_text":
+        if not weights_available(cfg):
+            return ("SKIPPED: no trained corrector at models/ocr_corrector, so corrected and raw "
+                    "text are identical and the comparison is vacuous")
+        # This arm is only meaningful against an index built from raw OCR text.
+        # ``chunk.use_corrected_text`` is read by the chunker at build time, so
+        # an arm pointed at the corrected index reproduces the baseline exactly
+        # -- same chunks, same retrieval, and at temperature 0 the same
+        # generations -- while reporting under its own config hash. That is a
+        # fabricated null result, so refuse to produce it.
+        index_dir = cfg.path("paths.index")
+        default_index = Config.load(None).path("paths.index")
+        if index_dir == default_index:
+            return ("SKIPPED: arm shares the default index directory, so it would re-run the "
+                    "baseline under a different config hash; set paths.index in the overlay")
+        if not (index_dir / "index_manifest.json").exists():
+            return (f"SKIPPED: no raw-text index at {index_dir}; build it with "
+                    f"python scripts/build_index.py --overlay configs/ablations/raw_ocr_text.yaml")
     if arm.needs_generation:
         try:
             get_backend(cfg).health()

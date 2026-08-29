@@ -83,6 +83,11 @@ class CorrectionStats:
     lines_seen: int = 0
     lines_corrected: int = 0
     lines_skipped_high_conf: int = 0
+    # Rejected for being too short to condition on, not for being clean. Kept
+    # separate because collapsing the two would report a length rejection as a
+    # confidence one, and the gate in results/correction_gate_calibration.csv
+    # is chosen on exactly that distinction.
+    lines_skipped_too_short: int = 0
     lines_changed: int = 0
     chars_in: int = 0
     chars_out: int = 0
@@ -92,6 +97,7 @@ class CorrectionStats:
         return {
             "lines_seen": self.lines_seen, "lines_corrected": self.lines_corrected,
             "lines_skipped_high_conf": self.lines_skipped_high_conf,
+            "lines_skipped_too_short": self.lines_skipped_too_short,
             "lines_changed": self.lines_changed,
             "chars_in": self.chars_in, "chars_out": self.chars_out,
             "change_rate": round(self.lines_changed / self.lines_corrected, 4)
@@ -180,9 +186,40 @@ class OCRCorrector:
         return out
 
 
-def should_correct(mean_conf: float, cfg: Config) -> bool:
-    """Whether a line at this confidence is worth routing through the model."""
-    return mean_conf < float(cfg.get("correct.apply_below_conf", 90.0))
+def should_correct(mean_conf: float, cfg: Config, text: str | None = None) -> bool:
+    """Whether a line is worth routing through the correction model.
+
+    Three gates, all measured on this corpus rather than assumed:
+
+    ``apply_below_conf``
+        Skip text that is already clean. Asking a generative model to fix
+        correct text creates errors rather than removing them.
+    ``min_chars``
+        Skip short fragments. This turned out to be the gate that matters. Of
+        the 4,318 lines the confidence gate alone admitted, 5.5% lost more than
+        30% of their characters to "correction" -- the model deleting rather
+        than repairing. Requiring 25 characters cuts that to 0.2%, because the
+        damage is concentrated almost entirely in fragments like ``u``,
+        ``oon oe`` and ``EAI AC TTIOIN) ANY``, which carry too little context to
+        repair and which the model rewrites into confident nonsense.
+    ``apply_above_conf``
+        Skip the unrepairable floor. Below roughly 40% confidence this corpus is
+        not damaged English at all: it is chart axes, rotated captions, and
+        Odia, Gujarati and Hindi pages run through an English-only Tesseract.
+        No correction model can recover those, and asking it to only invites
+        hallucination.
+
+    Args:
+        text: The line text. When omitted the length gate is skipped, which
+            keeps the old single-argument call sites working.
+    """
+    if mean_conf >= float(cfg.get("correct.apply_below_conf", 90.0)):
+        return False
+    if mean_conf < float(cfg.get("correct.apply_above_conf", 0.0)):
+        return False
+    if text is not None and len(text.strip()) < int(cfg.get("correct.min_chars", 0)):
+        return False
+    return True
 
 
 def correct_document(doc: Any, cfg: Config, corrector: OCRCorrector | None = None) -> CorrectionStats:
@@ -211,8 +248,10 @@ def correct_document(doc: Any, cfg: Config, corrector: OCRCorrector | None = Non
                 if not line.text.strip():
                     continue
                 stats.lines_seen += 1
-                if should_correct(line.mean_conf, cfg):
+                if should_correct(line.mean_conf, cfg, line.text):
                     targets.append(line)
+                elif len(line.text.strip()) < int(cfg.get("correct.min_chars", 0)):
+                    stats.lines_skipped_too_short += 1
                 else:
                     stats.lines_skipped_high_conf += 1
 

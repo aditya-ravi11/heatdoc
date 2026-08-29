@@ -1,0 +1,26 @@
+{
+  "base_model": "google/byt5-small",
+  "device": "cpu",
+  "epochs_completed": 1,
+  "epochs_planned": 1,
+  "batch_size": 16,
+  "learning_rate": 0.0003,
+  "max_bytes": 128,
+  "dynamic_padding": true,
+  "seed": 42,
+  "train_pairs": 14000,
+  "val_pairs": 3606,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2525380179286003,
+      "val_loss": 0.09323964871000498,
+      "minutes": 173.4
+    }
+  ],
+  "git_commit": "ba8eed41f9659c4f87eb7549e6df48213a11d3fc-dirty",
+  "trained_locally": true,
+  "note": "Trained on-device via MPS rather than Colab. Feasible because the corpus lines are short (p50 80 bytes) and padding is dynamic; the notebook's fixed 512-byte padding wastes 4-6x the compute.",
+  "warning": "Validation loss is on synthetic noise from the same generator that produced training data. It measures inversion of that generator, not real Tesseract repair. Headline CER/WER must come from eval/ocr_gold/.",
+  "is_best": true
+}

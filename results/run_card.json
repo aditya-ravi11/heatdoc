@@ -1,15 +1,15 @@
 {
-  "git_commit": "1533e930957fca8b757a22a05751049b7e3a2bd9-dirty",
+  "git_commit": "ba8eed41f9659c4f87eb7549e6df48213a11d3fc-dirty",
   "seed": 42,
-  "gold_items": 19,
-  "answerable": 15,
+  "gold_items": 60,
+  "answerable": 47,
   "by_type": {
-    "numeric": 6,
-    "table": 4,
-    "factual": 5,
-    "unanswerable": 4
+    "numeric": 15,
+    "table": 12,
+    "factual": 20,
+    "unanswerable": 13
   },
-  "index_chunks": 1056,
+  "index_chunks": 1053,
   "arms_run": [
     "retrieval_dense_only",
     "retrieval_bm25_only",
@@ -19,10 +19,10 @@
     "confidence_gate_on",
     "baseline",
     "no_verify",
-    "verify_strict_abstain"
+    "verify_strict_abstain",
+    "raw_ocr_text"
   ],
   "arms_skipped": {
-    "raw_ocr_text": "SKIPPED: no trained corrector at models/ocr_corrector, so corrected and raw text are identical and the comparison is vacuous",
     "llm_groq": "SKIPPED: no GROQ_API_KEY"
   },
   "ocr": {
@@ -30,7 +30,7 @@
     "reason": "no hand-transcribed pages in /Users/aditya/Downloads/genai IA1/heatdoc/eval/ocr_gold. Run scripts/pick_ocr_gold.py to choose the 20 pages, transcribe them, then re-run. Synthetic noise is NOT substituted here.",
     "n_pages": 0
   },
-  "wall_clock_s": 2189.4,
+  "wall_clock_s": 9167.7,
   "config": {
     "seed": 42,
     "paths": {
@@ -93,9 +93,9 @@
       "model_dir": "models/ocr_corrector",
       "base_model": "google/byt5-small",
       "device": "auto",
-      "max_input_chars": 512,
-      "max_new_tokens": 640,
-      "batch_size": 8,
+      "max_input_chars": 128,
+      "max_new_tokens": 192,
+      "batch_size": 16,
       "apply_below_conf": 90.0,
       "num_beams": 1
     },
