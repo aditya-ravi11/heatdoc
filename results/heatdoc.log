@@ -3591,3 +3591,4 @@
 {"ts": "2026-08-29T19:55:58", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/abstention_rates.png"}
 {"ts": "2026-08-29T19:55:58", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/answer_quality.png"}
 {"ts": "2026-08-29T19:55:59", "level": "INFO", "logger": "eval.figures", "msg": "figure written", "path": "/Users/aditya/Downloads/genai IA1/heatdoc/results/figures/corpus_routing.png"}
+{"ts": "2026-08-29T20:05:00", "level": "WARNING", "logger": "core.generate", "msg": "schema validation failed; retrying", "attempt": 0, "error": "claim 0 restates the question instead of asserting a fact from the evidence; write the answer as a statement"}

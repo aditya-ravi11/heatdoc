@@ -137,6 +137,28 @@ python -m eval.run_all --quick    # retrieval arms only, no LLM calls
 Writes `results/metrics.csv`, `results/ablations.csv`, `results/ocr_metrics.json`,
 `results/run_card.json`, and figures into `results/figures/`.
 
+Note that `--quick` rewrites both CSVs from only the arms it ran, so it drops the
+generation rows. Use it to iterate on retrieval, not to refresh a full results set.
+
+**Ablation 1 runs separately.** Preprocessing changes OCR output rather than
+retrieval ranking, and each arm has to re-OCR pages, so it cannot share the
+harness above:
+
+```bash
+python scripts/ablate_preprocessing.py --pages 16
+```
+
+Writes `results/preprocessing_ablation.csv`. Reports CER against
+`eval/ocr_gold/` where transcriptions exist, and mean confidence beside word
+yield otherwise — never confidence alone, because a configuration can raise it
+by erasing faint characters rather than reading them.
+
+**Routing calibration** (how the text-layer threshold was chosen):
+
+```bash
+python scripts/calibrate_routing.py    # writes results/routing_calibration.csv
+```
+
 ### Web app
 
 ```bash
