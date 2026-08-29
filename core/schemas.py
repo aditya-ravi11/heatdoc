@@ -58,14 +58,17 @@ class BBox:
 
     @property
     def width(self) -> float:
+        """Box width."""
         return self.x1 - self.x0
 
     @property
     def height(self) -> float:
+        """Box height."""
         return self.y1 - self.y0
 
     @property
     def area(self) -> float:
+        """Box area, clamped at zero for inverted boxes."""
         return max(0.0, self.width) * max(0.0, self.height)
 
     def corners(self) -> np.ndarray:
@@ -76,10 +79,12 @@ class BBox:
         )
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {"x0": self.x0, "y0": self.y0, "x1": self.x1, "y1": self.y1, "space": self.space.value}
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "BBox":
+        """Rebuild from :meth:`to_dict` output."""
         return cls(d["x0"], d["y0"], d["x1"], d["y1"], CoordSpace(d.get("space", "pdf_points")))
 
     @classmethod
@@ -181,12 +186,14 @@ class PageTransform:
         )
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         d = asdict(self)
         d["affine"] = list(self.affine) if self.affine is not None else None
         return d
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "PageTransform":
+        """Rebuild from :meth:`to_dict` output."""
         affine = d.get("affine")
         return cls(
             dpi=d["dpi"],
@@ -220,6 +227,7 @@ class Word:
     word_id: int
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "text": self.text, "conf": self.conf, "bbox": self.bbox.to_dict(),
             "block_id": self.block_id, "line_id": self.line_id, "word_id": self.word_id,
@@ -227,6 +235,7 @@ class Word:
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Word":
+        """Rebuild from :meth:`to_dict` output."""
         return cls(d["text"], d["conf"], BBox.from_dict(d["bbox"]), d["block_id"], d["line_id"], d["word_id"])
 
 
@@ -244,13 +253,16 @@ class Line:
 
     @property
     def mean_conf(self) -> float:
+        """Mean OCR word confidence, 0.0 when there are no words."""
         return float(np.mean([w.conf for w in self.words])) if self.words else 0.0
 
     @property
     def min_conf(self) -> float:
+        """Lowest single-word confidence, 0.0 when there are no words."""
         return float(min((w.conf for w in self.words), default=0.0))
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "text": self.text, "corrected_text": self.corrected_text,
             "words": [w.to_dict() for w in self.words], "bbox": self.bbox.to_dict(),
@@ -259,6 +271,7 @@ class Line:
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Line":
+        """Rebuild from :meth:`to_dict` output."""
         return cls(
             d["text"], [Word.from_dict(w) for w in d["words"]], BBox.from_dict(d["bbox"]),
             d["block_id"], d["line_id"], d.get("corrected_text"),
@@ -276,26 +289,32 @@ class Block:
 
     @property
     def text(self) -> str:
+        """Concatenated text of the children, in reading order."""
         return "\n".join(line.text for line in self.lines)
 
     @property
     def corrected_or_raw_text(self) -> str:
+        """Corrected text where stage 4 rewrote a line, raw text otherwise."""
         return "\n".join(line.corrected_text or line.text for line in self.lines)
 
     @property
     def words(self) -> list[Word]:
+        """Every word beneath this node, in reading order."""
         return [w for line in self.lines for w in line.words]
 
     @property
     def mean_conf(self) -> float:
+        """Mean OCR word confidence, 0.0 when there are no words."""
         confs = [w.conf for w in self.words]
         return float(np.mean(confs)) if confs else 0.0
 
     @property
     def min_conf(self) -> float:
+        """Lowest single-word confidence, 0.0 when there are no words."""
         return float(min((w.conf for w in self.words), default=0.0))
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "lines": [ln.to_dict() for ln in self.lines], "bbox": self.bbox.to_dict(),
             "block_id": self.block_id, "is_heading": self.is_heading,
@@ -303,6 +322,7 @@ class Block:
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Block":
+        """Rebuild from :meth:`to_dict` output."""
         return cls(
             [Line.from_dict(ln) for ln in d["lines"]], BBox.from_dict(d["bbox"]),
             d["block_id"], d.get("is_heading", False),
@@ -319,6 +339,7 @@ class RoutingDecision:
     reason: str
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "route": self.route.value, "chars_per_sq_inch": self.chars_per_sq_inch,
             "gibberish_ratio": self.gibberish_ratio, "reason": self.reason,
@@ -326,6 +347,7 @@ class RoutingDecision:
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "RoutingDecision":
+        """Rebuild from :meth:`to_dict` output."""
         return cls(Route(d["route"]), d["chars_per_sq_inch"], d["gibberish_ratio"], d["reason"])
 
 
@@ -344,18 +366,22 @@ class PageRecord:
 
     @property
     def words(self) -> list[Word]:
+        """Every word beneath this node, in reading order."""
         return [w for b in self.blocks for w in b.words]
 
     @property
     def text(self) -> str:
+        """Concatenated text of the children, in reading order."""
         return "\n\n".join(b.text for b in self.blocks)
 
     @property
     def mean_conf(self) -> float:
+        """Mean OCR word confidence, 0.0 when there are no words."""
         confs = [w.conf for w in self.words]
         return float(np.mean(confs)) if confs else 0.0
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "page_number": self.page_number, "width_pt": self.width_pt, "height_pt": self.height_pt,
             "routing": self.routing.to_dict(), "blocks": [b.to_dict() for b in self.blocks],
@@ -365,6 +391,7 @@ class PageRecord:
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "PageRecord":
+        """Rebuild from :meth:`to_dict` output."""
         transform = d.get("transform")
         return cls(
             page_number=d["page_number"], width_pt=d["width_pt"], height_pt=d["height_pt"],
@@ -389,10 +416,12 @@ class DocRecord:
 
     @property
     def page_count(self) -> int:
+        """Number of pages in the document."""
         return len(self.pages)
 
     @property
     def ocr_page_count(self) -> int:
+        """Number of pages that were routed to OCR."""
         return sum(1 for p in self.pages if p.routing.route is Route.OCR)
 
     @property
@@ -401,6 +430,7 @@ class DocRecord:
         return self.page_count > 0 and self.ocr_page_count > self.page_count / 2
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "schema_version": self.schema_version, "doc_id": self.doc_id, "title": self.title,
             "source_path": self.source_path, "content_hash": self.content_hash,
@@ -409,6 +439,7 @@ class DocRecord:
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "DocRecord":
+        """Rebuild from :meth:`to_dict` output."""
         return cls(
             doc_id=d["doc_id"], title=d["title"], source_path=d["source_path"],
             pages=[PageRecord.from_dict(p) for p in d["pages"]],

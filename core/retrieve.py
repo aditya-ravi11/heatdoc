@@ -73,6 +73,7 @@ class Retrieved:
     conf_penalised: bool = False
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "chunk_id": self.chunk.chunk_id, "doc_id": self.chunk.doc_id,
             "page_number": self.chunk.page_number, "row_id": self.row_id,

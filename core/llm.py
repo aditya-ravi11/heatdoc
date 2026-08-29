@@ -135,6 +135,7 @@ class OllamaBackend(LLMBackend):
 
     def complete(self, prompt: str, *, system: str | None = None,
                  json_mode: bool = False) -> LLMResponse:
+        """Return a completion for ``prompt``."""
         payload: dict[str, Any] = {
             "model": self.model,
             "prompt": prompt,
@@ -187,6 +188,7 @@ class GroqBackend(LLMBackend):
         self.max_tokens = int(cfg.get("llm.max_tokens", 1024))
 
     def health(self) -> dict[str, Any]:
+        """Liveness information, or raise :class:`LLMError`."""
         if not self.api_key:
             raise LLMError(
                 f"{self.api_key_env} is not set, so the Groq backend cannot be used.\n"
@@ -196,6 +198,7 @@ class GroqBackend(LLMBackend):
 
     def complete(self, prompt: str, *, system: str | None = None,
                  json_mode: bool = False) -> LLMResponse:
+        """Return a completion for ``prompt``."""
         self.health()
         messages = ([{"role": "system", "content": system}] if system else [])
         messages.append({"role": "user", "content": prompt})

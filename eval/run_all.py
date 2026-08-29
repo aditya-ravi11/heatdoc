@@ -70,6 +70,7 @@ class Arm:
     note: str = ""
 
     def build(self, base: str | None) -> Config:
+        """Resolve this arm's configuration."""
         cfg = Config.load(base, overlays=self.overlays)
         for dotted, value in self.overrides.items():
             cfg = cfg.with_override(dotted, value)
@@ -363,6 +364,7 @@ def write_csv(rows: Sequence[dict[str, Any]], path: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Entry point."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", default=None)
     parser.add_argument("--only", default=None, help="Run only arms whose name contains this")

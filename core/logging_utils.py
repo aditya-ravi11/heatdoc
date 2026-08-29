@@ -28,6 +28,7 @@ class JsonFormatter(logging.Formatter):
     """Renders log records as one JSON object per line."""
 
     def format(self, record: logging.LogRecord) -> str:
+        """Render one log record."""
         payload: dict[str, Any] = {
             "ts": self.formatTime(record, "%Y-%m-%dT%H:%M:%S"),
             "level": record.levelname,
@@ -46,6 +47,7 @@ class HumanFormatter(logging.Formatter):
     """Compact single-line format for interactive runs."""
 
     def format(self, record: logging.LogRecord) -> str:
+        """Render one log record."""
         extras = {
             k: v for k, v in record.__dict__.items()
             if k not in _RESERVED and not k.startswith("_")
@@ -83,6 +85,7 @@ class StructuredAdapter(logging.LoggerAdapter):
     """
 
     def process(self, msg: str, kwargs: Any) -> tuple[str, Any]:
+        """Merge structured fields into the log record."""
         merged = {**(self.extra or {}), **(kwargs.get("extra") or {})}
         kwargs["extra"] = merged
         return msg, kwargs
@@ -116,8 +119,11 @@ def timed(stage: str) -> Callable[[F], F]:
     """Decorator recording a function's wall-clock time under ``stage``."""
 
     def decorator(func: F) -> F:
+        """Wrap the function so its runtime is recorded."""
+
         @functools.wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
+            """Time the call and record it."""
             with StageTimer(stage):
                 return func(*args, **kwargs)
 

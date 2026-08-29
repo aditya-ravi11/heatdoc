@@ -57,6 +57,7 @@ class Claim:
     evidence_ids: list[int]
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {"text": self.text, "evidence_ids": self.evidence_ids}
 
 
@@ -80,6 +81,7 @@ class Citation:
     snippet: str
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "evidence_id": self.evidence_id, "chunk_id": self.chunk_id, "doc_id": self.doc_id,
             "page_number": self.page_number, "bbox": self.bbox, "route": self.route,
@@ -105,6 +107,7 @@ class Answer:
     timings_ms: dict[str, float] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         payload: dict[str, Any] = {
             "answer": self.answer,
             "claims": [c.to_dict() for c in self.claims],
@@ -189,6 +192,43 @@ def is_question_echo(claim_text: str, question: str) -> bool:
         return True
     a_words, b_words = set(a.split()), set(b.split())
     return bool(b_words) and len(a_words & b_words) / len(b_words) >= 0.9 and len(a_words) <= len(b_words) + 2
+
+
+def repair_question_echo(payload: dict[str, Any], question: str) -> dict[str, Any] | None:
+    """Rewrite claims that merely restate the question, using the model's answer.
+
+    The echo guard is right that a question-shaped claim must never pass as a
+    verified claim: the question shares most of its content words with the
+    evidence that answers it, so overlap checks succeed and citation precision
+    is inflated. But rejecting the whole response is the wrong remedy. Measured
+    over the gold set, 34 of 42 schema failures were echoes, and because
+    llama3.2:3b repeats the mistake on retry, 7 of 15 answerable questions
+    abstained outright -- while their ``answer`` field held a perfectly good
+    statement.
+
+    So on the final attempt the echoed claim text is replaced by the answer
+    sentence the model already wrote. Nothing is invented: that sentence is the
+    model's own assertion and its evidence ids are unchanged, and
+    :mod:`core.verify` still has to confirm it against the chunks it cites.
+
+    Returns:
+        A repaired payload, or ``None`` when there is nothing usable to repair
+        with -- no answer text, no claims, or every claim still an echo.
+    """
+    answer = str(payload.get("answer", "")).strip()
+    claims = payload.get("claims")
+    if not answer or not isinstance(claims, list) or not claims:
+        return None
+    if is_question_echo(answer, question):
+        return None
+
+    repaired: list[dict[str, Any]] = []
+    for claim in claims:
+        if not isinstance(claim, dict):
+            return None
+        text = str(claim.get("text", ""))
+        repaired.append({**claim, "text": answer if is_question_echo(text, question) else text})
+    return {**payload, "claims": repaired}
 
 
 def validate_schema(payload: dict[str, Any], evidence_count: int,
@@ -397,6 +437,24 @@ def generate(
                     schema_retries=attempt, timings_ms=timings,
                 )
             last_error = error
+
+        if payload is not None and attempt >= max_retries:
+            # Retries exhausted. Salvage an echo-only failure rather than
+            # discarding an answer whose prose is sound; see
+            # :func:`repair_question_echo`.
+            repaired = repair_question_echo(payload, question)
+            if repaired is not None:
+                ok, error = validate_schema(repaired, len(evidence), question=question)
+                if ok and not repaired["abstained"]:
+                    claims = [Claim(c["text"], list(c["evidence_ids"])) for c in repaired["claims"]]
+                    log.info("repaired question-echo claims after retry",
+                             extra={"claims": len(claims)})
+                    return Answer(
+                        answer=repaired["answer"].strip(), claims=claims,
+                        citations=resolve_citations(claims, evidence), abstained=False,
+                        reason=repaired.get("reason", ""), evidence=evidence, llm=response,
+                        schema_retries=attempt, timings_ms=timings,
+                    )
 
         if attempt < max_retries:
             log.warning("schema validation failed; retrying",

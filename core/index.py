@@ -100,21 +100,26 @@ class IndexPaths:
 
     @property
     def faiss(self) -> Path:
+        """Path to the dense vector index."""
         return self.root / FAISS_FILE
 
     @property
     def bm25(self) -> Path:
+        """Path to the pickled lexical index."""
         return self.root / BM25_FILE
 
     @property
     def manifest(self) -> Path:
+        """Path to the index manifest."""
         return self.root / MANIFEST_FILE
 
     def sqlite(self, cfg: Config) -> Path:
+        """Path to the chunk metadata database."""
         return self.root / str(cfg.get("index.sqlite_file", "metadata.sqlite3"))
 
 
 def index_paths(cfg: Config) -> IndexPaths:
+    """Locations of the three index artifacts for this config."""
     return IndexPaths(cfg.path("paths.index"))
 
 

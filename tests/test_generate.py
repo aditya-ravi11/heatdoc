@@ -15,6 +15,7 @@ import pytest
 from core.chunk import Chunk
 from core.config import Config
 from core.generate import (
+    repair_question_echo,
     AbstainReason, Claim, format_evidence, generate, is_question_echo,
     resolve_citations, should_abstain_early, validate_schema,
 )
@@ -280,3 +281,51 @@ class TestFormatEvidence:
         limit = int(cfg.get("generate.max_evidence_chars"))
         block = format_evidence([_result("c1", "x " * (limit * 2))], cfg)
         assert "[truncated]" in block
+
+
+class TestQuestionEchoRepair:
+    """Salvaging an echo-only failure instead of discarding a sound answer."""
+
+    QUESTION = "What is the coastal heat wave criterion?"
+
+    def _payload(self, claim_text: str, answer: str = "Coastal areas need 37 C.") -> dict:
+        return {"answer": answer, "abstained": False, "reason": "",
+                "claims": [{"text": claim_text, "evidence_ids": [1]}]}
+
+    def test_replaces_an_echoed_claim_with_the_answer(self) -> None:
+        repaired = repair_question_echo(self._payload(self.QUESTION), self.QUESTION)
+        assert repaired is not None
+        assert repaired["claims"][0]["text"] == "Coastal areas need 37 C."
+        assert repaired["claims"][0]["evidence_ids"] == [1], "citations must be preserved"
+
+    def test_leaves_a_good_claim_alone(self) -> None:
+        repaired = repair_question_echo(self._payload("Coastal areas need 37 C."), self.QUESTION)
+        assert repaired["claims"][0]["text"] == "Coastal areas need 37 C."
+
+    def test_refuses_when_the_answer_is_also_an_echo(self) -> None:
+        """Nothing usable to repair with; abstaining is correct."""
+        assert repair_question_echo(
+            self._payload(self.QUESTION, answer=self.QUESTION), self.QUESTION) is None
+
+    def test_refuses_when_there_is_no_answer_text(self) -> None:
+        assert repair_question_echo(self._payload(self.QUESTION, answer=""), self.QUESTION) is None
+
+    def test_generate_salvages_instead_of_abstaining(self, cfg: Config) -> None:
+        """The end-to-end behaviour that recovered 7 of 15 answerable questions."""
+        echo = json.dumps({"answer": "Coastal areas need 37 C.", "abstained": False, "reason": "",
+                           "claims": [{"text": self.QUESTION, "evidence_ids": [1]}]})
+        backend = StubBackend([echo, echo])
+        evidence = [_result("c1", "Coastal areas: max at or above 37 C.")]
+
+        answer = generate(self.QUESTION, evidence, cfg, backend=backend)
+
+        assert not answer.abstained, "an echo-only failure must not cost the whole answer"
+        assert answer.claims[0].text == "Coastal areas need 37 C."
+        assert [c.evidence_id for c in answer.citations] == [1]
+
+    def test_still_abstains_when_nothing_is_salvageable(self, cfg: Config) -> None:
+        backend = StubBackend(["garbage", "still garbage"])
+        answer = generate(self.QUESTION, [_result("c1", "text")], cfg, backend=backend)
+
+        assert answer.abstained
+        assert answer.abstain_reason is AbstainReason.SCHEMA_INVALID

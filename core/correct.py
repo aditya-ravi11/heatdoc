@@ -58,6 +58,7 @@ def resolve_device(requested: str) -> str:
 
 
 def model_dir(cfg: Config) -> Path:
+    """Resolved directory holding the fine-tuned corrector weights."""
     raw = Path(str(cfg.get("correct.model_dir", "models/ocr_corrector")))
     if raw.is_absolute():
         return raw
@@ -87,6 +88,7 @@ class CorrectionStats:
     chars_out: int = 0
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "lines_seen": self.lines_seen, "lines_corrected": self.lines_corrected,
             "lines_skipped_high_conf": self.lines_skipped_high_conf,

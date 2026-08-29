@@ -66,6 +66,7 @@ class ClaimVerdict:
     best_evidence_id: int | None = None
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "text": self.claim.text, "evidence_ids": self.claim.evidence_ids,
             "supported": self.supported, "reason": self.reason,

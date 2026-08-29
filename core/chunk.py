@@ -88,6 +88,7 @@ class Chunk:
     token_count: int
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "chunk_id": self.chunk_id, "doc_id": self.doc_id, "page_number": self.page_number,
             "text": self.text, "raw_text": self.raw_text, "bbox": self.bbox.to_dict(),
@@ -97,6 +98,7 @@ class Chunk:
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Chunk":
+        """Rebuild from :meth:`to_dict` output."""
         return cls(
             chunk_id=d["chunk_id"], doc_id=d["doc_id"], page_number=d["page_number"],
             text=d["text"], raw_text=d["raw_text"], bbox=BBox.from_dict(d["bbox"]),
@@ -239,6 +241,7 @@ def chunk_page(doc_id: str, page: PageRecord, cfg: Config, start_ordinal: int = 
     pending_tokens = 0
 
     def flush() -> None:
+        """Emit the pending lines as a chunk and reset the buffer."""
         nonlocal pending_lines, pending_blocks, pending_tokens, ordinal
         if not pending_lines:
             return

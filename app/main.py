@@ -113,6 +113,7 @@ class IngestJob:
     finished_at: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "job_id": self.job_id, "doc_id": self.doc_id, "filename": self.filename,
             "status": self.status, "stage": self.stage,
@@ -162,12 +163,14 @@ def _run_ingest(job: IngestJob, pdf_path: Path) -> None:
 # --------------------------------------------------------------------------
 
 class AskRequest(BaseModel):
+    """Body of a question request."""
     question: str = Field(..., min_length=3, max_length=1000)
     top_k: int | None = Field(None, ge=1, le=50)
     verify: bool | None = None
 
 
 class AdvisoryRequest(BaseModel):
+    """Body of an advisory request."""
     district: str = Field(..., min_length=2, max_length=120)
     forecast_temp_c: float = Field(..., ge=-20.0, le=60.0)
 
@@ -299,6 +302,7 @@ def job_status(job_id: str) -> dict[str, Any]:
 
 @app.get("/api/jobs")
 def list_jobs() -> list[dict[str, Any]]:
+    """Every ingestion job this process has seen, newest first."""
     return [j.to_dict() for j in sorted(_jobs.values(), key=lambda j: -j.started_at)]
 
 

@@ -228,9 +228,11 @@ class ConfidenceSampler:
 
     @classmethod
     def load(cls, path: str | Path) -> "ConfidenceSampler":
+        """Read a saved distribution from disk."""
         return cls(json.loads(Path(path).read_text())["confidences"])
 
     def save(self, path: str | Path) -> Path:
+        """Write the distribution to disk for use on Colab."""
         p = Path(path)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps({"confidences": self.confidences,
@@ -238,6 +240,7 @@ class ConfidenceSampler:
         return p
 
     def sample(self, rng: random.Random) -> float:
+        """Draw one observed confidence value."""
         return rng.choice(self.confidences)
 
 

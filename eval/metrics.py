@@ -47,6 +47,7 @@ class GoldItem:
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "GoldItem":
+        """Rebuild from :meth:`to_dict` output."""
         return cls(
             id=d["id"], question=d["question"], type=d.get("type", "factual"),
             answerable=bool(d.get("answerable", True)),
@@ -111,6 +112,7 @@ def recall_at_k(ranks: Sequence[int | None], k: int) -> float:
 
 
 def mean_reciprocal_rank(ranks: Sequence[int | None]) -> float:
+    """Mean of 1/rank over the first hits, counting misses as zero."""
     if not ranks:
         return 0.0
     return float(np.mean([1.0 / r if r else 0.0 for r in ranks]))
@@ -121,6 +123,7 @@ def mean_reciprocal_rank(ranks: Sequence[int | None]) -> float:
 # --------------------------------------------------------------------------
 
 def normalise(text: str) -> str:
+    """Lowercase and collapse to alphanumeric tokens."""
     return " ".join(_WORD_RE.findall(text.lower()))
 
 
@@ -241,23 +244,28 @@ class AbstentionCounts:
 
     @property
     def unanswerable_total(self) -> int:
+        """Number of unanswerable questions seen."""
         return self.true_abstentions + self.answered_unanswerable
 
     @property
     def answerable_total(self) -> int:
+        """Number of answerable questions seen."""
         return self.false_abstentions + self.answered_answerable
 
     @property
     def true_abstention_rate(self) -> float | None:
+        """Share of unanswerable questions correctly abstained on."""
         n = self.unanswerable_total
         return self.true_abstentions / n if n else None
 
     @property
     def false_abstention_rate(self) -> float | None:
+        """Share of answerable questions wrongly abstained on."""
         n = self.answerable_total
         return self.false_abstentions / n if n else None
 
     def update(self, answerable: bool, abstained: bool) -> None:
+        """Record one decision against the confusion matrix."""
         if answerable and abstained:
             self.false_abstentions += 1
         elif answerable:
@@ -268,6 +276,7 @@ class AbstentionCounts:
             self.answered_unanswerable += 1
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialise to a JSON-safe dict."""
         return {
             "true_abstentions": self.true_abstentions,
             "false_abstentions": self.false_abstentions,
@@ -294,6 +303,7 @@ def character_error_rate(reference: str, hypothesis: str) -> float:
 
 
 def word_error_rate(reference: str, hypothesis: str) -> float:
+    """WER via jiwer, which the project already pins."""
     import jiwer
 
     if not reference.strip():
