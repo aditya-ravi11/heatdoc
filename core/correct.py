@@ -105,6 +105,59 @@ class CorrectionStats:
         }
 
 
+def _longest_repeat_run(text: str, unit: int) -> int:
+    """Longest run of one repeated ``unit``-character substring."""
+    best = 0
+    for i in range(len(text) - unit + 1):
+        piece = text[i:i + unit]
+        if not piece.strip():
+            continue
+        n, j = 1, i + unit
+        while text[j:j + unit] == piece:
+            n += 1
+            j += unit
+        best = max(best, n)
+    return best
+
+
+def is_degenerate(raw: str, corrected: str, char_run: int = 6, word_run: int = 3) -> bool:
+    """Did the corrector collapse into a repetition loop rather than correct?
+
+    Greedy decoding on a byte-level model is prone to emitting one token until
+    it hits the length ceiling. On this corpus that produced 192 underscores
+    where the raw line read ``|___ 35] KERALA AND MAHE`` -- a readable state
+    name replaced by nothing. The usual remedies do not transfer: at byte level
+    ``no_repeat_ngram_size=3`` forbids ordinary English (``"he "`` recurs
+    constantly) and ``repetition_penalty`` penalises reusing common letters.
+
+    So the loop is detected after the fact instead, in the two forms observed:
+    a repeated character run, and a repeated word. Both are judged *relative to
+    the input* -- a row of dots in a table of contents is legitimate when the
+    raw line already had one, and only a repetition the model invented counts.
+
+    Thresholds come from the corpus: the longest repeat-run in real raw OCR
+    here is 28 characters, and 99% of corrected lines sit at 3 or below, so a
+    run of 6 that the input did not have is outside the observed distribution.
+    """
+    if not corrected.strip():
+        return bool(raw.strip())
+    for unit in (1, 2):
+        if (_longest_repeat_run(corrected, unit) >= char_run
+                and _longest_repeat_run(corrected, unit) > _longest_repeat_run(raw, unit)):
+            return True
+    words = corrected.split()
+    raw_words = raw.split()
+
+    def max_word_run(seq: list[str]) -> int:
+        best = run = 1
+        for a, b in zip(seq, seq[1:]):
+            run = run + 1 if a == b else 1
+            best = max(best, run)
+        return best
+
+    return len(words) > 1 and max_word_run(words) >= word_run > max_word_run(raw_words)
+
+
 class OCRCorrector:
     """Wraps the fine-tuned byt5-small checkpoint.
 
@@ -120,6 +173,7 @@ class OCRCorrector:
         self.max_new_tokens = int(cfg.get("correct.max_new_tokens", 640))
         self.batch_size = int(cfg.get("correct.batch_size", 8))
         self.num_beams = int(cfg.get("correct.num_beams", 1))
+        self.token_margin = int(cfg.get("correct.max_new_token_margin", 24))
         self.apply_below_conf = float(cfg.get("correct.apply_below_conf", 90.0))
         self._model: Any = None
         self._tokenizer: Any = None
@@ -175,14 +229,31 @@ class OCRCorrector:
                 encoded = self._tokenizer(to_run, return_tensors="pt", padding=True,
                                           truncation=True, max_length=self.max_input_chars)
                 encoded = {k: v.to(self.device) for k, v in encoded.items()}
+                # Budget the decoder by the *input* it is correcting, not by a
+                # flat ceiling. Correction is length-preserving, so a 16-byte
+                # line needs ~16 bytes out; giving it the full 192 is what let
+                # greedy decoding run away -- "|___ 35] KERALA AND MAHE" came
+                # back as 192 underscores, deleting a readable state name.
+                # Measured over this corpus, the longest legitimate repeat-run
+                # in raw OCR is 28 characters; corrected output reached 192,
+                # which is exactly this ceiling.
+                budget = min(self.max_new_tokens,
+                             max(len(t.encode("utf-8")) for t in to_run) + self.token_margin)
                 with torch.no_grad():
-                    ids = self._model.generate(**encoded, max_new_tokens=self.max_new_tokens,
+                    ids = self._model.generate(**encoded, max_new_tokens=budget,
                                                num_beams=self.num_beams, do_sample=False)
                 generated = self._tokenizer.batch_decode(ids, skip_special_tokens=True)
 
             it = iter(generated)
             for i, original in enumerate(batch):
-                out.append(original if i in set(passthrough) else next(it, original))
+                if i in set(passthrough):
+                    out.append(original)
+                    continue
+                candidate = next(it, original)
+                # Containment, as promised in scripts/apply_correction.py: a
+                # correction that degenerated into repetition is worse than the
+                # noise it replaced, so fall back to the raw line.
+                out.append(original if is_degenerate(original, candidate) else candidate)
         return out
 
 

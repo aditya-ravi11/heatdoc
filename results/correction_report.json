@@ -2,19 +2,260 @@
   "documents": 34,
   "ocr_lines": 8181,
   "sent": 2930,
-  "changed": 0,
+  "changed": 2345,
   "skipped_high_conf": 3825,
   "skipped_too_long": 38,
   "skipped_by_gate": 1388,
-  "change_rate": 0.0,
-  "elapsed_s": 2.3,
-  "lines_per_s": 1249.1,
+  "change_rate": 0.8003,
+  "elapsed_s": 543.8,
+  "lines_per_s": 5.39,
   "apply_below_conf": 90.0,
   "max_input_chars": 128,
   "max_new_tokens": 192,
   "model_dir": "models/ocr_corrector",
-  "git_commit": "ba8eed4-dirty",
-  "dry_run": true,
-  "samples": [],
+  "git_commit": "6f7c65b",
+  "dry_run": false,
+  "samples": [
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 25.2,
+      "raw": "EAI AC TTIOIN) ANY",
+      "corrected": "AND"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 20.2,
+      "raw": "CURE VO BxuREMS KEAT PLANING DY ACTED AEA), TIA",
+      "corrected": "CURE VO BXUREMES KEAT PLANING DY ACTED AEA), TIA"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 70.0,
+      "raw": "Mgmt Authority [=< ~-< AMC Nodal Officer",
+      "corrected": "Management Authority (=< -< AMC Nodal Officer"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 47.0,
+      "raw": "aoe \u201c<< asanintervention",
+      "corrected": "ade \u201c<< as intervention"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 77.2,
+      "raw": "Gujarat State Surveil- oO",
+      "corrected": "Gujarat State Surveil- O"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 88.7,
+      "raw": "via email, to send text msg Posters",
+      "corrected": "via email, to send text mag Posters"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 81.2,
+      "raw": ". Torrent Transport Religious Parks, Zoo,",
+      "corrected": "Torrent Transport Religious Parks, Zoo,"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 8.5,
+      "raw": "FEF) aayfeferue",
+      "corrected": "FEF) available"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 43.4,
+      "raw": "ASE 219) coc cl ozalel HMA VIecl VELL sue",
+      "corrected": "ASE 219) cool ozaled HMA VIed VELL sue"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 0.0,
+      "raw": "Biealaimelooiecocikuce",
+      "corrected": "Bihar also looked cooling care"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 31.9,
+      "raw": "\\ on 2 / 28 ae) | see ares",
+      "corrected": "on 2 / 28 am) | see ares"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 24.0,
+      "raw": "aa ames, Hacihs| el]",
+      "corrected": "ames, Hacks, et)"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 34.2,
+      "raw": "af Naw ane sia) wlerde ada a cuafsie sisle = sk (net Fissi al ude ude Qa ()",
+      "corrected": "at Naw and side) where adapt a cualitate sistem - sky (net Fishing ude and Qa()"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 17.5,
+      "raw": "Jae mit. Sud) Aazst Hit, CSSD, 241, Oru, \u2014 Miet. eletiell, seyfen, OH, Het, Ares, WS1 shia",
+      "corrected": "Jae mit. Sud) Aazst Hit, CSSD, 241, Oru, \u2014 Miet. electricity, seyfer, OH, Heat, Area, WS1 shia"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 42.1,
+      "raw": "sae Sd) Ad cielaj 2 ep) wera",
+      "corrected": "sae Sd) Addicted 2 ep) were"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 39.5,
+      "raw": "ag Nuri uel, wigs BAG Bow uaa) Wey.",
+      "corrected": "ag Nuri udel, wigs BAG Bow Water) Wey."
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 43.6,
+      "raw": "aig) aia assiai ol 22a",
+      "corrected": "aig) aid assistant of 22n"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 45.5,
+      "raw": "eu goteti susi uedgj",
+      "corrected": "even goterial sustained"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 38.0,
+      "raw": "SSSAIAL ZAHN U2 Bcd Wie Sag",
+      "corrected": "SAIDAL ZAHN U2 Bed Wind Sag"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 34.3,
+      "raw": "attall GUS) eel) Viol BdICHf Bld Vie Eatol VTi}",
+      "corrected": "attail GUS) earl) Video BiCHf Blood View Early VTi)"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 46.6,
+      "raw": "a 2a ade \u201c, aria (dz 22)s)on aaiel",
+      "corrected": "2. Ade \u201c, aria (dz 22)s) on alert"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 16.2,
+      "raw": "12a) zi aizflofl zine)",
+      "corrected": "22. zialzflow zine)"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 45.7,
+      "raw": "C \\ asa YG URAA ad) wal weaulsea arid",
+      "corrected": "C / as YGURAA and) water weather arid"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 19.0,
+      "raw": "= Hidiie) Eid), Uwsse Baal",
+      "corrected": "Hidie) Eid), Uwse Bal"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 34.5,
+      "raw": "a wras) Gd, AS) Biol 12H aie evel}",
+      "corrected": "wras) Gd, AS) Biological 12H ale even)"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 8.2,
+      "raw": "eouywhai Ervite) Viel wieilsa",
+      "corrected": "outwhat Environment) View widely"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 56.0,
+      "raw": "Goisi wa Ged) ac af fava quell",
+      "corrected": "Goist water) and after quell"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 35.3,
+      "raw": "af Nea we slid swede yada sf aiaftie isle al (enter Fisss sf udlei ua Qn (i) |B",
+      "corrected": "at Near we still swede wade of all aftie island (enter Fish of under City of Under (i)"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 20.8,
+      "raw": "fae net, Syd) Azazel set, Ese, yr cru, tet. eel, a6, ony, Mie, d2desh, 220 Sid)",
+      "corrected": "face net, Syd) Azazel set, Ese, yorcru, tet. earl, a6, ony, Middlesh, 220 Sid)"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 22.0,
+      "raw": "Gotitnicll oxqui age) (ees sals)ell",
+      "corrected": "Gotting oxquistage) (eas sals) all"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 20.0,
+      "raw": "ALI Hleoil WIc2loil Guia)...",
+      "corrected": "ALI Heat Widely Guideline)..."
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 29.2,
+      "raw": "ups wHIer 63 uleil cia ciley",
+      "corrected": "ups HIgher 63 ulter city city"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 35.3,
+      "raw": "QBbicl Pel Wee Melle] Aaet seq.",
+      "corrected": "Bhich Pet Week Mello) Adetseq."
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 31.5,
+      "raw": "\u20acg USell Bd Zien) giset alat cai Zell a2d) an",
+      "corrected": "\u20ac USell Bed Zien) giset alert cat Zell a2d) and"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 18.0,
+      "raw": "ASSP Szeto] 2nd. ase",
+      "corrected": "ASSP Szeto) 2nd. as"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 39.9,
+      "raw": "MeOUe si Gue wea ced wed 4 & \\s ,",
+      "corrected": "MeOUs and Gue weared wed 4 & 4."
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 35.5,
+      "raw": "Sixett Hal ails) ae wtest ile) aH) (qlee be S)eil aarell Geel",
+      "corrected": "Sixet Health at winds illness) H) clear be Steil areal Geol"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 34.1,
+      "raw": "ele Sz). se} cid endl, 12H eel 221 coe.",
+      "corrected": "ele Sz). set cidend, 12H else 20 cool."
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 37.6,
+      "raw": "655 H12 Hal uz 65 Ge] sug 2M, \u00ab oliSlo GciStzl ae, wisI-Bedl dq ag.",
+      "corrected": "255 H12 Half on 65 Ge) suggested, \u00ab SoliSto GriStzlae, wisl-Bedding and"
+    },
+    {
+      "doc_id": "ahmedabad_heat_action_plan_2017",
+      "mean_conf": 29.8,
+      "raw": "Gas! 222 szq ciel, Guar sz Hiaiel suid, wsse eisai, Cetiol ad.",
+      "corrected": "Gas! 22 szq ciel, Guar az Hialel suid, wase eisai, Cetiol and."
+    }
+  ],
   "caveat": "The corrector repairs common character confusions but invents text on severely garbled input. Aggregate change_rate says nothing about whether a change was an improvement; only CER against eval/ocr_gold/ does."
 }

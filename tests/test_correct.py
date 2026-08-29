@@ -16,7 +16,7 @@ from core.chunk import chunk_page, line_text
 from core.config import Config
 from core.correct import (
     CorrectionStats, CorrectorUnavailable, OCRCorrector, correct_document,
-    model_dir, resolve_device, should_correct, weights_available,
+    is_degenerate, model_dir, resolve_device, should_correct, weights_available,
 )
 from core.schemas import BBox, Block, CoordSpace, Line, Route, Word
 
@@ -208,3 +208,35 @@ class TestChunkUsesConfiguredText:
     def test_raw_text_field_is_always_the_raw_ocr(self, cfg: Config) -> None:
         chunks = chunk_page("d", self._page(), cfg)
         assert "haat wava" in chunks[0].raw_text
+
+
+class TestDegeneracyGuard:
+    """Greedy decoding on a byte-level model loops; the guard must catch it.
+
+    Thresholds are corpus-derived: the longest repeat-run in real raw OCR here
+    is 28 characters and 99% of corrected lines sit at 3 or below, so an
+    invented run of 6 is outside the observed distribution.
+    """
+
+    def test_character_run_collapse_is_rejected(self) -> None:
+        assert is_degenerate("|___ 35] KERALA AND MAHE FWS", "_" * 58)
+
+    def test_word_loop_is_rejected(self) -> None:
+        assert is_degenerate("e Tow sia szcNveleil",
+                             "Towards Northeast Northeast Northeast")
+
+    def test_emptying_a_real_line_is_rejected(self) -> None:
+        assert is_degenerate("u", "")
+
+    def test_genuine_repairs_survive(self) -> None:
+        assert not is_degenerate("Nati jonal Works hop", "National Workshop")
+        assert not is_degenerate("Tamparature", "Temperature")
+
+    def test_large_but_non_repetitive_change_survives(self) -> None:
+        """Low similarity is not the signal; repetition is."""
+        assert not is_degenerate('4.5 "S to -6.4 4G', "4.5 degC to -6.4 degC")
+
+    def test_repetition_already_in_the_input_is_not_the_models_fault(self) -> None:
+        """A dot leader in a contents table is legitimate, not a loop."""
+        assert not is_degenerate("Heat Action Plan ....... 45",
+                                 "Heat Action Plan ....... 45")

@@ -98,7 +98,12 @@ correct:
   max_input_chars: 128
   # Outputs are the same length as inputs for a correction task, so 640 decoder
   # steps is five times what any line needs and costs proportionally.
+  # This is now only a ceiling: the real budget is the input's own length plus
+  # max_new_token_margin, set per batch. A flat 192 gave a 16-byte line a
+  # 192-byte budget, and greedy decoding used it -- "|___ 35] KERALA AND MAHE"
+  # came back as 192 underscores.
   max_new_tokens: 192
+  max_new_token_margin: 24
   batch_size: 16
   # Only route lines through the corrector when they look damaged; clean lines
   # are passed through untouched to avoid the model introducing new errors.
