@@ -107,6 +107,9 @@ chunk:
   max_tokens: 500
   overlap_tokens: 60
   respect_blocks: true
+  # Index the stage-4 corrected text. Ablation 2 sets this false to index the
+  # raw OCR instead; both are stored, so no re-ingestion is needed.
+  use_corrected_text: true
   detect_headings: true
   heading_max_words: 14
 

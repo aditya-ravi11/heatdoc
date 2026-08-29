@@ -139,7 +139,19 @@ def _clean_heading(text: str) -> str:
     return _HEADING_TRAILING_PUNCT.sub("", text.strip())
 
 
-def _split_oversized_block(block: Block, max_tokens: int) -> list[list[Any]]:
+def line_text(line: Any, use_corrected: bool = True) -> str:
+    """The text of a line, corrected or raw.
+
+    Stage 4 stores both. Ablation 2 flips ``chunk.use_corrected_text`` to index
+    the raw OCR instead, which isolates the correction model's effect on
+    retrieval from its effect on CER.
+    """
+    if use_corrected and getattr(line, "corrected_text", None):
+        return line.corrected_text
+    return line.text
+
+
+def _split_oversized_block(block: Block, max_tokens: int, use_corrected: bool = True) -> list[list[Any]]:
     """Split one over-long block into line groups that each fit ``max_tokens``.
 
     Only reached when a single block exceeds the cap on its own — typically a
@@ -150,7 +162,7 @@ def _split_oversized_block(block: Block, max_tokens: int) -> list[list[Any]]:
     current: list[Any] = []
     current_tokens = 0
     for line in block.lines:
-        line_tokens = count_tokens(line.corrected_text or line.text)
+        line_tokens = count_tokens(line_text(line, use_corrected))
         if current and current_tokens + line_tokens > max_tokens:
             groups.append(current)
             current, current_tokens = [], 0
@@ -169,9 +181,10 @@ def _lines_to_chunk(
     ordinal: int,
     heading: str | None,
     block_ids: list[int],
+    use_corrected: bool = True,
 ) -> Chunk | None:
     """Build a :class:`Chunk` from a list of :class:`Line` objects."""
-    text = "\n".join((ln.corrected_text or ln.text) for ln in lines).strip()
+    text = "\n".join(line_text(ln, use_corrected) for ln in lines).strip()
     if not text:
         return None
     raw_text = "\n".join(ln.text for ln in lines).strip()
@@ -216,6 +229,7 @@ def chunk_page(doc_id: str, page: PageRecord, cfg: Config, start_ordinal: int = 
     min_tokens = int(cfg.get("chunk.min_tokens", 120))
     overlap_tokens = int(cfg.get("chunk.overlap_tokens", 60))
     detect_headings = bool(cfg.get("chunk.detect_headings", True))
+    use_corrected = bool(cfg.get("chunk.use_corrected_text", True))
 
     chunks: list[Chunk] = []
     ordinal = start_ordinal
@@ -230,7 +244,7 @@ def chunk_page(doc_id: str, page: PageRecord, cfg: Config, start_ordinal: int = 
             return
         chunk = _lines_to_chunk(
             pending_lines, doc_id=doc_id, page=page, ordinal=ordinal,
-            heading=heading, block_ids=pending_blocks,
+            heading=heading, block_ids=pending_blocks, use_corrected=use_corrected,
         )
         if chunk is not None:
             chunks.append(chunk)
@@ -238,7 +252,7 @@ def chunk_page(doc_id: str, page: PageRecord, cfg: Config, start_ordinal: int = 
         pending_lines, pending_blocks, pending_tokens = [], [], 0
 
     for block in page.blocks:
-        block_text = block.corrected_or_raw_text.strip()
+        block_text = (block.corrected_or_raw_text if use_corrected else block.text).strip()
         if not block_text:
             continue
 
@@ -252,10 +266,10 @@ def chunk_page(doc_id: str, page: PageRecord, cfg: Config, start_ordinal: int = 
 
         if block_tokens > max_tokens:
             flush()
-            for group in _split_oversized_block(block, max_tokens):
+            for group in _split_oversized_block(block, max_tokens, use_corrected):
                 chunk = _lines_to_chunk(
                     group, doc_id=doc_id, page=page, ordinal=ordinal,
-                    heading=heading, block_ids=[block.block_id],
+                    heading=heading, block_ids=[block.block_id], use_corrected=use_corrected,
                 )
                 if chunk is not None:
                     chunks.append(chunk)
@@ -263,11 +277,11 @@ def chunk_page(doc_id: str, page: PageRecord, cfg: Config, start_ordinal: int = 
             continue
 
         if pending_tokens and pending_tokens + block_tokens > target:
-            tail = _overlap_lines(pending_lines, overlap_tokens) if overlap_tokens else []
+            tail = _overlap_lines(pending_lines, overlap_tokens, use_corrected) if overlap_tokens else []
             flush()
             pending_lines = list(tail)
             pending_blocks = sorted({ln.block_id for ln in tail})
-            pending_tokens = sum(count_tokens(ln.corrected_text or ln.text) for ln in pending_lines)
+            pending_tokens = sum(count_tokens(line_text(ln, use_corrected)) for ln in pending_lines)
 
         pending_lines.extend(block.lines)
         pending_blocks.append(block.block_id)
@@ -318,12 +332,12 @@ def coalesce_runts(chunks: list[Chunk], *, min_tokens: int, max_tokens: int) -> 
     return merged
 
 
-def _overlap_lines(lines: list[Any], overlap_tokens: int) -> list[Any]:
+def _overlap_lines(lines: list[Any], overlap_tokens: int, use_corrected: bool = True) -> list[Any]:
     """Take whole trailing lines totalling at most ``overlap_tokens``."""
     tail: list[Any] = []
     total = 0
     for line in reversed(lines):
-        n = count_tokens(line.corrected_text or line.text)
+        n = count_tokens(line_text(line, use_corrected))
         if total + n > overlap_tokens and tail:
             break
         tail.insert(0, line)

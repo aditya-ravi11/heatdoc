@@ -1,0 +1,27 @@
+{
+  "train_pairs": 25282,
+  "val_pairs": 3606,
+  "train_documents": 29,
+  "val_documents": 3,
+  "val_document_ids": [
+    "imd_extended_range_20260430",
+    "imd_heatwave_abatement_20260529",
+    "nidm_heat_wave_in_india_2018"
+  ],
+  "variants_per_line": 2,
+  "split": "by document, not by line: the IMD bulletins repeat near-identical sentences across pages, so a line-level split would measure memorisation",
+  "clean_source": "text-layer pages only",
+  "injected_cer": {
+    "p10": 0.0,
+    "p50": 0.0476,
+    "p90": 0.3,
+    "mean": 0.1115,
+    "share_near_clean_below_2pct": 0.326,
+    "share_damaged_above_15pct": 0.341
+  },
+  "confidence_source_lines": 8181,
+  "seed": 42,
+  "git_commit": "f1d002d40bb19359b03087236950cc7faf286e54-dirty",
+  "config_hash": "549ab908f848",
+  "warning": "Synthetic noise. A model trained here and scored against the same generator measures self-consistency, not real OCR error. Headline CER/WER must come from eval/ocr_gold/ (hand-transcribed pages)."
+}

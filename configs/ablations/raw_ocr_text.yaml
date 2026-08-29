@@ -1,0 +1,11 @@
+# Ablation 2: index the raw OCR text instead of the corrected text.
+#
+# Stage 4 stores both, so this arm changes only which string reaches the
+# chunker and the index. Comparing it against the default isolates the
+# correction model's effect on downstream retrieval and answer quality,
+# separately from its effect on CER, which is measured directly against the
+# hand-transcribed pages in eval/ocr_gold/.
+correct:
+  enabled: false
+chunk:
+  use_corrected_text: false

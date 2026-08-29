@@ -19,3 +19,6 @@ frontend/dist/
 # Results are committed deliberately (they back the paper); figures too.
 !results/**
 data/index/
+train/data/*.jsonl
+eval/ocr_gold/pages/
+models/ocr_corrector/
