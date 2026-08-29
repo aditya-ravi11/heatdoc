@@ -106,6 +106,43 @@ def numbers_in(text: str) -> set[str]:
     return out
 
 
+# A lost degree sign merges the temperature with its unit: "37°C" is extracted
+# from the PDF text layer as "370 C". Matched against the digits that precede an
+# optional space and a C.
+_DEGREE_MERGED_RE = re.compile(r"(\d+(?:\.\d+)?)\s*[°oO]?\s*C\b")
+
+
+def degree_recovered_numbers(text: str) -> set[str]:
+    """Numbers in ``text``, plus temperatures whose degree sign was lost.
+
+    PyMuPDF and Tesseract both routinely drop the degree symbol, so a source
+    that reads "maximum temperature >= 37°C" is extracted as "370 C". One Surat
+    page alone yields 370, 520, 410, 510, 330, 400, 270, 320 and 430 -- every
+    one a temperature with its sign merged into the digits. Without recovery,
+    numeric containment rejects a correct answer citing "37 C" because the
+    evidence appears to contain 370 instead.
+
+    Recovery is deliberately narrow: a value is only reinterpreted when it is
+    followed by a C, is at least 100 (so a genuine "40C" is never rewritten to
+    4), and divides by ten into a plausible temperature. It only ever *adds*
+    candidate readings on the evidence side, never on the claim side, so it
+    cannot let a fabricated number pass as supported unless the evidence really
+    does contain those digits next to a degree unit.
+    """
+    out = numbers_in(text)
+    for match in _DEGREE_MERGED_RE.finditer(text):
+        raw = match.group(1)
+        try:
+            value = float(raw)
+        except ValueError:
+            continue
+        if value >= 100 and value % 10 == 0:
+            recovered = value / 10.0
+            if 0 <= recovered <= 100:
+                out.add(f"{recovered:g}")
+    return out
+
+
 def check_numbers(claim: str, evidence_texts: Sequence[str]) -> list[str]:
     """Return numbers asserted in the claim that appear in no cited chunk.
 
@@ -115,7 +152,7 @@ def check_numbers(claim: str, evidence_texts: Sequence[str]) -> list[str]:
     """
     cited = set()
     for text in evidence_texts:
-        cited |= numbers_in(text)
+        cited |= degree_recovered_numbers(text)
     missing = []
     for number in numbers_in(claim):
         value = float(number)

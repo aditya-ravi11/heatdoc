@@ -1,5 +1,5 @@
 {
-  "git_commit": "80a772e799a00140c92def07b8a73f638a9868a6-dirty",
+  "git_commit": "28c186699d81344a570ff4ecc4fc7fea7b7a3490-dirty",
   "seed": 42,
   "gold_items": 19,
   "answerable": 15,
@@ -30,7 +30,7 @@
     "reason": "no hand-transcribed pages in /Users/aditya/Downloads/genai IA1/heatdoc/eval/ocr_gold. Run scripts/pick_ocr_gold.py to choose the 20 pages, transcribe them, then re-run. Synthetic noise is NOT substituted here.",
     "n_pages": 0
   },
-  "wall_clock_s": 2019.9,
+  "wall_clock_s": 2431.6,
   "config": {
     "seed": 42,
     "paths": {

@@ -15,7 +15,8 @@ from core.generate import AbstainReason, Answer, Claim
 from core.retrieve import Retrieved
 from core.schemas import BBox, CoordSpace, Route
 from core.verify import (
-    check_numbers, content_words, lexical_overlap, numbers_in, verify, verify_claim,
+    check_numbers, content_words, degree_recovered_numbers, lexical_overlap,
+    numbers_in, verify, verify_claim,
 )
 
 COASTAL = ("For coastal areas, a heat wave is declared with a maximum temperature departure "
@@ -166,3 +167,45 @@ class TestVerifyAnswer:
         out = verify(answer, cfg)
 
         assert [c.evidence_id for c in out.citations] == [1]
+
+
+class TestDegreeSignRecovery:
+    """A lost degree sign merges a temperature with its unit: 37 C -> "370 C".
+
+    Measured on the corpus: one Surat page yields 370, 520, 410, 510, 330, 400,
+    270, 320 and 430 -- every one a temperature whose sign was dropped by PDF
+    text extraction. Without recovery, numeric containment rejected a correct
+    answer citing 37 C because the evidence appeared to contain 370.
+    """
+
+    SURAT = ("Heat wave may be described when maximum temp. departure is >4.50C from "
+             "normal and or provided maximum temperature \u2265 370 C")
+
+    def test_recovers_a_merged_temperature(self) -> None:
+        assert "37" in degree_recovered_numbers(self.SURAT)
+
+    def test_keeps_the_literal_reading_too(self) -> None:
+        """Recovery adds a candidate; it never removes one."""
+        assert "370" in degree_recovered_numbers(self.SURAT)
+
+    def test_does_not_rewrite_a_genuine_two_digit_temperature(self) -> None:
+        """A real "40C" must not become 4."""
+        recovered = degree_recovered_numbers("heat wave declared at 40C in the plains")
+        assert "40" in recovered
+        assert "4" not in recovered
+
+    def test_only_applies_before_a_unit(self) -> None:
+        """A bare 370 with no C is a number, not a merged temperature."""
+        assert "37" not in degree_recovered_numbers("a total of 370 stations reported")
+
+    def test_correct_claim_is_no_longer_rejected(self) -> None:
+        assert check_numbers("departure of 4.5 degrees with maximum temperature 37 C",
+                             [self.SURAT]) == []
+
+    def test_a_fabricated_number_is_still_caught(self) -> None:
+        """Recovery must not become a blanket amnesty."""
+        assert check_numbers("the threshold is 45 degrees", [self.SURAT]) == ["45"]
+
+    def test_recovery_requires_a_round_hundred(self) -> None:
+        """375 C is not a merged 37.5; only trailing-zero values are recovered."""
+        assert "37.5" not in degree_recovered_numbers("maximum temperature 375 C")
