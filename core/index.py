@@ -118,8 +118,17 @@ def index_paths(cfg: Config) -> IndexPaths:
     return IndexPaths(cfg.path("paths.index"))
 
 
+_EMBEDDER_CACHE: dict[tuple[str, str], Any] = {}
+
+
 def load_embedder(cfg: Config):
-    """Load the sentence-transformers encoder named in the config.
+    """Load and memoise the sentence-transformers encoder named in the config.
+
+    Memoisation is not an optimisation detail here. Without it the encoder is
+    rebuilt from disk on every query, which costs roughly five seconds a call
+    and dominates the latency table -- the measurement would be reporting model
+    loading rather than retrieval. Keyed on (model, device) so an ablation that
+    switches either one still gets the right encoder.
 
     Raises:
         RuntimeError: with the download hint, when the model is unavailable.
@@ -130,15 +139,18 @@ def load_embedder(cfg: Config):
 
     model_name = str(cfg.require("index.embedding_model"))
     device = str(cfg.get("index.embedding_device", "cpu"))
-    try:
-        return SentenceTransformer(model_name, device=device)
-    except Exception as exc:  # noqa: BLE001 - surfaced with remediation below
-        raise RuntimeError(
-            f"could not load embedding model {model_name!r} on device {device!r}: {exc}\n"
-            f"If this is a first run, it needs to download once:\n"
-            f"    python -c \"from sentence_transformers import SentenceTransformer; "
-            f"SentenceTransformer('{model_name}')\""
-        ) from exc
+    key = (model_name, device)
+    if key not in _EMBEDDER_CACHE:
+        try:
+            _EMBEDDER_CACHE[key] = SentenceTransformer(model_name, device=device)
+        except Exception as exc:  # noqa: BLE001 - surfaced with remediation below
+            raise RuntimeError(
+                f"could not load embedding model {model_name!r} on device {device!r}: {exc}\n"
+                f"If this is a first run, it needs to download once:\n"
+                f"    python -c \"from sentence_transformers import SentenceTransformer; "
+                f"SentenceTransformer('{model_name}')\""
+            ) from exc
+    return _EMBEDDER_CACHE[key]
 
 
 def embed_passages(chunks: Sequence[Chunk], cfg: Config, embedder: Any | None = None) -> np.ndarray:

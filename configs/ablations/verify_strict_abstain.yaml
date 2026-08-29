@@ -1,0 +1,7 @@
+# Ablation 5: verification in its strictest mode. Any unsupported claim causes
+# the whole answer to be withheld rather than the offending claim stripped.
+# Separates "we removed the bad sentence" from "we withheld the answer", which
+# trade off differently: stripping keeps coverage, abstaining protects precision.
+verify:
+  enabled: true
+  on_unsupported_claim: abstain

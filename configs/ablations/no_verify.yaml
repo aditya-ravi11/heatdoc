@@ -1,0 +1,11 @@
+# Ablation 5: generation with verification and abstention both switched off.
+#
+# The system answers whatever the model produces, with no post-hoc check that
+# claims are supported by the chunks they cite and no pre-generation gate on
+# weak retrieval or damaged OCR. Expected effect: higher answer coverage, lower
+# citation precision, and a true-abstention rate near zero on the unanswerable
+# subset. This is the arm that shows what the verification stage is buying.
+verify:
+  enabled: false
+  abstain:
+    enabled: false

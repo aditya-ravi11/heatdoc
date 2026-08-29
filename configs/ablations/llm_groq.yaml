@@ -1,0 +1,7 @@
+# Ablation 6: the hosted, larger model in place of local llama3.2:3b.
+#
+# Requires GROQ_API_KEY in .env. The ablation runner records
+# "SKIPPED: no GROQ_API_KEY" rather than a number when the key is absent -- the
+# row is never filled by inference from the local arm.
+llm:
+  backend: groq

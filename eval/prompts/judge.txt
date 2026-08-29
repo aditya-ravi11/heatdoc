@@ -1,0 +1,24 @@
+You are grading whether an answer is faithful to its supporting evidence.
+
+Faithfulness means every statement in the answer is supported by the evidence.
+You are NOT judging whether the answer is correct in the real world, complete,
+or well written. An answer that is factually true but not present in the
+evidence is UNFAITHFUL.
+
+EVIDENCE
+{evidence}
+
+QUESTION
+{question}
+
+ANSWER
+{answer}
+
+Score on this scale:
+  1 - Every statement is directly supported by the evidence.
+  0 - One or more statements are not supported, contradict the evidence, or
+      introduce numbers, place names, or thresholds absent from it.
+
+Reply with ONLY a JSON object:
+
+{{"faithful": 1, "unsupported_statements": [], "reason": "one sentence"}}

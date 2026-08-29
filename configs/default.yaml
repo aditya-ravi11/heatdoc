@@ -176,8 +176,18 @@ verify:
   min_supported_claims: 1
   abstain:
     enabled: true
-    # Abstain before generating when the best retrieval score is this weak.
-    min_top_score: 0.20
+    # Abstain before generating when nothing in the corpus is semantically
+    # close to the question. This is a cosine similarity against the stored
+    # passage vectors, NOT the retrieval score: the retrieval score's scale
+    # changes with retrieve.mode and retrieve.rerank (measured on one query:
+    # 8.13 reranked, 0.031 RRF, 18.03 BM25, 0.80 dense), so a floor on it would
+    # abstain inconsistently across the Ablation 3 arms.
+    # Calibrated on 7 clearly-answerable and 7 clearly-out-of-corpus questions
+    # against the 1056-chunk index: answerable scored 0.687-0.829, out-of-corpus
+    # 0.449-0.565. The classes separate with a 0.122 margin; 0.62 sits at the
+    # midpoint. bge-small has a high similarity floor, so 0.5 would admit
+    # everything -- the threshold is not transferable to another encoder.
+    min_top_similarity: 0.62
     # Abstain when the supporting evidence is mostly low-confidence OCR.
     min_evidence_mean_conf: 55.0
 
