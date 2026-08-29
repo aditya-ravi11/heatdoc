@@ -184,3 +184,69 @@ def test_unknown_threshold_method_is_rejected(cfg: Config) -> None:
     bad = cfg.with_override("preprocess.threshold.method", "nope")
     with pytest.raises(ValueError, match="unknown threshold method"):
         threshold(_page(0.0), bad)
+
+
+class TestSkewEstimatorsAgree:
+    """All three estimators must work and agree on a known skew.
+
+    The Hough branch shipped broken: it indexed ``lines[:, 0]`` assuming
+    OpenCV's (N, 1, 4) return shape, but opencv-python-headless 5.x returns
+    (N, 4), so the index yielded scalars and unpacking raised TypeError. Only
+    the default projection_profile method was ever exercised, so the fault sat
+    latent until the preprocessing ablation selected the others. These tests
+    exercise every method the config offers.
+    """
+
+    ANGLE = 3.0
+
+    def _page(self, rotate: float = 0.0):
+        import cv2
+        import numpy as np
+
+        img = np.full((900, 700), 255, np.uint8)
+        for i in range(8):
+            cv2.putText(img, "Heat Wave Action Plan 2024", (40, 90 + i * 90),
+                        cv2.FONT_HERSHEY_SIMPLEX, 1.1, 0, 2)
+        if rotate:
+            matrix = cv2.getRotationMatrix2D((350, 450), rotate, 1.0)
+            img = cv2.warpAffine(img, matrix, (700, 900), borderValue=255)
+        return img
+
+    @pytest.mark.parametrize("method", ["projection_profile", "min_area_rect", "hough"])
+    def test_estimator_recovers_a_known_skew(self, method: str, cfg: Config) -> None:
+        from core.preprocess import estimate_skew_angle
+
+        estimated = estimate_skew_angle(self._page(self.ANGLE), method, cfg)
+        assert estimated == pytest.approx(-self.ANGLE, abs=0.3), (
+            f"{method} estimated {estimated:.3f} for a {self.ANGLE} degree rotation"
+        )
+
+    @pytest.mark.parametrize("method", ["projection_profile", "min_area_rect", "hough"])
+    def test_estimator_returns_near_zero_on_a_straight_page(self, method: str, cfg: Config) -> None:
+        from core.preprocess import estimate_skew_angle
+
+        assert abs(estimate_skew_angle(self._page(), method, cfg)) < 0.5
+
+    @pytest.mark.parametrize("method", ["projection_profile", "min_area_rect", "hough"])
+    def test_deskew_returns_the_full_tuple_for_every_method(self, method: str, cfg: Config) -> None:
+        """preprocess_page unpacks three values; a bare return crashes ingestion."""
+        from core.preprocess import deskew
+
+        scoped = cfg.with_override("preprocess.deskew.method", method)
+        result = deskew(self._page(self.ANGLE), scoped)
+
+        assert isinstance(result, tuple) and len(result) == 3
+        image, angle, affine = result
+        assert image.ndim == 2
+        assert isinstance(angle, float)
+        assert affine is None or len(affine) == 6
+
+    @pytest.mark.parametrize("method", ["projection_profile", "min_area_rect", "hough"])
+    def test_every_configured_method_survives_a_full_page_pass(self, method: str, cfg: Config) -> None:
+        from core.preprocess import preprocess_page
+
+        scoped = cfg.with_override("preprocess.deskew.method", method)
+        result = preprocess_page(self._page(self.ANGLE), scoped, dpi=300.0)
+
+        assert result.image.ndim == 2
+        assert result.transform.dpi == 300.0

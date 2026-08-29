@@ -51,6 +51,57 @@ is the reason correction is applied selectively rather than to everything.
 
 ---
 
+## 1b. Ablation 1 — image preprocessing
+
+**What it shows.** Thresholding is the whole story, and it trades reported
+confidence for text recall. Deskew and denoise are near no-ops on this corpus.
+
+16 sampled OCR pages, 8 arms, 0 page failures. `results/preprocessing_ablation.csv`.
+
+| Arm | mean conf | words/page | vs baseline |
+| --- | --- | --- | --- |
+| **full_preprocessing** | 73.28 | **368.8** | — |
+| no_deskew | 73.03 | 369.7 | conf −0.25, words +0.9 |
+| deskew_hough | 73.03 | 369.7 | conf −0.25, words +0.9 |
+| deskew_min_area_rect | 72.68 | 371.9 | conf −0.60, words +3.1 |
+| no_denoise | 72.04 | 374.1 | conf −1.24, words +5.3 |
+| no_threshold | 81.74 | 224.1 | conf **+8.46**, words **−144.7** |
+| no_preprocess | 81.58 | 216.8 | conf **+8.30**, words **−152.0** |
+| deskew_only | 81.79 | 216.5 | conf **+8.51**, words **−152.3** |
+
+**Finding 1 — the arms split cleanly in two, on thresholding alone.** Every arm
+that keeps adaptive thresholding reads ~369 words per page at ~73% confidence;
+every arm without it reads ~219 words at ~81.7%. Nothing else moves either
+number appreciably.
+
+**Finding 2 — this is a confidence/recall trade, not an improvement.** Removing
+thresholding *raises* mean confidence by 8.5 points while *losing 40% of the
+text*. Tesseract reports higher confidence when it reads less: thresholding
+recovers faint characters on degraded scans and reads them less certainly.
+Reporting confidence alone would have made "no preprocessing" look like the
+winning configuration. For a retrieval system the direction is clear — text that
+is never extracted can never be retrieved — but **the direction is an argument,
+not a measurement.** Only CER against hand-transcribed pages settles it, and
+that column currently reads `n/a`.
+
+**Finding 3 — deskew does nothing here, and that is a corpus fact.** All three
+estimators agree, and `deskew_hough` produces numbers identical to `no_deskew`
+because it estimates below the 0.1° application floor on every sampled page.
+Measured skew on these scans is ~0.1°; they were digitised from flatbed scans
+rather than photographed. The deskew machinery is still load-bearing for the
+coordinate chain (its affine transform is what maps OCR boxes back to PDF
+points), but on this corpus it is not improving OCR.
+
+**A bug this ablation caught.** The `hough` estimator shipped broken and would
+crash on any page: it indexed `lines[:, 0]` assuming OpenCV's `(N, 1, 4)`
+`HoughLinesP` return shape, but `opencv-python-headless` 5.x returns `(N, 4)`,
+so the index yielded scalars and unpacking raised `TypeError`. It sat latent
+because the config default is `projection_profile` and nothing else ever
+selected the alternatives. Worth reporting as method: a configuration option the
+system advertised did not work, and only running the ablation revealed it.
+
+---
+
 ## 2. Ablation 3 — retrieval configuration
 
 **What it shows.** Reranking is what makes retrieval work here; fusion alone
@@ -112,38 +163,69 @@ that the gate is useless — and it should be described that way.
 
 ## 4. Ablation 5 — verification and abstention
 
-*(Filled from the current `ablations.csv`; see that file for the intervals.)*
+**What it shows.** Perfect abstention discrimination, and a clean null result
+for verification.
 
-**What it shows.** Verification cost nothing in answer quality and the
-abstention behaviour is driven by generation, not by the verification stage.
+| Arm | numeric match | citation precision | faithful | true abst. | false abst. |
+| --- | --- | --- | --- | --- | --- |
+| baseline | 0.852 | 1.000 | 0.800 | **1.000** | **0.000** |
+| no_verify | 0.852 | n/a (not run) | 0.800 | 1.000 | 0.000 |
+| verify_strict_abstain | 0.852 | 1.000 | 0.800 | 1.000 | 0.000 |
 
-Key comparisons to draw from the table:
+n = 15 answerable, 4 unanswerable. `numeric_match` 95% bootstrap CI
+[0.630, 1.000] over the 9 items that state expected numbers.
 
-- `baseline` vs `no_verify`: whether disabling verification changes numeric
-  match, citation precision, or coverage.
-- `baseline` vs `verify_strict_abstain`: stripping an unsupported claim versus
-  withholding the whole answer.
-- Abstention: true-abstention rate on the 4 unanswerable questions against
-  false-abstention rate on the 15 answerable ones.
+**Finding 1 — abstention separates the two classes completely.** All 4
+unanswerable questions were declined and all 15 answerable ones were answered.
+Note *how* the four were declined: two by the pre-generation similarity gate
+(`weak_retrieval`, ~3 s, no LLM call) and two by the model itself
+(`model_abstained`, ~25 s). The two the gate caught are the plainly
+out-of-corpus ones; the two it missed are the adversarial entries deliberately
+written to sit close to the corpus — a threshold for Reykjavik, and one for
+Chennai in 2031. **The cheap similarity gate does not catch topically-adjacent
+questions; grounded generation does.** That is a defensible division of labour
+and worth stating as such, rather than claiming the gate handles everything.
 
-**The finding that mattered most.** In the first full sweep, 7 of 15 answerable
-questions abstained. The per-item `abstain_reason` column identified all 7 as
-`schema_invalid`, and the logs showed 34 of 42 schema failures were the
-question-echo guard: `llama3.2:3b` filled the `claims` field with the question
-instead of a statement, was rejected, repeated the mistake on retry, and the
-answer was discarded — even though its `answer` field held a sound sentence.
+**Finding 2 — verification changed nothing measurable.** All three arms score
+identically. Citation precision is 1.000, meaning verification found no
+unsupported claim to strip, so `no_verify` had nothing to differ on. On this
+gold set verification is neither helping nor hurting.
 
-The guard itself was right. A question-shaped claim shares most of its content
-words with the evidence that answers it, so overlap checks pass and citation
-precision is inflated. The remedy was wrong. `repair_question_echo` now
-substitutes the model's own answer sentence for the echoed claim text on the
-final attempt, keeping the evidence ids, after which verification still has to
-confirm it against the cited chunks.
+The honest reading: this shows verification is **not costly**, not that it is
+unnecessary. Demonstrating its value needs questions where the model actually
+produces an unsupported claim, and the 15 answerable entries here did not
+provoke one. A larger or adversarially-written gold set is the way to test it.
 
-**Why this belongs in the paper.** It is a concrete instance of a strict output
-contract converting a recoverable formatting failure into a total loss of
-coverage, and of the per-item abstention reasons being what made it
-diagnosable. A single aggregate "abstention rate" would have hidden it.
+**Finding 3 — two bugs found by reading these numbers, not the code.** Both are
+worth reporting as method, because in each case an ablation arm behaving
+impossibly is what exposed them.
+
+*The first:* the initial sweep abstained on 7 of 15 answerable questions. The
+per-item `abstain_reason` column showed all 7 as `schema_invalid`, and the logs
+showed 34 of 42 schema failures were the question-echo guard — `llama3.2:3b`
+put the question in the `claims` field, was rejected, repeated the mistake on
+retry, and a sound answer was discarded. The guard was right to reject (a
+question-shaped claim shares most of its content words with the evidence that
+answers it, so overlap checks pass and citation precision inflates); the remedy
+was wrong. Repairing rather than rejecting moved false abstention 0.467 → 0.067,
+numeric match 0.407 → 0.741, faithfulness 0.625 → 0.786.
+
+*The second:* after that fix, `no_verify` scored **higher** than `baseline` on
+numeric match (0.852 vs 0.741) — verification should never make answers worse.
+Tracing the one failing claim showed `missing_numbers=['37']` against a page
+that visibly contains 37. The cause was in the document, not the model:
+PyMuPDF extracts `37°C` as `370 C`, the degree sign dropping and its digits
+merging with the number. The same Surat page yields 370, 520, 410, 510, 330,
+400, 270, 320 and 430 — every temperature on it. Numeric containment was
+therefore failing on temperature values corpus-wide, which is exactly the
+content this system exists to answer about. Recovering the reading on the
+evidence side only, and narrowly, restored baseline to 0.852 / 1.000 / 0.000.
+
+**Why this belongs in the paper.** A document-encoding artifact silently
+defeated a correctness check, and it was discoverable only because an ablation
+arm scored better than the baseline in a way that made no sense. Per-item
+abstention reasons and per-claim verdicts are what made both diagnosable; a
+single aggregate rate would have hidden them.
 
 `results/figures/abstention_rates.png`, `results/figures/answer_quality.png`.
 

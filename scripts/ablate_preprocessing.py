@@ -211,8 +211,10 @@ def main(argv: list[str] | None = None) -> int:
         row["seed"] = seed
         rows.append(row)
         cer = f"{row['cer_mean']:.4f}" if row["cer_mean"] is not None else "n/a"
-        print(f"  {name:<22} conf={row['mean_conf']:>6}  words/page={row['mean_words_per_page']:>7}  "
-              f"CER={cer:>7}  ({row['wall_clock_s']}s)")
+        conf = f"{row['mean_conf']:.2f}" if row["mean_conf"] is not None else "FAILED"
+        words = f"{row['mean_words_per_page']:.1f}" if row["mean_words_per_page"] is not None else "0"
+        print(f"  {name:<22} conf={conf:>7}  words/page={words:>7}  "
+              f"CER={cer:>7}  ({row['wall_clock_s']}s, {row['failed_pages']} page failures)")
 
     out = cfg.path("paths.results") / "preprocessing_ablation.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -230,7 +232,10 @@ def main(argv: list[str] | None = None) -> int:
     if baseline and baseline["mean_conf"]:
         print("\nrelative to full preprocessing:")
         for r in rows:
-            if r["arm"] == "full_preprocessing" or not r["mean_conf"]:
+            if r["arm"] == "full_preprocessing":
+                continue
+            if not r["mean_conf"]:
+                print(f"  {r['arm']:<22} FAILED to produce any text ({r['failed_pages']} page failures)")
                 continue
             d_conf = r["mean_conf"] - baseline["mean_conf"]
             d_words = ((r["mean_words_per_page"] or 0) - (baseline["mean_words_per_page"] or 0))

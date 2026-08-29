@@ -121,10 +121,15 @@ def estimate_skew_angle(gray: np.ndarray, method: str = "projection_profile", cf
         lines = cv2.HoughLinesP(
             edges, 1, np.pi / 180.0, threshold=100, minLineLength=min_length, maxLineGap=20
         )
-        if lines is None:
+        if lines is None or lines.size == 0:
             return 0.0
+        # OpenCV has returned both (N, 1, 4) and (N, 4) for HoughLinesP across
+        # versions; opencv-python-headless 5.x uses the latter, and indexing
+        # [:, 0] on that yields scalars rather than segments. Reshaping handles
+        # both without depending on the version.
+        segments = lines.reshape(-1, 4)
         angles: list[float] = []
-        for x1, y1, x2, y2 in lines[:, 0]:
+        for x1, y1, x2, y2 in segments:
             if x2 == x1:
                 continue
             theta = np.degrees(np.arctan2(float(y2 - y1), float(x2 - x1)))
