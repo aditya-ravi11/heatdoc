@@ -5,12 +5,13 @@ Every answer carries a citation at the level of document, page, and bounding box
 
 <table>
 <tr>
-<td><b>Aditya Ravi</b><br/>16014223004</td>
-<td><b>Atharva Indulkar</b><br/>16014223022</td>
+<td><b>Aditya Ravi</b><br/>16014223004<br/><a href="mailto:aditya.ravi@somaiya.edu">aditya.ravi@somaiya.edu</a></td>
+<td><b>Atharva Indulkar</b><br/>16014223022<br/><a href="mailto:atharva.indulkar@somaiya.edu">atharva.indulkar@somaiya.edu</a></td>
 </tr>
 </table>
 
-Generative AI — Internal Assessment I · Department of Computer Engineering
+Department of Information Technology · Artificial Intelligence and Data Science
+Generative AI — Internal Assessment I
 
 📄 **[Read the paper](paper/heatdoc.pdf)** (IEEE format, 8 pages) · 📊 **[Full results outline](results/RESULTS_OUTLINE.md)**
 

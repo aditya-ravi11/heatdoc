@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  30 AUG 2026 11:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  30 AUG 2026 11:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -674,12 +674,12 @@ e
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: subfig package v1.3 is loaded.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 62.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 63.
 
  (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 62.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 63.
 
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -691,29 +691,29 @@ pdftex.map}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/base/8r.enc
 
 ]
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
-28.
+29.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-Underfull \hbox (badness 10000) in paragraph at lines 217--225
+Underfull \hbox (badness 10000) in paragraph at lines 234--242
 []\OT1/ptm/m/n/10 Three spaces co-ex-ist: \OT1/pcr/m/n/10 PDF_POINTS \OT1/ptm/m
 /n/10 (72 DPI),
  []
 
 
-Underfull \hbox (badness 2932) in paragraph at lines 217--225
+Underfull \hbox (badness 2932) in paragraph at lines 234--242
 \OT1/ptm/m/n/10 Ev-ery page stores the affine trans-form ap-plied dur-ing
  []
 
 
-Underfull \hbox (badness 2435) in paragraph at lines 240--249
+Underfull \hbox (badness 2435) in paragraph at lines 257--266
 []\OT1/ptm/m/n/10 We fine-tune \OT1/pcr/m/n/10 google/byt5-small \OT1/ptm/m/n/1
 0 (300M pa-ram-e-
  []
 
 
-Underfull \hbox (badness 1616) in paragraph at lines 240--249
+Underfull \hbox (badness 1616) in paragraph at lines 257--266
 \OT1/ptm/m/n/10 syn-thetic: clean born-digital text from the same cor-pus
  []
 
@@ -721,12 +721,12 @@ Underfull \hbox (badness 1616) in paragraph at lines 240--249
 <figures/corpus_routing.png, id=27, 794.5685pt x 306.746pt>
 File: figures/corpus_routing.png Graphic file (type png)
 <use figures/corpus_routing.png>
-Package pdftex.def Info: figures/corpus_routing.png  used on input line 376.
+Package pdftex.def Info: figures/corpus_routing.png  used on input line 401.
 (pdftex.def)             Requested size: 443.76031pt x 171.31322pt.
 <figures/retrieval_curves.png, id=29, 794.167pt x 311.564pt>
 File: figures/retrieval_curves.png Graphic file (type png)
 <use figures/retrieval_curves.png>
-Package pdftex.def Info: figures/retrieval_curves.png  used on input line 470.
+Package pdftex.def Info: figures/retrieval_curves.png  used on input line 495.
 (pdftex.def)             Requested size: 474.71906pt x 186.24098pt.
  [4]
 Underfull \vbox (badness 3525) has occurred while \output is active []
@@ -735,21 +735,21 @@ Underfull \vbox (badness 3525) has occurred while \output is active []
 <figures/latency_breakdown.png, id=40, 866.437pt x 321.2pt>
 File: figures/latency_breakdown.png Graphic file (type png)
 <use figures/latency_breakdown.png>
-Package pdftex.def Info: figures/latency_breakdown.png  used on input line 622.
+Package pdftex.def Info: figures/latency_breakdown.png  used on input line 647.
 
 (pdftex.def)             Requested size: 464.39685pt x 172.16132pt.
 <figures/answer_quality.png, id=41, 938.3055pt x 311.564pt>
 File: figures/answer_quality.png Graphic file (type png)
 <use figures/answer_quality.png>
-Package pdftex.def Info: figures/answer_quality.png  used on input line 675.
+Package pdftex.def Info: figures/answer_quality.png  used on input line 700.
 (pdftex.def)             Requested size: 464.39685pt x 154.20325pt.
-
-Underfull \hbox (badness 4899) in paragraph at lines 704--708
+ [6]
+Underfull \hbox (badness 4899) in paragraph at lines 729--733
 []\OT1/ptm/m/it/10 Single an-swer-ing model. \OT1/ptm/m/n/10 All gen-er-a-tion 
 re-sults use
  []
 
-[6] [7 <./figures/latency_breakdown.png> <./figures/answer_quality.png>]
+[7 <./figures/latency_breakdown.png> <./figures/answer_quality.png>]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -770,13 +770,13 @@ L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 15811 strings out of 469006
- 322257 string characters out of 5454814
- 714307 words of memory out of 5000000
- 44233 multiletter control sequences out of 15000+600000
+ 15828 strings out of 469006
+ 322544 string characters out of 5454814
+ 715489 words of memory out of 5000000
+ 44250 multiletter control sequences out of 15000+600000
  672266 words of font info for 127 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 84i,10n,104p,510b,789s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,11n,104p,510b,796s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi1
 0.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mmi8.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/c
@@ -793,7 +793,7 @@ ype1/urw/courier/ucrr8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type
 /times/utmbi8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/tim
 es/utmr8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/ut
 mri8a.pfb>
-Output written on heatdoc.pdf (8 pages, 537314 bytes).
+Output written on heatdoc.pdf (8 pages, 538227 bytes).
 PDF statistics:
  119 PDF objects out of 1000 (max. 8388607)
  70 compressed objects within 1 object stream

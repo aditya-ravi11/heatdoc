@@ -23,33 +23,34 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Gold Set}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Metrics}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Ablation Protocol}{3}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Ablation 1: preprocessing, 16 sampled OCR pages per arm. CER is \texttt  {NOT\_AVAILABLE}; confidence and word yield are proxies and are reported together because neither is interpretable alone.}}{4}{}\protected@file@percent }
-\newlabel{tab:preproc}{{II}{4}{}{table.2}{}}
+\newlabel{sec:setup-protocol}{{\mbox  {IV-D}}{3}{}{subsection.4.4}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {V}Results}{4}{}\protected@file@percent }
 \newlabel{sec:results}{{V}{4}{}{section.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Corpus and Routing}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Ablation 1: Image Preprocessing}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Ablation 3: Retrieval}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Ablation 1: preprocessing, 16 sampled OCR pages per arm. CER is \texttt  {NOT\_AVAILABLE}; confidence and word yield are proxies and are reported together because neither is interpretable alone.}}{4}{}\protected@file@percent }
+\newlabel{tab:preproc}{{II}{4}{}{table.2}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Ablation 3: retrieval, $n=47$ answerable questions. No language-model call in any arm.}}{4}{}\protected@file@percent }
 \newlabel{tab:retrieval}{{III}{4}{}{table.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Ablation 4: OCR Confidence Gate}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Ablation 2: OCR Correction}{4}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {V-E}0a}Why the effect is small despite large text changes}{4}{}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Per-document page routing across the corpus. Two documents are entirely OCR and two entirely text-layer; the remaining 30 are mixed, which is what makes a document-level scanned/born-digital flag inadequate.}}{5}{}\protected@file@percent }
 \newlabel{fig:routing}{{2}{5}{}{figure.2}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Retrieval recall@$k$ and MRR across Ablations 3 and 4. Three arms coincide exactly --- hybrid+rerank, confidence gate on, and confidence gate off --- and are drawn with distinct dash patterns and offset markers so the coincidence is visible rather than hidden by overplotting; that coincidence is itself the Ablation~4 result.}}{5}{}\protected@file@percent }
 \newlabel{fig:retrieval}{{3}{5}{}{figure.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Ablation 2: corrected versus raw OCR text, $n=60$. The raw value falls inside the corrected arm's 95\% CI on every metric, so no difference is distinguishable from zero.}}{5}{}\protected@file@percent }
 \newlabel{tab:correction}{{IV}{5}{}{table.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {V-E}0a}Why the effect is small despite large text changes}{5}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Ablation 5: Verification and Abstention}{5}{}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Ablation 5: verification. Strict abstention is provably identical to the baseline here (see text). ``---'' indicates citation precision is undefined when verification is disabled.}}{6}{}\protected@file@percent }
 \newlabel{tab:verify}{{V}{6}{}{table.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Per-question latency, baseline configuration, warm cache.}}{6}{}\protected@file@percent }
-\newlabel{tab:latency}{{VI}{6}{}{table.6}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}Citation Page Precision Requires Its Denominator}{6}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-H}}Latency}{6}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-I}}Admission Gate for Neural OCR Correction}{6}{}\protected@file@percent }
 \newlabel{sec:gate}{{\mbox  {V-I}}{6}{}{subsection.5.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Per-question latency, baseline configuration, warm cache.}}{6}{}\protected@file@percent }
+\newlabel{tab:latency}{{VI}{6}{}{table.6}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Admission gates for OCR correction, swept over stored input/output pairs. ``Shrink'' is the share of corrected lines losing more than 30\% of their characters --- a damage proxy, not a quality measure.}}{6}{}\protected@file@percent }
 \newlabel{tab:gate}{{VII}{6}{}{table.7}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{6}{}\protected@file@percent }

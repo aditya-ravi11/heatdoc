@@ -30,14 +30,15 @@ Heat-Wave Governance Documents}
 \author{
 \IEEEauthorblockN{Aditya Ravi}
 \IEEEauthorblockA{\textit{Roll No. 16014223004}\\
-\textit{Department of Computer Engineering}\\
-Generative AI --- Internal Assessment I\\
-adiravi1104@gmail.com}
+\textit{Department of Information Technology}\\
+\textit{Artificial Intelligence and Data Science}\\
+aditya.ravi@somaiya.edu}
 \and
 \IEEEauthorblockN{Atharva Indulkar}
 \IEEEauthorblockA{\textit{Roll No. 16014223022}\\
-\textit{Department of Computer Engineering}\\
-Generative AI --- Internal Assessment I}
+\textit{Department of Information Technology}\\
+\textit{Artificial Intelligence and Data Science}\\
+atharva.indulkar@somaiya.edu}
 }
 
 \maketitle
@@ -156,40 +157,56 @@ retriever is enabled, which invalidates cross-arm comparison.
 
 \begin{figure*}[!t]
 \centering
+\resizebox{0.98\textwidth}{!}{%
 \begin{tikzpicture}[
-  node distance=5mm,
   box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
-              minimum height=8mm, inner sep=3pt, fill=white},
-  wide/.style={box, text width=20mm},
-  narrow/.style={box, text width=17mm},
-  arr/.style={-{Stealth[length=2mm]}, thick}
+              minimum height=9mm, inner sep=3pt, fill=white},
+  lane/.style={font=\scriptsize\itshape, align=left, text=black!55},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}
 ]
-\node[narrow] (pdf) {PDF page};
-\node[wide, right=of pdf] (route) {\textbf{Route}\\char density\\+ gibberish};
-\node[narrow, above right=3mm and 6mm of route] (text) {text layer\\(587 pages)};
-\node[wide, below right=3mm and 6mm of route] (pre) {\textbf{Preprocess}\\deskew, denoise,\\threshold};
-\node[narrow, right=of pre] (ocr) {\textbf{OCR}\\word conf\\+ bbox};
-\node[narrow, right=of ocr] (corr) {\textbf{Correct}\\byT5-small};
-\node[wide, right=5mm of text] (chunk) {\textbf{Chunk}\\layout-aware,\\never spans pages};
-\node[wide, below=14mm of chunk] (index) {\textbf{Index}\\FAISS + BM25\\+ SQLite};
-\node[wide, right=of index] (ret) {\textbf{Retrieve}\\RRF $\rightarrow$ rerank\\$\rightarrow$ conf gate};
-\node[wide, above=of ret] (gen) {\textbf{Generate}\\strict JSON,\\one retry};
-\node[wide, right=of gen] (ver) {\textbf{Verify}\\citations,\\numbers};
-\node[narrow, below=of ver] (out) {Answer\\+ bbox cites\\\emph{or} refusal};
+% ---- Indexing lane (offline). Text-layer pages bypass the OCR chain, which is
+% why that node sits on its own level rather than in the spine.
+\node[box, text width=15mm] (pdf)   at ( 0.0,  0.0) {PDF page};
+\node[box, text width=21mm] (route) at ( 3.0,  0.0) {\textbf{Route}\\char density\\+ gibberish};
+\node[box, text width=21mm] (pre)   at ( 6.6,  0.0) {\textbf{Preprocess}\\deskew, denoise,\\threshold};
+\node[box, text width=19mm] (ocr)   at (10.0,  0.0) {\textbf{OCR}\\word conf\\+ bbox};
+\node[box, text width=19mm] (corr)  at (13.2,  0.0) {\textbf{Correct}\\byT5-small};
+\node[box, text width=21mm] (chunk) at (16.6,  0.0) {\textbf{Chunk}\\never spans\\a page};
+\node[box, text width=21mm] (index) at (20.0,  0.0) {\textbf{Index}\\FAISS + BM25\\+ SQLite};
+\node[box, text width=23mm] (text)  at ( 9.9,  2.3) {text layer --- 587 pages, bypasses OCR};
 
-\draw[arr] (pdf) -- (route);
-\draw[arr] (route.east) |- (text.west);
-\draw[arr] (route.east) |- (pre.west);
-\draw[arr] (pre) -- (ocr);
-\draw[arr] (ocr) -- (corr);
-\draw[arr] (text) -- (chunk);
-\draw[arr] (corr.north) -- ++(0,4mm) -| (chunk.south);
+% ---- Query lane (online).
+\node[box, text width=17mm] (quest) at ( 0.0, -3.4) {Question};
+\node[box, text width=21mm] (ret)   at ( 3.6, -3.4) {\textbf{Retrieve}\\RRF $\rightarrow$ rerank\\$\rightarrow$ conf gate};
+\node[box, text width=21mm] (gen)   at ( 7.6, -3.4) {\textbf{Generate}\\strict JSON,\\one retry};
+\node[box, text width=21mm] (ver)   at (11.6, -3.4) {\textbf{Verify}\\citations,\\numbers};
+\node[box, text width=23mm] (out)   at (15.9, -3.4) {Answer + bbox\\citations\\\emph{or} refusal};
+
+\node[lane] at (-1.4,  1.15) {indexing\\(offline)};
+\node[lane] at (-1.4, -2.25) {query\\(online)};
+
+% ---- Spine: one straight line, no shared segments.
+\draw[arr] (pdf)   -- (route);
+\draw[arr] (route) -- (pre);
+\draw[arr] (pre)   -- (ocr);
+\draw[arr] (ocr)   -- (corr);
+\draw[arr] (corr)  -- (chunk);
 \draw[arr] (chunk) -- (index);
-\draw[arr] (index) -- (ret);
-\draw[arr] (ret) -- (gen);
-\draw[arr] (gen) -- (ver);
-\draw[arr] (ver) -- (out);
-\end{tikzpicture}
+
+% ---- Text-layer bypass: up out of Route, across above the OCR chain, down into
+% Chunk. Leaves the spine from a different anchor than the OCR branch, so the
+% two paths share no segment.
+\draw[arr] (route.north) |- (text.west);
+\draw[arr] (text.east)   -| (chunk.north);
+
+% ---- Index feeds retrieval through the clear channel between the two lanes.
+\draw[arr] (index.south) -- ++(0,-1.1) -| (ret.north);
+\draw[arr] (quest) -- (ret);
+\draw[arr] (ret)   -- (gen);
+\draw[arr] (gen)   -- (ver);
+\draw[arr] (ver)   -- (out);
+\end{tikzpicture}%
+}
 \caption{HeatDoc pipeline. Routing is per page, not per document: 288 of 875
 pages take the OCR path while 587 are read from the text layer. Word-level
 confidence and geometry captured during OCR survive to the retrieval
@@ -344,6 +361,7 @@ for this reason, and we treat that column as indicative only; the judge-free
 metrics carry the analysis.
 
 \subsection{Ablation Protocol}
+\label{sec:setup-protocol}
 
 Ablations vary \emph{one factor at a time} from a fixed baseline. A full
 factorial would be hundreds of configurations at roughly 30\,s per generated
@@ -362,6 +380,13 @@ whether it can invert one function.
 
 \section{Results}
 \label{sec:results}
+
+Ablations are numbered by pipeline stage but presented in dependency order:
+1 (preprocessing), 3 (retrieval), 4 (confidence gate), 2 (OCR correction), and
+5 (verification). Ablation~2 follows Ablation~3 because its result is a null
+whose explanation rests on the reranking behaviour established there; stating
+the explanation before its evidence would be harder to follow. Ablation~6 is
+reported as unavailable in Section~\ref{sec:setup-protocol}.
 
 \subsection{Corpus and Routing}
 
