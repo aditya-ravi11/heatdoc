@@ -24,3 +24,6 @@ eval/ocr_gold/pages/
 models/ocr_corrector/
 frontend/node_modules/
 frontend/dist/
+
+# Runtime log; rewritten on every run.
+results/heatdoc.log
