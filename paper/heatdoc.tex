@@ -381,12 +381,10 @@ whether it can invert one function.
 \section{Results}
 \label{sec:results}
 
-Ablations are numbered by pipeline stage but presented in dependency order:
-1 (preprocessing), 3 (retrieval), 4 (confidence gate), 2 (OCR correction), and
-5 (verification). Ablation~2 follows Ablation~3 because its result is a null
-whose explanation rests on the reranking behaviour established there; stating
-the explanation before its evidence would be harder to follow. Ablation~6 is
-reported as unavailable in Section~\ref{sec:setup-protocol}.
+Ablations are numbered by pipeline stage --- 1 preprocessing, 2 OCR
+correction, 3 retrieval, 4 confidence gate, 5 verification, 6 language-model
+backend --- and are presented in that order. Ablation~6 is reported as
+unavailable in Section~\ref{sec:setup-protocol}.
 
 \subsection{Corpus and Routing}
 
@@ -455,7 +453,56 @@ Deskew (\texttt{minAreaRect}) & 72.68 & 371.9 \\
 \end{tabular}
 \end{table}
 
+\subsection{Ablation 2: OCR Correction}
+
+Table~\ref{tab:correction} is the paper's central negative result. Across every
+metric, the raw-text arm's value lies \emph{inside} the corrected arm's 95\%
+confidence interval, so no difference is statistically distinguishable at
+$n=60$. The directional tendency is mildly negative on answer accuracy
+(numeric match 0.601 corrected versus 0.674 raw) and mildly positive on
+self-graded faithfulness.
+
+What this supports is that correction did not improve end-to-end answer quality
+on this corpus. What it does \emph{not} support is that correction makes
+answers worse, since no difference clears its interval; nor does it say
+anything about correction \emph{accuracy}, which requires character error rate.
+
+\begin{table}[!t]
+\caption{Ablation 2: corrected versus raw OCR text, $n=60$. The raw value falls
+inside the corrected arm's 95\% CI on every metric, so no difference is
+distinguishable from zero.}
+\label{tab:correction}
+\centering
+\footnotesize
+\begin{tabular}{lrrl}
+\toprule
+Metric & Corrected & Raw & Corrected 95\% CI \\
+\midrule
+Recall@1            & 0.723 & 0.723 & --- \\
+MRR                 & 0.837 & 0.833 & --- \\
+Numeric match       & 0.601 & 0.674 & [0.406,\,0.776] \\
+Fuzzy match         & 0.468 & 0.489 & [0.340,\,0.617] \\
+Content recall      & 0.553 & 0.577 & [0.448,\,0.652] \\
+Citation precision  & 0.979 & 1.000 & [0.938,\,1.000] \\
+Faithfulness        & 0.841 & 0.778 & [0.705,\,0.955] \\
+False abstention    & 0.064 & 0.043 & --- \\
+True abstention     & 0.769 & 0.923 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why the effect is small despite large text changes}
+The two indexes are genuinely different: over the 60 gold questions they return
+different top-five pages on 25 and different top-five evidence text on 37. The
+cross-encoder absorbs the difference. Comparing two differently-corrected
+indexes, BM25 top scores moved on 60 of 60 questions --- corpus term statistics
+shift whenever any text changes --- while the reranked arm changed the rank of
+the first correct hit on \emph{zero}. Reranking is robust to upstream text
+perturbation, which bounds how much any text-level repair can matter downstream
+and is, we think, the more transferable finding.
+
 \subsection{Ablation 3: Retrieval}
+\label{sec:abl-retrieval}
 
 Table~\ref{tab:retrieval} and Fig.~\ref{fig:retrieval} give the retrieval
 results, computed with no language-model call. Hybrid fusion improves over
@@ -511,54 +558,6 @@ of any top-ranked chunk from 65.0 to 89.6. It changed the top score on one
 question and the identity of the first correct hit on \emph{none}. The gate
 therefore changes what is surfaced but not what ranks first at this sample
 size, and we report it as measured rather than as a null effect.
-
-\subsection{Ablation 2: OCR Correction}
-
-Table~\ref{tab:correction} is the paper's central negative result. Across every
-metric, the raw-text arm's value lies \emph{inside} the corrected arm's 95\%
-confidence interval, so no difference is statistically distinguishable at
-$n=60$. The directional tendency is mildly negative on answer accuracy
-(numeric match 0.601 corrected versus 0.674 raw) and mildly positive on
-self-graded faithfulness.
-
-What this supports is that correction did not improve end-to-end answer quality
-on this corpus. What it does \emph{not} support is that correction makes
-answers worse, since no difference clears its interval; nor does it say
-anything about correction \emph{accuracy}, which requires character error rate.
-
-\begin{table}[!t]
-\caption{Ablation 2: corrected versus raw OCR text, $n=60$. The raw value falls
-inside the corrected arm's 95\% CI on every metric, so no difference is
-distinguishable from zero.}
-\label{tab:correction}
-\centering
-\footnotesize
-\begin{tabular}{lrrl}
-\toprule
-Metric & Corrected & Raw & Corrected 95\% CI \\
-\midrule
-Recall@1            & 0.723 & 0.723 & --- \\
-MRR                 & 0.837 & 0.833 & --- \\
-Numeric match       & 0.601 & 0.674 & [0.406,\,0.776] \\
-Fuzzy match         & 0.468 & 0.489 & [0.340,\,0.617] \\
-Content recall      & 0.553 & 0.577 & [0.448,\,0.652] \\
-Citation precision  & 0.979 & 1.000 & [0.938,\,1.000] \\
-Faithfulness        & 0.841 & 0.778 & [0.705,\,0.955] \\
-False abstention    & 0.064 & 0.043 & --- \\
-True abstention     & 0.769 & 0.923 & --- \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Why the effect is small despite large text changes}
-The two indexes are genuinely different: over the 60 gold questions they return
-different top-five pages on 25 and different top-five evidence text on 37. The
-cross-encoder absorbs the difference. Comparing two differently-corrected
-indexes, BM25 top scores moved on 60 of 60 questions --- corpus term statistics
-shift whenever any text changes --- while the reranked arm changed the rank of
-the first correct hit on \emph{zero}. Reranking is robust to upstream text
-perturbation, which bounds how much any text-level repair can matter downstream
-and is, we think, the more transferable finding.
 
 \subsection{Ablation 5: Verification and Abstention}
 

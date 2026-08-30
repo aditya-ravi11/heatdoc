@@ -17,8 +17,10 @@ Gold set: **60 questions — 47 answerable, 13 unanswerable** (numeric 15, table
 bootstrap 95% CI. Where a difference between arms falls inside those intervals,
 this outline says so rather than ranking the arms.
 
-Ablations run **one factor at a time** from a fixed baseline. Retrieval-only
-arms (1, 3, 4) make no LLM call.
+Ablations run **one factor at a time** from a fixed baseline and are presented
+in numerical order: 1 preprocessing, 2 OCR correction, 3 retrieval, 4 confidence
+gate, 5 verification, 6 language-model backend. Retrieval-only arms (1, 3, 4)
+make no LLM call.
 
 Three arms share config hash `40210671ace6` — `retrieval_hybrid_rerank`,
 `confidence_gate_on`, `baseline`. All three are the default configuration
@@ -72,7 +74,7 @@ confidence points. Every arm without thresholding collapses to ~217 words and
 The usual caution — that a configuration can raise confidence by erasing faint
 characters — applies here to the *no-threshold* arms, since they are the
 higher-confidence ones and they read less. Whether the extra 152 words/page are
-recovered text or noise requires CER (§8).
+recovered text or noise requires CER (§10).
 
 **Deskew has no measurable effect on this corpus**, for a reason worth stating:
 the pages are barely skewed. Measured over the 16 sampled pages —
@@ -92,44 +94,7 @@ inapplicable, and measurably so.
 
 ---
 
-## 3. Ablation 3 — retrieval (no LLM in any arm)
-
-| Arm | R@1 | R@5 | R@10 | MRR | median ms |
-| --- | --- | --- | --- | --- | --- |
-| dense only | 0.489 | 0.809 | 0.851 | 0.632 | 44 |
-| BM25 only | 0.468 | 0.787 | 0.894 | 0.617 | **33** |
-| hybrid, no rerank | 0.532 | 0.894 | 0.915 | 0.685 | 48 |
-| **hybrid + rerank** | **0.723** | **0.957** | **0.957** | **0.837** | 1,519 |
-
-**Shows:** cross-encoder reranking is the single largest lever in the pipeline —
-MRR 0.685 → 0.837, R@1 0.532 → 0.723 — at **32× retrieval latency** (48 ms →
-1,519 ms). Fusion beats either retriever alone; reranking beats fusion by more
-than fusion beats its parts.
-
-Figure: `figures/retrieval_curves.png`.
-
----
-
-## 4. Ablation 4 — OCR confidence gate
-
-Recall@1, recall@5 and MRR are identical with the gate on and off (0.723 /
-0.957 / 0.837). What the gate does is visible elsewhere:
-
-| | gate on | gate off |
-| --- | --- | --- |
-| OCR chunks in top-10 (summed over 60 questions) | **97** | 118 |
-| lowest top-chunk mean confidence | **89.6** | 65.0 |
-| items with a different `first_hit_rank` | 0 / 60 | — |
-
-**Shows:** the gate down-weights low-confidence passages — 21 fewer OCR chunks
-in the top-10, and the worst top-ranked chunk's confidence rises from 65.0 to
-89.6 — but never changed *which* page ranked first, so recall and MRR cannot
-move. State it as measured: the gate changes what is surfaced, not what ranks
-first, at n=60.
-
----
-
-## 5. Ablation 2 — OCR correction (corrected vs raw text)
+## 3. Ablation 2 — OCR correction (corrected vs raw text)
 
 | Metric | corrected | raw | Δ | corrected 95% CI | raw inside CI? |
 | --- | --- | --- | --- | --- | --- |
@@ -149,7 +114,7 @@ metric, so no difference is distinguishable from zero at n=60.
 
 - Supported: "correction did not improve end-to-end answer quality here."
 - Not supported: "correction makes answers worse" — no delta clears its CI.
-- Not supported: any claim about correction *accuracy*, which needs CER (§8).
+- Not supported: any claim about correction *accuracy*, which needs CER (§10).
 
 **Why the effect is small despite large text changes.** The corrected and raw
 indexes return different top-5 pages on 25/60 questions and different top-5
@@ -158,6 +123,43 @@ absorbs it: across two differently-corrected indexes, BM25 top-scores moved on
 60/60 questions while the reranked arm changed rank on 0/60. **Reranking is
 robust to upstream text perturbation**, which is a result in its own right and
 bounds how much any text-level repair can matter downstream.
+
+---
+
+## 4. Ablation 3 — retrieval (no LLM in any arm)
+
+| Arm | R@1 | R@5 | R@10 | MRR | median ms |
+| --- | --- | --- | --- | --- | --- |
+| dense only | 0.489 | 0.809 | 0.851 | 0.632 | 44 |
+| BM25 only | 0.468 | 0.787 | 0.894 | 0.617 | **33** |
+| hybrid, no rerank | 0.532 | 0.894 | 0.915 | 0.685 | 48 |
+| **hybrid + rerank** | **0.723** | **0.957** | **0.957** | **0.837** | 1,519 |
+
+**Shows:** cross-encoder reranking is the single largest lever in the pipeline —
+MRR 0.685 → 0.837, R@1 0.532 → 0.723 — at **32× retrieval latency** (48 ms →
+1,519 ms). Fusion beats either retriever alone; reranking beats fusion by more
+than fusion beats its parts.
+
+Figure: `figures/retrieval_curves.png`.
+
+---
+
+## 5. Ablation 4 — OCR confidence gate
+
+Recall@1, recall@5 and MRR are identical with the gate on and off (0.723 /
+0.957 / 0.837). What the gate does is visible elsewhere:
+
+| | gate on | gate off |
+| --- | --- | --- |
+| OCR chunks in top-10 (summed over 60 questions) | **97** | 118 |
+| lowest top-chunk mean confidence | **89.6** | 65.0 |
+| items with a different `first_hit_rank` | 0 / 60 | — |
+
+**Shows:** the gate down-weights low-confidence passages — 21 fewer OCR chunks
+in the top-10, and the worst top-ranked chunk's confidence rises from 65.0 to
+89.6 — but never changed *which* page ranked first, so recall and MRR cannot
+move. State it as measured: the gate changes what is surfaced, not what ranks
+first, at n=60.
 
 ---
 
@@ -262,7 +264,7 @@ Correction pass: 8,181 OCR lines seen, 2,930 admitted, 2,272 changed (77.5%),
 **Shows:** generation is 95% of wall clock. Verification is effectively free —
 0.9 ms median, five orders of magnitude below generation — so the safety
 machinery costs nothing measurable. Reranking is 5% of total but 32× the
-un-reranked retrieval cost (§3); it is cheap only relative to the LLM.
+un-reranked retrieval cost (§4); it is cheap only relative to the LLM.
 
 Warm-cache figures: the harness memoises the embedder and cross-encoder across
 questions, as a served application would. A cold first query adds ~15 s of model
@@ -278,7 +280,7 @@ Three quantities report `NOT_AVAILABLE` rather than a number.
 
 - **CER/WER** — requires the 20 hand transcriptions in `eval/ocr_gold/`; pages
   are selected and rendered. This is the only measurement that establishes
-  whether the corrector is *accurate*, as distinct from §5's finding that it does
+  whether the corrector is *accurate*, as distinct from §3's finding that it does
   not change downstream answers.
 - **Ablation 6 (Groq)** — no `GROQ_API_KEY`; logged `SKIPPED`, never imputed.
 - **An independent faithfulness judge** — same key; `judge_self_graded` is
