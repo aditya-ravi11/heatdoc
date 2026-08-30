@@ -30,3 +30,8 @@ results/heatdoc.log
 
 # Editor/tooling config, not part of the deliverable.
 .claude/
+
+# LaTeX build artefacts
+paper/*.aux
+paper/*.log
+paper/*.out
