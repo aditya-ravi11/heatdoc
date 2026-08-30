@@ -1,0 +1,75 @@
+[figure: 150 years logo]
+[Hindi: राष्ट्रीय मौसम पूर्वानुमान केन्द्र / भारत मौसम विज्ञान विभाग / पृथ्वी विज्ञान मंत्रालय]
+National Weather Forecasting Centre
+India Meteorological Department
+Ministry of Earth Sciences
+DEFINITION/CRITERIA
+Rain/ Snow *
+Heavy: 64.5 to 115.5 mm/cm *
+Very Heavy: 115.6 to 204.4 mm/cm*
+Extremely Heavy: > 204.4 mm/cm *
+Heat Wave
+When maximum temperature of a station reaches ≥40º C for plains and ≥30º C for hilly regions
+(a) Based on Departure from normal
+Heat Wave: Maximum Temperature Departure from normal 4.5º C to 6.4º C.
+Severe Heat Wave: Maximum Temperature Departure from normal ≥6.5º C
+(b). Based on Actual maximum temperature
+Heat Wave: When actual maximum temperature ≥45ºC.
+Severe Heat Wave: When actual maximum temperature ≥47ºC
+( c). Criteria for heat wave for coastal stations
+When maximum temperature departure is >4.5ºC from normal. Heat Wave may be described provided maximum
+temperature ≥37ºC
+Warm Night
+When maximum temperature remains 40ºC
+Warm Night: When minimum temperature departure 4.5 ºC to 6.4 ºC.
+Severe Warm Night: When minimum temperature departure >6.4 ºC.
+Cold Wave
+When minimum temperature of a station ≤10°C for plains and ≤0°C for hilly regions.
+(a). Based on departure
+Cold Wave: Minimum Temperature Departure from normal -4.5 ºC to -6.4 ºC
+Severe Cold Wave: Minimum Temperature Departure from normal ≤ -6.5 ºC
+(b) Based on actual Minimum Temperature (for Plains only)
+Cold Wave : When Minimum Temperature is ≤ 4.0 ºC
+Severe Cold Wave: When Minimum Temperature is ≤ 2.0 ºC
+( c) For Coastal Stations
+When Minimum Temperature departure is ≤-4.5 ºC & actual Minimum Temperature is ≤ 15 ºC
+Cold Day
+When minimum temperature of a station ≤10°C for plains and ≤0°C for hilly regions
+Based on departure
+Cold Day: Maximum Temperature Departure from normal -4.5 ºC to -6.4 ºC.
+Severe Cold Day: Maximum Temperature Departure from normal ≤ -6.5 ºC
+Fog
+Phenomenon of small droplets suspended in air and the horizontal visibility < 1km
+Moderate Fog: When the visibility between 500-200 metres
+Dense Fog: when the visibility between 50- 200 metres
+Very Dense Fog: when the visibility < 50 metres
+Thunderstorm
+Sudden electrical discharges manifested by a flash of light (Lightning) and a sharp rumbling
+sound (thunder)
+Dust/Sand
+Storm
+An ensemble of particles of dust or sand energetically lifted to great heights by a strong and
+turbulent wind.
+Frost
+Ice deposits on ground
+Air temperature ≤4°C ( over Plains)
+Squall
+A strong wind that rises suddenly, lasts for atleast 1 minute.
+Moderate: Wind speed 52-61 kmph
+Severe: Wind speed 62-87 kmph
+Very Severe: Wind speed >87 kmph
+Sea State
+Effect of various waves in the sea over specific area
+Rough to very rough: Wind speed 41-62 kmph (22-33 knots) & Wave height 2.5-6 metre
+High to very high: Wind speed 63-117 kmph ( 34-63 knots) & Wave height 6-14 metre
+Phenomenal: Wind speed >117 kmph (>63 knots) & Wave height >14 metre
+Cyclone
+Cyclonic Storm: Wind speed 62-87 kmph (34-47 knots)
+Severe Cyclonic Storm: Wind speed 88-117 kmph (48-63 knots)
+Very Severe Cyclonic Storm: Wind speed 118-165 kmph (64 - 89 knots)
+Extremely Severe Cyclonic Storm: Wind speed 166-220 kmph (90 -119 knots)
+Super Cyclone Strom: Wind speed >220 kmph (>119 knots)
+* Red colour warning does not mean "Red Alert", Red colour warning means "Take Action".
+Forecast and Warning for any day is valid from 0830 hours IST of day till 0830 hours IST of next day.
+For more details, kindly visit https://mausam.imd.gov.in or contact: 011-2434-4599
+(Service to the Nation since 1875)

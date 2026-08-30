@@ -1,7 +1,7 @@
 {
   "count": 20,
   "seed": 42,
-  "candidate_pages": 188,
+  "candidate_pages": 125,
   "method": "stratified by OCR confidence band, ranked by prose ratio within band, capped at 3 pages per document",
   "bands": {
     "very_low": {
@@ -27,39 +27,25 @@
   },
   "pages": [
     {
-      "doc_id": "nidm_heat_wave_in_india_2018",
-      "page_number": 85,
-      "mean_conf": 8.3,
-      "word_count": 897,
-      "line_count": 27,
-      "prose_ratio": 0.998,
-      "band": "very_low"
-    },
-    {
-      "doc_id": "aidmi_extreme_heat_maharashtra",
-      "page_number": 6,
-      "mean_conf": 41.7,
-      "word_count": 426,
-      "line_count": 73,
-      "prose_ratio": 0.967,
-      "band": "very_low"
-    },
-    {
-      "doc_id": "heathealth_heat_wave_action_plan_2024",
-      "page_number": 42,
-      "mean_conf": 27.9,
-      "word_count": 296,
-      "line_count": 44,
-      "prose_ratio": 0.959,
-      "band": "very_low"
-    },
-    {
       "doc_id": "nrdc_india_heat_resilient_cities",
       "page_number": 12,
       "mean_conf": 53.7,
       "word_count": 298,
       "line_count": 43,
       "prose_ratio": 0.946,
+      "distinct_line_ratio": 0.977,
+      "stopword_rate": 0.231,
+      "band": "very_low"
+    },
+    {
+      "doc_id": "bhubaneswar_heat_wave_action_plan_2025",
+      "page_number": 61,
+      "mean_conf": 46.3,
+      "word_count": 83,
+      "line_count": 28,
+      "prose_ratio": 0.877,
+      "distinct_line_ratio": 0.964,
+      "stopword_rate": 0.153,
       "band": "very_low"
     },
     {
@@ -69,6 +55,8 @@
       "word_count": 384,
       "line_count": 67,
       "prose_ratio": 0.953,
+      "distinct_line_ratio": 0.97,
+      "stopword_rate": 0.194,
       "band": "low"
     },
     {
@@ -78,6 +66,8 @@
       "word_count": 588,
       "line_count": 136,
       "prose_ratio": 0.945,
+      "distinct_line_ratio": 0.993,
+      "stopword_rate": 0.217,
       "band": "low"
     },
     {
@@ -87,6 +77,8 @@
       "word_count": 60,
       "line_count": 15,
       "prose_ratio": 0.94,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.18,
       "band": "low"
     },
     {
@@ -96,6 +88,8 @@
       "word_count": 202,
       "line_count": 44,
       "prose_ratio": 0.925,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.186,
       "band": "low"
     },
     {
@@ -105,6 +99,8 @@
       "word_count": 97,
       "line_count": 18,
       "prose_ratio": 0.908,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.181,
       "band": "low"
     },
     {
@@ -114,6 +110,8 @@
       "word_count": 539,
       "line_count": 66,
       "prose_ratio": 0.884,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.267,
       "band": "low"
     },
     {
@@ -123,6 +121,8 @@
       "word_count": 75,
       "line_count": 14,
       "prose_ratio": 0.96,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.353,
       "band": "medium"
     },
     {
@@ -132,6 +132,8 @@
       "word_count": 332,
       "line_count": 42,
       "prose_ratio": 0.955,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.336,
       "band": "medium"
     },
     {
@@ -141,6 +143,8 @@
       "word_count": 263,
       "line_count": 52,
       "prose_ratio": 0.944,
+      "distinct_line_ratio": 0.981,
+      "stopword_rate": 0.18,
       "band": "medium"
     },
     {
@@ -150,6 +154,8 @@
       "word_count": 266,
       "line_count": 28,
       "prose_ratio": 0.94,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.445,
       "band": "medium"
     },
     {
@@ -159,6 +165,8 @@
       "word_count": 110,
       "line_count": 28,
       "prose_ratio": 0.935,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.255,
       "band": "medium"
     },
     {
@@ -168,6 +176,8 @@
       "word_count": 109,
       "line_count": 30,
       "prose_ratio": 0.934,
+      "distinct_line_ratio": 0.9,
+      "stopword_rate": 0.361,
       "band": "medium"
     },
     {
@@ -177,6 +187,8 @@
       "word_count": 62,
       "line_count": 11,
       "prose_ratio": 0.992,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.361,
       "band": "high"
     },
     {
@@ -186,6 +198,8 @@
       "word_count": 65,
       "line_count": 8,
       "prose_ratio": 0.99,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.475,
       "band": "high"
     },
     {
@@ -195,6 +209,8 @@
       "word_count": 234,
       "line_count": 82,
       "prose_ratio": 0.985,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.256,
       "band": "high"
     },
     {
@@ -204,6 +220,30 @@
       "word_count": 84,
       "line_count": 9,
       "prose_ratio": 0.984,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.39,
+      "band": "high"
+    },
+    {
+      "doc_id": "surat_heat_wave_action_plan",
+      "page_number": 49,
+      "mean_conf": 94.3,
+      "word_count": 72,
+      "line_count": 32,
+      "prose_ratio": 0.982,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.243,
+      "band": "high"
+    },
+    {
+      "doc_id": "ndma_heatwave_guidelines_portal",
+      "page_number": 19,
+      "mean_conf": 93.9,
+      "word_count": 368,
+      "line_count": 35,
+      "prose_ratio": 0.981,
+      "distinct_line_ratio": 1.0,
+      "stopword_rate": 0.414,
       "band": "high"
     }
   ]

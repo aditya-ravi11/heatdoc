@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -61,6 +62,8 @@ class PageCandidate:
     word_count: int
     line_count: int
     prose_ratio: float
+    distinct_line_ratio: float = 1.0
+    stopword_rate: float = 1.0
 
     @property
     def band(self) -> str:
@@ -74,8 +77,68 @@ class PageCandidate:
             "doc_id": self.doc_id, "page_number": self.page_number,
             "mean_conf": round(self.mean_conf, 1), "word_count": self.word_count,
             "line_count": self.line_count, "prose_ratio": round(self.prose_ratio, 3),
+            "distinct_line_ratio": round(self.distinct_line_ratio, 3),
+            "stopword_rate": round(self.stopword_rate, 3),
             "band": self.band,
         }
+
+
+# A page is only useful as OCR ground truth if a transcriber can actually write
+# down what it says in English. Two populations fail that and both sit in the
+# low-confidence tier, which is exactly where confidence-stratified sampling
+# draws from -- so without this filter the hardest-looking pages in the set are
+# the ones that measure nothing.
+#
+# Thresholds are corpus-measured, not assumed. Over the 188 OCR pages here:
+#
+#   distinct-line ratio   p05 = 0.91, median = 1.00; the one decorative page
+#                         (a "Notes" sheet of dot leaders, which Tesseract reads
+#                         as "CERRO ERROR EERE REO...") scores 0.07.
+#   stopword rate         median 24.9%; the Gujarati and Hindi pages score 7.3%
+#                         and 8.1% while every English page scores >= 18.0%.
+#
+# Note the dot-leader page defeats a dictionary check -- "error", "ere", "ree"
+# and "per" are all real words -- which is why repetition, not vocabulary, is
+# what catches it.
+MIN_DISTINCT_LINE_RATIO = 0.55
+MIN_STOPWORD_RATE = 0.12
+
+# Frequent English words plus corpus terms. Deliberately small and inlined: a
+# system dictionary is not present on every machine, and script detection needs
+# only enough English to separate Latin prose from transliterated noise.
+_STOPWORDS = frozenset("""the of and to in for a is are on be by with as at from that
+this it or an was were will shall can may not have has had they their there which when
+where who all any such other than then these those into during under between more most
+some no nor its his her our your you we he she them him us also each per both few many
+much been being do does did done if but so because while about above below over after
+before heat wave temperature health water district state india plan action city
+public""".split())
+
+_WORD_RE = re.compile(r"[A-Za-z]{2,}")
+
+
+def stopword_rate(text: str) -> float:
+    """Share of alphabetic tokens that are common English words.
+
+    Separates Latin-script English from a Devanagari or Gujarati page pushed
+    through ``lang: eng``, which yields tokens that look like words but are not.
+    """
+    tokens = _WORD_RE.findall(text)
+    if not tokens:
+        return 0.0
+    return sum(1 for t in tokens if t.lower() in _STOPWORDS) / len(tokens)
+
+
+def distinct_line_ratio(lines: list[str]) -> float:
+    """Share of non-empty lines that are unique.
+
+    A page of ruled note lines, a table of repeated dashes, or a decorative
+    border collapses to a handful of identical OCR strings.
+    """
+    kept = [ln.strip() for ln in lines if ln.strip()]
+    if not kept:
+        return 0.0
+    return len(set(kept)) / len(kept)
 
 
 def collect_candidates(cfg: Config, min_words: int = 60) -> list[PageCandidate]:
@@ -86,6 +149,7 @@ def collect_candidates(cfg: Config, min_words: int = 60) -> list[PageCandidate]:
             almost no signal for the transcription effort it costs.
     """
     out: list[PageCandidate] = []
+    rejected = {"repetitive": 0, "not_english": 0}
     for doc in iter_docs(cfg):
         for page in doc.pages:
             if page.routing.route is not Route.OCR:
@@ -96,6 +160,15 @@ def collect_candidates(cfg: Config, min_words: int = 60) -> list[PageCandidate]:
             text = " ".join(w.text for w in words)
             if not text:
                 continue
+            lines = [ln.text for b in page.blocks for ln in b.lines]
+            distinct = distinct_line_ratio(lines)
+            stop = stopword_rate(text)
+            if distinct < MIN_DISTINCT_LINE_RATIO:
+                rejected["repetitive"] += 1
+                continue
+            if stop < MIN_STOPWORD_RATE:
+                rejected["not_english"] += 1
+                continue
             alpha = sum(c.isalpha() or c.isspace() for c in text)
             out.append(PageCandidate(
                 doc_id=doc.doc_id, page_number=page.page_number,
@@ -103,7 +176,11 @@ def collect_candidates(cfg: Config, min_words: int = 60) -> list[PageCandidate]:
                 word_count=len(words),
                 line_count=sum(len(b.lines) for b in page.blocks),
                 prose_ratio=alpha / len(text),
+                distinct_line_ratio=distinct,
+                stopword_rate=stop,
             ))
+    if rejected["repetitive"] or rejected["not_english"]:
+        log.info("pages excluded as untranscribable", extra=dict(rejected))
     return out
 
 

@@ -1,0 +1,40 @@
+PREVENTION AND MANAGEMENT OF HEAT WAVE
+the effect of humidity, Heat Index Values are used in some countries. The Heat Index is a
+measure of how hot it really feels when relative humidity is factored in with the actual air
+temperature. Heat index chart used by the National Weather Service of the USA given below
+shows that if the air temperature is 34°C and the relative humidity is 75per cent, the heat index -
+how hot it feels - is 49°C. The same effect is reached at just 31°C when the relative humidity is
+100per cent.
+This chart, however, is developed for heat wave conditions prevailing and acclimatization
+of people in colder countries; and is not directly applicable in India. The US National Weather
+Service states that the Heat Index calculation using this chart may produce meaningless results for
+temperatures and relative humidity outside of the range depicted on the chart. As temperature and
+humidity outside range of this chart are not uncommon in many parts of India, it cannot be
+directly used. The notion of looking at temperature and humidity in combination is good;
+however, in order to develop a usable matrix in the Indian context, more research needs to be
+done.
+Temperature / Humidity Index by NOAA, for USA
+Relative
+Humidity
+%
+Temperature °C
+27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43
+40 27 28 29 30 31 32 34 35 37 39 41 43 46 48 51 54 57
+45 27 28 29 30 32 33 35 37 39 41 43 46 49 51 54 57
+50 27 28 30 31 33 35 36 38 41 43 46 49 52 55 58
+55 28 29 30 32 34 36 38 40 43 46 48 52 54 58
+60 28 29 31 33 35 37 40 42 45 48 51 55 59
+65 28 30 32 34 36 39 41 44 48 51 55 59
+70 29 31 33 35 38 40 43 47 50 54 58
+75 29 31 34 36 39 42 46 49 53 58
+80 30 32 35 38 41 44 48 52 57
+85 30 33 36 39 43 47 51 55
+90 31 34 37 41 45 49 54
+95 31 35 38 42 47 51 57
+100 32 36 40 44 49 56
+Caution
+Extreme Caution
+Danger
+Extreme Danger
+The US National Weather Service Heat Index Chart (http://www.nws.noaa.gov/os/heat/heat_index.shtml)
+7
