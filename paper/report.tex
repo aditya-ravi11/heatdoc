@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{textcomp}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!60!black,citecolor=black]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.5em}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.35em}
+\setlist[itemize]{leftmargin=1.4em,topsep=2pt,itemsep=1.5pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries HeatDoc}\\[0.35em]
+{\large OCR-Aware Retrieval-Augmented Generation with Bounding-Box\\
+Citations and Calibrated Abstention}\\[0.9em]
+
+\begin{tabular}{cc}
+\textbf{Aditya Ravi} & \textbf{Atharva Indulkar}\\
+16014223004 & 16014223022\\
+\href{mailto:aditya.ravi@somaiya.edu}{aditya.ravi@somaiya.edu} &
+\href{mailto:atharva.indulkar@somaiya.edu}{atharva.indulkar@somaiya.edu}\\
+\end{tabular}\\[0.7em]
+
+Department of Information Technology --- Artificial Intelligence and Data Science\\
+Generative AI --- Internal Assessment I\\[0.7em]
+
+\fbox{\parbox{0.86\textwidth}{\centering
+\textbf{Repository:} \url{https://github.com/aditya-ravi11/heatdoc}\\[0.2em]
+\small Source, corpus manifest, evaluation artefacts, figures, and the full research paper.
+}}
+\end{center}
+
+\vspace{0.4em}
+
+\section{Problem and Objectives}
+
+Public heat-wave guidance in India --- alert thresholds, departmental standard
+operating procedures, hospital preparedness checklists --- is published as PDFs
+by the India Meteorological Department (IMD), the National Disaster Management
+Authority (NDMA), state authorities, and municipal corporations. A practitioner
+asking ``what is the heat-wave criterion for coastal stations?'' needs the
+answer \emph{and} the page it came from, because acting on a misremembered
+threshold has consequences.
+
+The corpus makes this hard in three specific ways, each of which drove a design
+decision.
+
+\begin{enumerate}[leftmargin=1.5em,topsep=2pt,itemsep=2pt]
+\item \textbf{It is mixed at the page level, not the document level.} Of our 34
+documents only two are wholly scanned, yet \textbf{32.9\% of 875 pages require
+OCR}, and 30 documents contain both kinds of page. A document-level
+``is this a scan?'' flag mishandles the large majority of the corpus.
+\item \textbf{A citation is only useful if it can be pointed at.} OCR boxes
+arrive in raster pixels at 300\,DPI, PDF text boxes in points at 72\,DPI, and
+deskewing rotates the raster again. Unreconciled, highlights land in
+\emph{plausible but wrong} places --- a failure that looks correct.
+\item \textbf{The system must be able to refuse.} A question outside the corpus,
+or one whose supporting passage is too damaged to trust, should produce a
+refusal with a reason rather than a fluent guess.
+\end{enumerate}
+
+\textbf{Objectives.} Build an end-to-end RAG system that (i) routes each page
+independently, (ii) attaches a document, page, and bounding-box citation to
+every claim or withholds it, (iii) abstains with a stated reason, (iv)
+incorporates a component we train ourselves, (v) runs entirely on consumer
+hardware with no CUDA and no paid service, and (vi) supports a full evaluation
+from a single command. No orchestration framework (LangChain, LlamaIndex) was
+used.
+
+\section{System Architecture}
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+              minimum height=9mm, inner sep=3pt, fill=white},
+  lane/.style={font=\scriptsize\itshape, align=left, text=black!55},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+\node[box, text width=15mm] (pdf)   at ( 0.0,  0.0) {PDF page};
+\node[box, text width=21mm] (route) at ( 3.0,  0.0) {\textbf{Route}\\char density\\+ gibberish};
+\node[box, text width=21mm] (pre)   at ( 6.6,  0.0) {\textbf{Preprocess}\\deskew, denoise,\\threshold};
+\node[box, text width=19mm] (ocr)   at (10.0,  0.0) {\textbf{OCR}\\word conf\\+ bbox};
+\node[box, text width=19mm] (corr)  at (13.2,  0.0) {\textbf{Correct}\\byT5-small};
+\node[box, text width=21mm] (chunk) at (16.6,  0.0) {\textbf{Chunk}\\never spans\\a page};
+\node[box, text width=21mm] (index) at (20.0,  0.0) {\textbf{Index}\\FAISS + BM25\\+ SQLite};
+\node[box, text width=23mm] (text)  at ( 9.9,  2.3) {text layer --- 587 pages, bypasses OCR};
+\node[box, text width=17mm] (quest) at ( 0.0, -3.4) {Question};
+\node[box, text width=21mm] (ret)   at ( 3.6, -3.4) {\textbf{Retrieve}\\RRF $\rightarrow$ rerank\\$\rightarrow$ conf gate};
+\node[box, text width=21mm] (gen)   at ( 7.6, -3.4) {\textbf{Generate}\\strict JSON,\\one retry};
+\node[box, text width=21mm] (ver)   at (11.6, -3.4) {\textbf{Verify}\\citations,\\numbers};
+\node[box, text width=23mm] (out)   at (15.9, -3.4) {Answer + bbox\\citations\\\emph{or} refusal};
+\node[lane] at (-1.4,  1.15) {indexing\\(offline)};
+\node[lane] at (-1.4, -2.25) {query\\(online)};
+\draw[arr] (pdf) -- (route);   \draw[arr] (route) -- (pre);
+\draw[arr] (pre) -- (ocr);     \draw[arr] (ocr) -- (corr);
+\draw[arr] (corr) -- (chunk);  \draw[arr] (chunk) -- (index);
+\draw[arr] (route.north) |- (text.west);
+\draw[arr] (text.east)   -| (chunk.north);
+\draw[arr] (index.south) -- ++(0,-1.1) -| (ret.north);
+\draw[arr] (quest) -- (ret);   \draw[arr] (ret) -- (gen);
+\draw[arr] (gen) -- (ver);     \draw[arr] (ver) -- (out);
+\end{tikzpicture}}
+\end{center}
+
+Routing is per page. Word-level confidence and geometry captured during OCR
+survive all the way to the retrieval confidence gate and to the bounding box
+drawn on the cited region. A chunk never spans a page boundary, which is what
+guarantees every citation can be rendered.
+
+\subsection*{Three decisions worth recording}
+
+\textbf{One coordinate space.} Three spaces coexist --- PDF points, raster
+pixels, and deskewed pixels. Every page stores the affine transform applied
+during preprocessing, and all geometry is normalised back to PDF points before
+persistence. This is the most consequential decision in the system because its
+failure mode is silent.
+
+\textbf{Chunks never span pages.} A chunk maps to exactly one page image and one
+box. This costs a little context at page breaks and buys a renderable citation
+every time.
+
+\textbf{Abstention is gated on corpus similarity, not retrieval score.} For one
+query the identical top-ranked chunk scored 0.032, 0.828, 8.316, and 30.772
+under four retrievers. A fixed threshold on that quantity would make refusal an
+artefact of configuration and would invalidate every cross-arm comparison. The
+gate uses a corpus-wide cosine similarity, identical across all arms.
+
+\section{Implementation}
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Component} & \textbf{Choice} \\
+\midrule
+Language / runtime & Python 3.11, Apple Silicon (M4), CPU + MPS, no CUDA \\
+PDF and rasterisation & PyMuPDF at 300\,DPI \\
+Preprocessing & OpenCV --- deskew, denoise, adaptive threshold, border cleanup \\
+OCR & Tesseract via \texttt{image\_to\_data} (word text, confidence, bbox) \\
+Trained component & \texttt{google/byt5-small} fine-tuned for OCR correction \\
+Embeddings & \texttt{BAAI/bge-small-en-v1.5} \\
+Index & FAISS (dense) + BM25 (lexical) + SQLite (metadata) \\
+Reranker & Cross-encoder over fused candidates \\
+Generation & Ollama \texttt{llama3.2:3b}; Groq behind the same interface \\
+Interface & FastAPI backend, Vite + React + Tailwind frontend \\
+Tests & 269 passing \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The trained component.} We fine-tuned byT5-small for OCR
+post-correction. Byte-level was chosen deliberately: a subword tokenizer
+shatters \texttt{Tamporature} into fragments sharing almost nothing with
+\texttt{Temperature}, while at byte level the two are a few edits apart.
+Training data is synthetic --- clean born-digital text corrupted by a noise
+generator whose every substitution class was read off real low-confidence lines
+in this corpus. Noise rates are sampled from the measured confidence
+distribution rather than applied uniformly. Training on CPU converged to
+\textbf{0.253 training loss and 0.093 validation loss}.
+
+\section{Evaluation and Results}
+
+Evaluation uses a 60-question gold set (47 answerable, 13 unanswerable; 15
+numeric-threshold, 12 table lookup, 20 factual). Every expected answer was
+verified against the source page. Ablations vary one factor at a time; all
+proportions carry bootstrap 95\% confidence intervals. Seeds are fixed and
+temperature is zero.
+
+\subsection*{Reranking is the dominant lever}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Arm} & \textbf{R@1} & \textbf{R@5} & \textbf{MRR} & \textbf{Median ms} \\
+\midrule
+Dense only & 0.489 & 0.809 & 0.632 & 44 \\
+BM25 only & 0.468 & 0.787 & 0.617 & \textbf{32} \\
+Hybrid, no rerank & 0.532 & 0.894 & 0.685 & 47 \\
+\textbf{Hybrid + rerank} & \textbf{0.723} & \textbf{0.957} & \textbf{0.837} & 1{,}519 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Cross-encoder reranking lifts MRR from 0.685 to 0.837 --- more than fusion
+improves on its parts --- at $32\times$ the retrieval latency.
+
+\subsection*{Grounding is essentially free}
+
+Generation dominates end-to-end cost at 28.6\,s of a 30.0\,s median total.
+Verification --- citation resolution, overlap checking, and numeric containment
+--- costs \textbf{0.9\,ms median}, five orders of magnitude below the model
+call. The citation contract held without exception: of 46 answered questions,
+\textbf{zero} were returned without a citation.
+
+\subsection*{Two negative results}
+
+\textbf{The trained corrector produces no measurable downstream benefit.} On
+every metric the raw-text arm falls \emph{inside} the corrected arm's 95\%
+confidence interval, so no difference is distinguishable from zero at $n=60$
+(numeric match 0.601 corrected versus 0.674 raw, CI $[0.406, 0.776]$). We report
+this as it stands and explain the mechanism: the two indexes genuinely differ
+(different top-5 pages on 25 of 60 questions), but the cross-encoder absorbs the
+difference --- BM25 scores moved on 60 of 60 questions while reranked positions
+moved on \emph{none}. Reranking is robust to upstream text perturbation, which
+bounds how much any text-level repair can matter downstream.
+
+\textbf{OCR confidence does not predict when neural correction damages text ---
+input length does.} A 36-point grid over stored correction pairs shows a
+confidence floor of 60 discards 63\% of the population to halve severe
+shrinkage, while a length floor of 10 characters discards 23\% to reduce it
+$5.5\times$ and eliminate every emptied line. The bottom confidence tier of this
+corpus is not damaged English: it is chart axis labels, rotated captions, and
+pages printed in Odia, Gujarati, and Hindi processed with \texttt{lang: eng} ---
+unrepairable input, on which a byte-level corrector does not decline, it
+invents.
+
+\subsection*{What is deliberately not measured}
+
+Three quantities report \texttt{NOT\_AVAILABLE} rather than an imputed number:
+character and word error rate (requires verified page transcriptions);
+Ablation~6, the hosted language-model backend (requires an API key); and an
+independent faithfulness judge (same). In particular we do not substitute
+performance on the synthetic held-out set for real OCR error rate, because a
+corrector scored against the noise generator that trained it measures only
+whether it can invert one function.
+
+\section{Challenges and Engineering Decisions}
+
+\textbf{Coordinate-space drift.} Reconciling three coordinate systems was the
+highest-risk part of the build precisely because errors are invisible --- a box
+lands somewhere plausible on the right page. We store the per-page affine
+transform, unit-test the round trip, and provide an endpoint that renders stored
+boxes onto the page image for visual confirmation.
+
+\textbf{Duplicate OpenMP runtimes.} FAISS and PyTorch each ship their own
+OpenMP runtime. On this machine the first \texttt{sentence-transformers} encode
+aborts the process at 2 or 4 threads and succeeds only at 1. The failure is
+import-order dependent and therefore intermittent --- exactly the fault that
+kills a long evaluation sweep halfway through. \texttt{OMP\_NUM\_THREADS=1} is
+pinned before any submodule imports either library.
+
+\textbf{Decoder degeneration.} Greedy decoding on a byte-level model ran to the
+flat token ceiling emitting one character: \texttt{|\_\_\_ 35] KERALA AND MAHE}
+came back as 192 underscores, deleting a readable state name. The standard
+remedies do not transfer --- at byte level \texttt{no\_repeat\_ngram\_size}$=3$
+forbids ordinary English. We budget the decoder by its input's own length and
+discard any output repeating a run the input did not, falling back to the raw
+line.
+
+\textbf{Evaluation-set construction.} Stratifying candidate pages by OCR
+confidence, the obvious way to span the difficulty range, systematically selects
+pages that are low-confidence for reasons unrelated to OCR difficulty: blank
+ruled note paper, non-English scripts, and handwritten forms. A dictionary
+filter fails on the first, because Tesseract reads dot leaders as
+\texttt{CERRO ERROR EERE REO} --- real English words. A repetition test catches
+it instead.
+
+\section{Conclusion and Future Work}
+
+HeatDoc grounds every claim in a document, page, and bounding box or withholds
+it, and runs end to end on consumer hardware with no hosted service. Per-page
+routing is empirically necessary rather than stylistic. Reranking is the
+dominant quality lever, and the entire verification and abstention apparatus
+costs 0.9\,ms per question against 28.6\,s of generation, which makes
+groundedness effectively free.
+
+The two clearest findings are negative, and we regard reporting them honestly as
+part of the contribution: the trained corrector shows no measurable downstream
+benefit, with a mechanism offered for why; and OCR confidence is the wrong
+admission signal for neural correction, where input length is the right one.
+
+\textbf{Immediate next step.} Character error rate against verified page
+transcriptions. Nineteen pages are selected and rendered, with first-pass drafts
+prepared and awaiting line-by-line verification. This is the measurement that
+would separate ``the corrector is accurate but irrelevant downstream'' from
+``the corrector is inaccurate'' --- a distinction the present evaluation cannot
+draw, and which we report as unavailable rather than impute.
+
+\vspace{0.6em}
+\hrule
+\vspace{0.5em}
+
+{\small
+\textbf{Repository:} \url{https://github.com/aditya-ravi11/heatdoc} \\
+Full research paper: \texttt{paper/heatdoc.pdf} \quad$\cdot$\quad
+Detailed findings: \texttt{results/RESULTS\_OUTLINE.md} \quad$\cdot$\quad
+Reproduce: \texttt{python -m eval.run\_all}
+
+Every results file records the git commit, resolved configuration hash, random
+seed, answering-model digest, and judge identity. No unavailable measurement is
+imputed anywhere.
+}
+
+\end{document}
