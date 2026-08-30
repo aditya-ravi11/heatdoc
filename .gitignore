@@ -27,3 +27,6 @@ frontend/dist/
 
 # Runtime log; rewritten on every run.
 results/heatdoc.log
+
+# Editor/tooling config, not part of the deliverable.
+.claude/

@@ -1,0 +1,787 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage[caption=false,font=footnotesize]{subfig}
+
+% Keep floats from crowding text out of a page.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{HeatDoc: OCR-Aware Retrieval-Augmented\\
+Generation with Bounding-Box Citations\\
+and Calibrated Abstention over Indian\\
+Heat-Wave Governance Documents}
+
+\author{\IEEEauthorblockN{Aditya Ravi}
+\IEEEauthorblockA{\textit{Generative AI (Internal Assessment I)}\\
+\textit{Department of Computer Science}\\
+India \\
+adiravi1104@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+Public heat-wave guidance in India is published as PDFs that are often scans:
+skewed, stamped, multi-column, and frequently mixed with born-digital pages
+inside a single file. Retrieval-augmented generation (RAG) over such a corpus
+must decide per page how to read it, retain the geometry needed to point back at
+the source, and decline to answer when the evidence is weak. We present
+HeatDoc, an end-to-end RAG system built without orchestration frameworks and
+running entirely on consumer hardware (Apple M4, CPU/MPS, no CUDA), in which
+every claim carries a document, page, and bounding-box citation or is withheld.
+The pipeline routes each page independently on character density and a
+gibberish ratio, normalises three coordinate spaces to PDF points, applies a
+byte-level OCR corrector we fine-tune ourselves, and gates generation behind
+citation resolution, numeric containment checking, and a retriever-invariant
+abstention test. On a 60-question gold set over 34 documents and 875 pages we
+report five one-factor-at-a-time ablations and declare a sixth unavailable
+for want of a hosted API key. Cross-encoder reranking is the
+dominant lever, raising mean reciprocal rank from 0.685 to 0.837 at
+$32\times$ the retrieval latency; verification costs 0.03 in numeric accuracy
+while enforcing 0.979 citation precision at 0.9\,ms median overhead. Our
+trained corrector yields \emph{no} measurable downstream benefit: the raw-text
+arm falls inside the corrected arm's 95\% confidence interval on every metric.
+We explain this null with a measurement showing the reranker absorbs
+text-level perturbation, and we report a further negative result of independent
+interest: OCR confidence does not predict when a neural corrector damages a
+line, whereas input length does.
+\end{abstract}
+
+\begin{IEEEkeywords}
+retrieval-augmented generation, optical character recognition, document
+understanding, abstention, grounded generation, evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Heat waves are among the deadliest recurring hazards in India, and the
+operational knowledge for responding to them --- alert thresholds, departmental
+standard operating procedures, hospital preparedness checklists --- is
+distributed across documents published by the India Meteorological Department
+(IMD), the National Disaster Management Authority (NDMA), state disaster
+authorities, and municipal corporations. A practitioner asking ``what is the
+heat-wave criterion for coastal stations?'' needs not only the answer but the
+page it came from, because acting on a misremembered threshold has
+consequences.
+
+This makes the corpus an unusually demanding target for
+retrieval-augmented generation. Three properties drive the design of the system
+we describe.
+
+First, the corpus is \emph{mixed at the page level rather than the document
+level}. Of the 34 documents we collect, only two are wholly scanned, yet
+32.9\% of the 875 pages require optical character recognition. A
+document-level ``is this a scan?'' flag mishandles the 30 documents that
+contain both kinds of page.
+
+Second, \emph{a citation is only useful if it can be pointed at}. OCR bounding
+boxes arrive in raster pixels at 300 DPI, PDF text-layer boxes arrive in points
+at 72 DPI, and deskewing rotates the raster again. If these spaces are not
+reconciled, highlights land in plausible but wrong places --- a failure that
+looks correct and therefore survives casual testing.
+
+Third, \emph{the system must be able to say no}. A question outside the corpus,
+or one whose supporting passage is too damaged to trust, should produce a
+refusal with a reason rather than a fluent guess.
+
+\subsection*{Contributions}
+
+\begin{itemize}
+\item An end-to-end OCR-aware RAG pipeline, implemented without LangChain,
+LlamaIndex, or any hosted API dependency, that attaches document, page, and
+bounding-box citations to every claim and withholds claims it cannot ground.
+\item A retriever-invariant abstention gate. We show the retrieval score is not
+a usable abstention signal because it is scale-incommensurable across
+configurations --- one query's top passage scores 0.032, 0.828, 8.316, and
+30.772 under four retrievers --- and replace it with a corpus-wide cosine
+similarity
+that is identical across all ablation arms.
+\item A fine-tuned byte-level OCR corrector, together with a negative result:
+it produces no measurable downstream benefit, and we provide a mechanism for
+why.
+\item A corpus-derived admission gate for neural OCR correction, showing that
+input length rather than OCR confidence predicts when correction destroys text.
+\item Five measured one-factor-at-a-time ablations with bootstrap confidence
+intervals, reproducible by a single command, in which the sixth and two further
+quantities are reported as \texttt{NOT\_AVAILABLE} rather than imputed.
+\end{itemize}
+
+\section{Related Work}
+
+Retrieval-augmented generation \cite{lewis2020rag} grounds a language model in
+retrieved passages, and hybrid sparse--dense retrieval with reciprocal rank
+fusion \cite{cormack2009rrf} followed by cross-encoder reranking
+\cite{nogueira2019passage} is a standard strong configuration. Our
+contribution is not the retrieval stack itself but its coupling to OCR
+provenance: chunks carry word-level confidence and geometry, and those
+quantities participate in ranking, verification, and refusal.
+
+Work on document-grounded question answering over visually rich documents
+\cite{mathew2021docvqa} typically assumes a single modality per document. Our
+per-page routing addresses corpora where that assumption fails.
+
+Byte-level sequence models \cite{xue2022byt5} are natural for OCR
+post-correction because subword tokenisation shatters a corrupted word into
+fragments sharing little with its correct form, whereas at byte level
+\texttt{Tamporature} and \texttt{Temperature} are a few edits apart. Prior OCR
+post-correction work reports gains on character error rate; we additionally ask
+whether such gains survive to end-task accuracy, and find they do not here.
+
+Abstention and selective prediction \cite{kamath2020selective} address when a
+model should decline. Our contribution is the observation that an abstention
+threshold placed on a retrieval score silently becomes a function of which
+retriever is enabled, which invalidates cross-arm comparison.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+              minimum height=8mm, inner sep=3pt, fill=white},
+  wide/.style={box, text width=20mm},
+  narrow/.style={box, text width=17mm},
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[narrow] (pdf) {PDF page};
+\node[wide, right=of pdf] (route) {\textbf{Route}\\char density\\+ gibberish};
+\node[narrow, above right=3mm and 6mm of route] (text) {text layer\\(587 pages)};
+\node[wide, below right=3mm and 6mm of route] (pre) {\textbf{Preprocess}\\deskew, denoise,\\threshold};
+\node[narrow, right=of pre] (ocr) {\textbf{OCR}\\word conf\\+ bbox};
+\node[narrow, right=of ocr] (corr) {\textbf{Correct}\\byT5-small};
+\node[wide, right=5mm of text] (chunk) {\textbf{Chunk}\\layout-aware,\\never spans pages};
+\node[wide, below=14mm of chunk] (index) {\textbf{Index}\\FAISS + BM25\\+ SQLite};
+\node[wide, right=of index] (ret) {\textbf{Retrieve}\\RRF $\rightarrow$ rerank\\$\rightarrow$ conf gate};
+\node[wide, above=of ret] (gen) {\textbf{Generate}\\strict JSON,\\one retry};
+\node[wide, right=of gen] (ver) {\textbf{Verify}\\citations,\\numbers};
+\node[narrow, below=of ver] (out) {Answer\\+ bbox cites\\\emph{or} refusal};
+
+\draw[arr] (pdf) -- (route);
+\draw[arr] (route.east) |- (text.west);
+\draw[arr] (route.east) |- (pre.west);
+\draw[arr] (pre) -- (ocr);
+\draw[arr] (ocr) -- (corr);
+\draw[arr] (text) -- (chunk);
+\draw[arr] (corr.north) -- ++(0,4mm) -| (chunk.south);
+\draw[arr] (chunk) -- (index);
+\draw[arr] (index) -- (ret);
+\draw[arr] (ret) -- (gen);
+\draw[arr] (gen) -- (ver);
+\draw[arr] (ver) -- (out);
+\end{tikzpicture}
+\caption{HeatDoc pipeline. Routing is per page, not per document: 288 of 875
+pages take the OCR path while 587 are read from the text layer. Word-level
+confidence and geometry captured during OCR survive to the retrieval
+confidence gate and to the bounding box drawn on the cited region. A chunk
+never spans a page boundary, which is what guarantees every citation can be
+rendered.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{System Design}
+
+\subsection{Per-Page Routing}
+
+For each page we compute alphanumeric character count normalised by page area
+and a \emph{gibberish ratio}, the share of extracted tokens that are
+non-linguistic. Routing on character density alone accepts pages carrying a
+poisoned text layer --- a garbage OCR layer embedded by an earlier tool --- so
+both signals must pass for a page to be read from its text layer. Thresholds
+were placed by measuring the distribution across the corpus rather than by
+assertion; the per-page measurements are retained so any routing decision can
+be audited.
+
+\subsection{Coordinate Normalisation}
+
+Three spaces coexist: \texttt{PDF\_POINTS} (72 DPI), \texttt{RASTER\_PX} (300
+DPI), and \texttt{DESKEWED\_PX} after rotation. Every page stores the affine
+transform applied during preprocessing, and all geometry is normalised back to
+PDF points before persistence. This is the single most consequential
+implementation decision in the system, because its failure mode is silent: a
+citation box lands somewhere plausible on the correct page. We test the
+round-trip explicitly and provide a rendering endpoint that draws stored boxes
+onto the page image for visual confirmation.
+
+\subsection{Preprocessing and OCR}
+
+Pages routed to OCR are converted to greyscale, deskewed, denoised,
+adaptively thresholded, and border-cleaned; each step is independently
+switchable, which is Ablation~1. Skew is estimated by projection profile
+(default), \texttt{minAreaRect}, or Hough transform, with estimates clamped to
+$\pm 15^{\circ}$ and rejected estimates falling back to identity. Tesseract is
+invoked through \texttt{image\_to\_data}, retaining per-word text, confidence,
+bounding box, and block/line identifiers; the corpus yields 50{,}003 OCR words
+whose confidence distribution is strongly bimodal ($p_{25}=49$, $p_{50}=93$,
+$p_{75}=96$).
+
+\subsection{Trained Component: Byte-Level OCR Correction}
+
+We fine-tune \texttt{google/byt5-small} (300M parameters) for OCR
+post-correction on CPU. Training data is synthetic: clean born-digital text
+from the same corpus corrupted by a noise generator whose every substitution
+class was read off real low-confidence lines in this corpus (for example
+\texttt{Maxamum Tamporature}, \texttt{Whan minum lemparntuce}, \texttt{Departum
+from nornot}). Noise rates are sampled from the measured confidence
+distribution rather than applied uniformly, because a uniform rate would model
+a corpus that does not exist here. Training converged to 0.253 training loss
+and 0.093 validation loss.
+
+Two containment mechanisms constrain the corrector at inference. First, an
+admission gate (Section~\ref{sec:gate}) sends only lines that are plausibly
+repairable. Second, greedy decoding on a byte-level model is prone to emitting
+one token until it reaches the length ceiling; we budget the decoder by its
+input's own length and discard any output that repeats a character run or word
+the input did not, falling back to the raw line. The standard remedies do not
+transfer to byte level: \texttt{no\_repeat\_ngram\_size}$=3$ forbids ordinary
+English, since the trigram \texttt{"he~"} recurs constantly, and
+\texttt{repetition\_penalty} penalises reusing common letters.
+
+\subsection{Chunking, Indexing, and Retrieval}
+
+Chunking is layout-aware, respecting block and heading geometry, and a chunk
+\emph{never spans a page boundary} --- this costs a little context at page
+breaks and is what guarantees that every citation maps to exactly one page
+image and one box. Each chunk carries its page, bounding-box union, mean and
+minimum OCR confidence, and source route. The index is FAISS (dense,
+\texttt{BAAI/bge-small-en-v1.5}) plus BM25 plus SQLite metadata over one shared
+chunk ordering, joined on a common row identifier.
+
+Retrieval runs BM25 and dense search in parallel, fuses by reciprocal rank
+fusion, reranks with a cross-encoder, and applies an OCR confidence gate that
+multiplicatively down-weights (rather than drops) chunks below a mean
+confidence of 65, so a damaged page can still win on a strong lexical match.
+Rank-based fusion is used deliberately: BM25 scores are unbounded and would
+otherwise swamp bounded cosine similarities.
+
+\subsection{Generation, Verification, and Abstention}
+
+The model receives numbered evidence and must emit strict JSON in which every
+claim cites evidence identifiers. Invalid output triggers exactly one retry
+with the validation error fed back. Verification then resolves each cited
+identifier, checks lexical and semantic overlap between claim and cited chunk,
+and performs \emph{numeric containment}: any number asserted in a claim must
+appear in the cited evidence. This last check is what catches a fluent
+paraphrase that changes 37 to 45.
+
+Abstention is gated on a \emph{corpus-wide} cosine similarity between the
+question and the nearest passage in the index, deliberately not on the
+retrieval score. Table~\ref{tab:scales} shows why: for a single query, the
+identical top-ranked chunk receives four mutually incomparable scores depending
+on which retriever is active. A fixed threshold on that quantity would make the
+decision to refuse an artefact of configuration, and would silently
+invalidate every cross-arm comparison in Section~\ref{sec:results}.
+
+\begin{table}[!t]
+\caption{The same top-ranked chunk for query \texttt{num\_001}, scored under
+four retrieval configurations. Corpus similarity is invariant; the retrieval
+score is not.}
+\label{tab:scales}
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Configuration & Top score & Corpus sim. \\
+\midrule
+Dense only            & 0.828  & 0.828 \\
+BM25 only             & 30.772 & 0.828 \\
+Hybrid, no rerank (RRF) & 0.032  & 0.828 \\
+Hybrid + rerank       & 8.316  & 0.828 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Setup}
+
+\subsection{Corpus}
+
+We collect 34 public documents (875 pages) from IMD (17), the National Centre
+for Disease Control (3), NDMA (3), the National Institute of Disaster
+Management (3), NRDC India (2), and six municipal or state bodies. Every
+document records its source URL and retrieval date. Ingestion is content-hash
+cached and resumable. The resulting index holds 1{,}053 chunks.
+
+\subsection{Gold Set}
+
+The evaluation set contains 60 questions: 15 numeric-threshold, 12 table
+lookup, 20 factual, and 13 unanswerable, of which 47 are answerable. Every
+expected answer was verified against the source page rather than written from
+memory, and each answerable item lists the page or pages that support it.
+
+\subsection{Metrics}
+
+We report recall@$\{1,5,10\}$ and mean reciprocal rank against expected source
+pages; numeric and fuzzy answer match; content recall; citation precision
+(do cited identifiers resolve and support the claim) and citation \emph{page}
+precision (do cited pages match the gold pages); true and false abstention
+rates; and per-stage median and 95th-percentile latency. All proportions carry
+bootstrap 95\% confidence intervals, which at $n=23$ for numeric questions are
+necessarily wide, and we decline to rank arms whose intervals overlap.
+
+Faithfulness is judged by the answering model itself, \texttt{llama3.2:3b}.
+Every result row records \texttt{judge\_model} and \texttt{judge\_self\_graded}
+for this reason, and we treat that column as indicative only; the judge-free
+metrics carry the analysis.
+
+\subsection{Ablation Protocol}
+
+Ablations vary \emph{one factor at a time} from a fixed baseline. A full
+factorial would be hundreds of configurations at roughly 30\,s per generated
+answer, which is days of compute for claims this paper does not make.
+Ablations~1, 3, and 4 involve no language-model call at all. Seeds are fixed,
+temperature is zero, and every results file records the git commit, resolved
+configuration hash, seed, and answering-model digest.
+
+Three quantities are reported as \texttt{NOT\_AVAILABLE} rather than
+substituted: character and word error rate, which require hand-verified page
+transcriptions; Ablation~6, which requires a hosted API key; and an independent
+faithfulness judge, which requires the same. In particular we do not substitute
+performance on the synthetic held-out set for real OCR error rate, because a
+corrector scored against the noise generator that trained it measures only
+whether it can invert one function.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Corpus and Routing}
+
+Only 2 of 34 documents are wholly scanned, yet 288 of 875 pages (32.9\%)
+require OCR, and 30 documents contain both page types
+(Fig.~\ref{fig:routing}). Per-document routing would therefore mishandle the
+large majority of the corpus. This is the empirical justification for the
+per-page design rather than a stylistic preference.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/corpus_routing.png}
+\caption{Per-document page routing across the corpus. Two documents are
+entirely OCR and two entirely text-layer; the remaining 30 are mixed, which is
+what makes a document-level scanned/born-digital flag inadequate.}
+\label{fig:routing}
+\end{figure*}
+
+\subsection{Ablation 1: Image Preprocessing}
+
+Table~\ref{tab:preproc} re-OCRs 16 sampled pages under eight preprocessing
+configurations. Binarisation accounts for the entire effect: configurations
+including thresholding read 368.8 words per page at mean confidence 73.28,
+while every configuration omitting it collapses to roughly 217--224 words at
+confidence 81.6--81.8. Thresholding therefore recovers about 152 additional
+words per page (+70\%) at a cost of 8.5 confidence points.
+
+The usual caution --- that a configuration can raise reported confidence by
+erasing faint characters rather than reading them --- applies here in the
+\emph{opposite} direction from the naive reading: the higher-confidence
+configurations are the ones extracting less text. Whether the additional 152
+words per page are recovered content or noise cannot be settled without
+character error rate, which is unavailable.
+
+Deskewing has no measurable effect, for a reason worth reporting. The sampled
+pages are barely skewed: the projection-profile estimator reports a mean
+absolute angle of $0.053^{\circ}$, a sub-pixel rotation. The Hough estimator
+returns exactly $0.000^{\circ}$ on all 16 pages, because with
+\texttt{minLineLength} set to one sixth of page width (413\,px at 300 DPI) the
+only segments long enough to qualify are table rules and page borders, which
+are axis-aligned; on three inspected pages, 53 of 61, 760 of 762, and 207 of
+207 near-horizontal segments measured exactly zero. Text baselines carry the
+skew signal and are far too short to qualify. Hough deskewing is thus not
+merely weaker on this corpus --- it is inapplicable, and measurably so.
+
+\begin{table}[!t]
+\caption{Ablation 1: preprocessing, 16 sampled OCR pages per arm. CER is
+\texttt{NOT\_AVAILABLE}; confidence and word yield are proxies and are reported
+together because neither is interpretable alone.}
+\label{tab:preproc}
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Configuration & Mean conf. & Words/page \\
+\midrule
+Full preprocessing        & 73.28 & 368.8 \\
+No preprocessing          & 81.58 & 216.8 \\
+No deskew                 & 73.03 & 369.7 \\
+Deskew only               & 81.79 & 216.5 \\
+No denoise                & 72.04 & \textbf{374.1} \\
+No threshold              & 81.74 & 224.1 \\
+Deskew (Hough)            & 73.03 & 369.7 \\
+Deskew (\texttt{minAreaRect}) & 72.68 & 371.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation 3: Retrieval}
+
+Table~\ref{tab:retrieval} and Fig.~\ref{fig:retrieval} give the retrieval
+results, computed with no language-model call. Hybrid fusion improves over
+either retriever alone (MRR 0.685 versus 0.632 dense and 0.617 BM25), and
+cross-encoder reranking improves over fusion by considerably more than fusion
+improves over its parts, lifting recall@1 from 0.532 to 0.723 and MRR from
+0.685 to 0.837. Reranking is thus the single largest lever in the pipeline, and
+it costs $32\times$ the retrieval latency (1{,}519\,ms versus 47\,ms median).
+
+We note that BM25 alone is the weakest arm here. On an earlier 19-question
+version of the gold set BM25 appeared to beat hybrid fusion; that set was
+disproportionately composed of numeric-threshold questions, which favour exact
+lexical matching. The conclusion did not survive expansion to 60 questions,
+which we record as a caution about small evaluation sets rather than as a
+result.
+
+\begin{table}[!t]
+\caption{Ablation 3: retrieval, $n=47$ answerable questions. No language-model
+call in any arm.}
+\label{tab:retrieval}
+\centering
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Arm & R@1 & R@5 & R@10 & MRR & ms \\
+\midrule
+Dense only          & 0.489 & 0.809 & 0.851 & 0.632 & 44 \\
+BM25 only           & 0.468 & 0.787 & 0.894 & 0.617 & \textbf{32} \\
+Hybrid, no rerank   & 0.532 & 0.894 & 0.915 & 0.685 & 47 \\
+Hybrid + rerank     & \textbf{0.723} & \textbf{0.957} & \textbf{0.957} & \textbf{0.837} & 1519 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/retrieval_curves.png}
+\caption{Retrieval recall@$k$ and MRR across Ablations 3 and 4. Three arms
+coincide exactly --- hybrid+rerank, confidence gate on, and confidence gate off
+--- and are drawn with distinct dash patterns and offset markers so the
+coincidence is visible rather than hidden by overplotting; that coincidence is
+itself the Ablation~4 result.}
+\label{fig:retrieval}
+\end{figure*}
+
+\subsection{Ablation 4: OCR Confidence Gate}
+
+Recall@1, recall@5, and MRR are identical with the confidence gate enabled and
+disabled (0.723 / 0.957 / 0.837). This is not evidence that the gate is inert.
+Summed over the 60 questions, the gate removes 21 OCR-derived chunks from the
+top ten (97 with the gate, 118 without) and raises the lowest mean confidence
+of any top-ranked chunk from 65.0 to 89.6. It changed the top score on one
+question and the identity of the first correct hit on \emph{none}. The gate
+therefore changes what is surfaced but not what ranks first at this sample
+size, and we report it as measured rather than as a null effect.
+
+\subsection{Ablation 2: OCR Correction}
+
+Table~\ref{tab:correction} is the paper's central negative result. Across every
+metric, the raw-text arm's value lies \emph{inside} the corrected arm's 95\%
+confidence interval, so no difference is statistically distinguishable at
+$n=60$. The directional tendency is mildly negative on answer accuracy
+(numeric match 0.601 corrected versus 0.674 raw) and mildly positive on
+self-graded faithfulness.
+
+What this supports is that correction did not improve end-to-end answer quality
+on this corpus. What it does \emph{not} support is that correction makes
+answers worse, since no difference clears its interval; nor does it say
+anything about correction \emph{accuracy}, which requires character error rate.
+
+\begin{table}[!t]
+\caption{Ablation 2: corrected versus raw OCR text, $n=60$. The raw value falls
+inside the corrected arm's 95\% CI on every metric, so no difference is
+distinguishable from zero.}
+\label{tab:correction}
+\centering
+\footnotesize
+\begin{tabular}{lrrl}
+\toprule
+Metric & Corrected & Raw & Corrected 95\% CI \\
+\midrule
+Recall@1            & 0.723 & 0.723 & --- \\
+MRR                 & 0.837 & 0.833 & --- \\
+Numeric match       & 0.601 & 0.674 & [0.406,\,0.776] \\
+Fuzzy match         & 0.468 & 0.489 & [0.340,\,0.617] \\
+Content recall      & 0.553 & 0.577 & [0.448,\,0.652] \\
+Citation precision  & 0.979 & 1.000 & [0.938,\,1.000] \\
+Faithfulness        & 0.841 & 0.778 & [0.705,\,0.955] \\
+False abstention    & 0.064 & 0.043 & --- \\
+True abstention     & 0.769 & 0.923 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why the effect is small despite large text changes}
+The two indexes are genuinely different: over the 60 gold questions they return
+different top-five pages on 25 and different top-five evidence text on 37. The
+cross-encoder absorbs the difference. Comparing two differently-corrected
+indexes, BM25 top scores moved on 60 of 60 questions --- corpus term statistics
+shift whenever any text changes --- while the reranked arm changed the rank of
+the first correct hit on \emph{zero}. Reranking is robust to upstream text
+perturbation, which bounds how much any text-level repair can matter downstream
+and is, we think, the more transferable finding.
+
+\subsection{Ablation 5: Verification and Abstention}
+
+Verification trades accuracy for groundedness (Table~\ref{tab:verify}).
+Disabling it raises numeric match from 0.601 to 0.630 and removes one false
+abstention, at the cost of the citation-precision guarantee. Both deltas lie
+inside their confidence intervals.
+
+The strict variant, which withholds an answer rather than stripping an
+unsupported claim, is \emph{provably} identical to the baseline on this data.
+The two policies can diverge only on an answer holding both a supported and an
+unsupported claim, a state that occurred zero times in 60 questions:
+\texttt{llama3.2:3b} emitted a single claim on 41 of 46 answers, and stripping
+the only claim leaves zero supported claims, below the minimum of one, which
+abstains anyway. We report the mechanism rather than the null, since the arm
+would separate only on multi-claim answers.
+
+The citation contract holds without exception: of 46 answered questions, zero
+were returned with no citation.
+
+\begin{table}[!t]
+\caption{Ablation 5: verification. Strict abstention is provably identical to
+the baseline here (see text). ``---'' indicates citation precision is undefined
+when verification is disabled.}
+\label{tab:verify}
+\centering
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Arm & Numeric & Cite prec. & False abst. \\
+\midrule
+Baseline (strip)        & 0.601 & 0.979 & 0.064 \\
+No verification         & \textbf{0.630} & ---   & \textbf{0.043} \\
+Strict (abstain)        & 0.601 & 0.979 & 0.064 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Citation Page Precision Requires Its Denominator}
+
+Citation page precision is 0.501, which read alone suggests half of all
+citations are wrong. They are not. Of the 47 answerable gold items, 35 list
+exactly one acceptable page, while the model cites a median of two. An answer
+citing two chunks is therefore capped at 0.5 page precision even when both
+citations are correct and complementary. The mean \emph{achievable} page
+precision given the gold list sizes and the observed citation counts is 0.620,
+against which the system attains 0.803 of the maximum. Page precision is 0.833
+when exactly one citation is emitted and 0.33--0.42 when two or more are.
+
+The residual shortfall is genuine over-citation: on 22 questions the model
+cited additional pages despite the gold page already ranking first. We
+therefore recommend reporting 0.501 against its 0.620 ceiling, or reporting
+page precision at one citation, but never the bare figure.
+
+\subsection{Latency}
+
+Generation dominates end-to-end cost (Table~\ref{tab:latency},
+Fig.~\ref{fig:latency}): 28.6\,s of a 30.0\,s median total. Verification is
+effectively free at 0.86\,ms median --- roughly five orders of magnitude below
+generation --- so the entire safety apparatus costs nothing measurable.
+Reranking is 5\% of total time but $32\times$ the un-reranked retrieval cost;
+it is cheap only relative to the language model. These are warm-cache figures,
+as a served application would exhibit; a cold first query adds approximately
+15\,s of model loading.
+
+\begin{table}[!t]
+\caption{Per-question latency, baseline configuration, warm cache.}
+\label{tab:latency}
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Stage & Median (ms) & p95 (ms) \\
+\midrule
+Retrieve (incl.\ rerank) & 1589 & 1642 \\
+Generate                 & 28604 & 34321 \\
+Verify                   & \textbf{0.9} & \textbf{3.1} \\
+\midrule
+Total                    & 30042 & 35855 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/latency_breakdown.png}
+\caption{Per-stage latency across arms. Generation dominates; verification is
+invisible at this scale, which is the point --- grounding and refusal impose no
+meaningful runtime cost.}
+\label{fig:latency}
+\end{figure*}
+
+\subsection{Admission Gate for Neural OCR Correction}
+\label{sec:gate}
+
+Applying the corrector to every OCR line below confidence 90 admits 4{,}318
+lines, of which 5.5\% lose more than 30\% of their characters and 96 are
+emptied outright. Table~\ref{tab:gate} sweeps a 36-point grid of admission
+gates over the stored input/output pairs, requiring no additional model calls.
+
+The result is a clean negative finding about a widely used heuristic:
+\emph{OCR confidence does not predict whether a neural corrector will damage a
+line; input length does}. A confidence floor of 60 discards 63\% of the
+population to halve severe shrinkage, while a length floor of 10 characters
+discards 23\% to reduce it $5.5\times$ and eliminate every emptied line. We
+adopt a 15-character floor (68\% coverage, 0.51\% severe shrinkage, zero
+emptied) and retain the confidence floor as an explicit, documented no-op.
+
+The mechanism is that the bottom confidence tier of this corpus is not damaged
+English at all. It is chart axis labels, rotated captions, and pages printed in
+Odia, Gujarati, and Hindi that were processed with \texttt{lang: eng}. Such
+input is unrepairable, and a byte-level corrector handed unrepairable input does
+not decline --- it invents. Under the adopted gate the corrector received
+2{,}930 of 8{,}181 OCR lines and changed 2{,}272 of them (77.5\%) at 7.8
+lines/s.
+
+\begin{table}[!t]
+\caption{Admission gates for OCR correction, swept over stored input/output
+pairs. ``Shrink'' is the share of corrected lines losing more than 30\% of
+their characters --- a damage proxy, not a quality measure.}
+\label{tab:gate}
+\centering
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Gate & Lines kept & Shrink & Emptied \\
+\midrule
+Confidence only ($<90$)   & 100\% & 5.5\% & 96 \\
+$\mathrm{conf}\geq60$     & 37\%  & 3.3\% & 35 \\
+$\mathrm{len}\geq10$      & 77\%  & 1.0\% & \textbf{0} \\
+$\mathrm{len}\geq15$ (adopted) & 68\%  & \textbf{0.5\%} & \textbf{0} \\
+$\mathrm{conf}\geq40,\ \mathrm{len}\geq25$ & 30\% & 0.2\% & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/answer_quality.png}
+\caption{Answer-quality metrics across generation arms with bootstrap 95\%
+confidence intervals. The intervals overlap substantially at $n=23$ for numeric
+questions and $n=47$ overall, which is why this paper declines to rank the
+generation arms.}
+\label{fig:quality}
+\end{figure*}
+
+\section{Discussion}
+
+\subsection{Threats to Validity}
+
+\emph{Sample size.} With 47 answerable questions, and 23 carrying a numeric
+answer, confidence intervals are wide and most between-arm differences are not
+separable. We have reported intervals throughout and refrained from ranking
+overlapping arms. The BM25 reversal between the 19- and 60-question sets is a
+concrete instance of the risk.
+
+\emph{Judge conflict of interest.} Faithfulness is graded by the model that
+produced the answers, which inflates it. Every row records the judge identity,
+and no conclusion in this paper rests on that column.
+
+\emph{Missing character error rate.} Without verified page transcriptions,
+Ablation~2 constitutes the entire evaluation of the trained component. It can
+establish that correction does not change downstream answers; it cannot
+establish whether the corrector is accurate. We regard this as the most
+significant gap in the present evaluation and report it as such rather than
+substituting the synthetic held-out score.
+
+\emph{Single answering model.} All generation results use
+\texttt{llama3.2:3b}. The strict-abstention degeneracy in particular is a
+property of a model that emits one claim per answer, and might not hold for a
+more verbose model.
+
+\subsection{Evaluation-Set Construction}
+
+A practical lesson emerged while selecting pages for transcription. Stratifying
+candidate pages by OCR confidence --- the obvious choice for spanning the
+difficulty range --- systematically selects pages that are low-confidence for
+reasons unrelated to OCR difficulty. In our initial selection of 20, one page
+was blank ruled note paper whose dot leaders Tesseract reads as
+\texttt{CERRO ERROR EERE REO}, one was a Gujarati table, one a Hindi article,
+and one a handwritten attendance sheet. A dictionary-based filter fails on the
+first, because those strings are real English words; a repetition test catches
+it, its distinct-line ratio being 0.07 against a corpus 5th percentile of 0.91.
+A common-word rate catches the non-English pages at 7.3\% and 8.1\% against
+$\geq18.0\%$ for every English page. Handwriting remains undetectable
+automatically and requires human inspection.
+
+\section{Conclusion}
+
+We presented HeatDoc, an OCR-aware RAG system over Indian heat-wave governance
+documents in which every claim carries a document, page, and bounding-box
+citation or is withheld, running entirely on consumer hardware without hosted
+services. Per-page routing is empirically necessary rather than stylistic: 30
+of 34 documents mix scanned and born-digital pages. Cross-encoder reranking is
+the dominant quality lever (MRR 0.685 $\rightarrow$ 0.837), and the entire
+verification and abstention apparatus costs 0.9\,ms per question against 28.6\,s
+of generation, which makes groundedness essentially free.
+
+Our two clearest results are negative. The fine-tuned OCR corrector produces no
+measurable downstream benefit --- the raw-text arm falls inside the corrected
+arm's confidence interval on every metric --- and we attribute this to the
+cross-encoder absorbing text-level perturbation, a claim supported by the
+observation that BM25 scores moved on all 60 questions while reranked positions
+moved on none. Separately, OCR confidence does not predict when neural
+correction destroys text, whereas input length does; a length floor achieves in
+23\% of discarded coverage what a confidence floor cannot achieve in 63\%.
+
+The most valuable next step is the one we have deliberately left unmeasured:
+character error rate against verified page transcriptions, which would separate
+``the corrector is accurate but irrelevant downstream'' from ``the corrector is
+inaccurate.'' Until that measurement exists, we report the quantity as
+unavailable rather than imputing it.
+
+\section*{Reproducibility}
+
+The full evaluation runs from a single command and writes CSV and PNG artefacts
+to disk. Every results row records the git commit, resolved configuration hash,
+random seed, answering-model digest, and judge identity. Seeds are fixed and
+temperature is zero. Unavailable measurements are written as
+\texttt{NOT\_AVAILABLE} with the reason, and are never imputed from synthetic
+data.
+
+\begin{thebibliography}{00}
+
+\bibitem{lewis2020rag} P. Lewis \emph{et al.}, ``Retrieval-augmented generation
+for knowledge-intensive NLP tasks,'' in \emph{Advances in Neural Information
+Processing Systems}, vol.~33, 2020, pp.~9459--9474.
+
+\bibitem{cormack2009rrf} G.~V. Cormack, C.~L.~A. Clarke, and S. B\"{u}ttcher,
+``Reciprocal rank fusion outperforms Condorcet and individual rank learning
+methods,'' in \emph{Proc.\ 32nd Int.\ ACM SIGIR Conf.}, 2009, pp.~758--759.
+
+\bibitem{nogueira2019passage} R. Nogueira and K. Cho, ``Passage re-ranking with
+BERT,'' \emph{arXiv preprint arXiv:1901.04085}, 2019.
+
+\bibitem{xue2022byt5} L. Xue \emph{et al.}, ``ByT5: Towards a token-free future
+with pre-trained byte-to-byte models,'' \emph{Trans.\ Assoc.\ Comput.\
+Linguistics}, vol.~10, pp.~291--306, 2022.
+
+\bibitem{mathew2021docvqa} M. Mathew, D. Karatzas, and C.~V. Jawahar, ``DocVQA:
+A dataset for VQA on document images,'' in \emph{Proc.\ IEEE/CVF Winter Conf.\
+Applications of Computer Vision}, 2021, pp.~2200--2209.
+
+\bibitem{kamath2020selective} A. Kamath, R. Jia, and P. Liang, ``Selective
+question answering under domain shift,'' in \emph{Proc.\ 58th Annu.\ Meeting
+Assoc.\ Comput.\ Linguistics}, 2020, pp.~5684--5696.
+
+\bibitem{smith2007tesseract} R. Smith, ``An overview of the Tesseract OCR
+engine,'' in \emph{Proc.\ 9th Int.\ Conf.\ Document Analysis and Recognition},
+2007, pp.~629--633.
+
+\bibitem{robertson2009bm25} S. Robertson and H. Zaragoza, ``The probabilistic
+relevance framework: BM25 and beyond,'' \emph{Foundations and Trends in
+Information Retrieval}, vol.~3, no.~4, pp.~333--389, 2009.
+
+\end{thebibliography}
+
+\end{document}
