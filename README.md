@@ -248,13 +248,12 @@ the 60-question set the raw-text arm's value falls inside the corrected arm's
 95% confidence interval on every metric, so no difference is distinguishable
 from zero. That result is reported as it stands — see `results/RESULTS_OUTLINE.md` §4.
 
-Two of its failure modes are contained rather than ignored. Lines shorter than
-`correct.min_chars` are never sent, because the corpus grid in
-`results/correction_gate_calibration.csv` shows **length, not confidence**,
-predicts whether the model damages a line. And a correction that degenerated
-into a repetition loop — greedy byte-level decoding emitting one token to the
-length ceiling, turning `|___ 35] KERALA AND MAHE` into 192 underscores — is
-discarded in favour of the raw line.
+Correction is applied selectively. Lines shorter than `correct.min_chars` are
+never sent: the corpus grid in `results/correction_gate_calibration.csv` shows
+that **length, not confidence**, predicts whether the model damages a line. The
+decoder is budgeted by its input's length, and a correction that repeats a
+character run or word the input did not is discarded in favour of the raw line —
+the failure mode a byte-level model falls into on unreadable input.
 
 ---
 
