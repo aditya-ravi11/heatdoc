@@ -69,11 +69,50 @@ ABSTAINED (weak_retrieval)
           the corpus does not appear to cover this question
 ```
 
-The web UI renders the cited region boxed on the source page, which is the end-to-end check that the coordinate chain is correct:
+---
+
+## The application
+
+FastAPI backend, React frontend, three views. The interface exists to make the generative contract **inspectable** — an answer is never shown without its claims, the evidence they cite, and the verdict of verification.
 
 <p align="center">
-<img src="docs/citation_box.png" width="70%" alt="Citation highlight drawn on the source page"/>
+<img src="docs/app_ask_answer.png" width="92%" alt="Ask view with an answered question, citation chips, and verification"/>
 </p>
+
+Citation chips `[1]` `[2]` resolve to specific pages; the verification panel reports **1/1 claims supported · passed**.
+
+<p align="center">
+<img src="docs/app_abstain.png" width="92%" alt="Abstention with reason"/>
+</p>
+
+An out-of-corpus question returns the abstention path, the measured quantity that triggered it, and the reason — a refusal with an audit trail.
+
+<p align="center">
+<img src="docs/app_evidence.png" width="92%" alt="Retrieved evidence expanded"/>
+</p>
+
+Every retrieved passage with its document, page, route (`text_layer` or `ocr`), and OCR confidence. A citation chip opens the source page with the cited region boxed — the end-to-end check that the coordinate chain is correct:
+
+<p align="center">
+<img src="docs/citation_box.png" width="62%" alt="Citation highlight drawn on the source page"/>
+</p>
+
+<details>
+<summary><b>Corpus and Evaluation views</b></summary>
+
+<p align="center">
+<img src="docs/app_corpus.png" width="92%" alt="Corpus view showing per-document routing"/>
+</p>
+
+Per-document routing is visible directly: 288 of 875 pages took the OCR path, and the `mixed` badge on nearly every document is the case for routing per page.
+
+<p align="center">
+<img src="docs/app_evaluation.png" width="92%" alt="Evaluation dashboard"/>
+</p>
+
+The evaluation dashboard reads the same CSV artefacts this README cites, stamped with the run's commit, seed, and wall clock — and carries the self-graded-faithfulness caveat next to the number it qualifies.
+
+</details>
 
 ---
 

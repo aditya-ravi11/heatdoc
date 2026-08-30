@@ -23,6 +23,9 @@
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
 \pagestyle{plain}
+% Screenshots pack awkwardly against a rigid text height; let pages end
+% short rather than stretch to fill.
+\raggedbottom
 
 \lstdefinestyle{js}{
   basicstyle=\ttfamily\scriptsize, breaklines=true, frame=single,
@@ -368,6 +371,59 @@ identical across all arms for all 60 questions.
 Outcome: \textbf{10 of 13} unanswerable questions correctly refused (true
 abstention 0.769) against \textbf{3 of 47} answerable questions wrongly refused
 (false abstention 0.064).
+
+\section{The Application}
+
+The system runs as a FastAPI backend with a React frontend. The interface exists
+to make the generative contract \emph{inspectable}: an answer is never shown
+without its claims, the evidence those claims cite, and the verdict of
+verification.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/app_ask_answer.png}
+\caption{Answering. The claim carries citation chips \texttt{[1]} \texttt{[2]}
+that resolve to specific pages, and the verification panel reports
+\emph{1/1 claims supported $\cdot$ passed}. Nothing is displayed as an answer
+that did not survive citation resolution, support checking, and numeric
+containment.}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/app_abstain.png}
+\caption{Refusing. An out-of-corpus question returns the abstention path
+(\texttt{weak\_retrieval}), the measured quantity that triggered it, and the
+reason. The system states that eight chunks were retrieved but did not meet the
+evidence bar --- a refusal with an audit trail rather than a blank response.}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.70\textwidth]{figures/app_evidence.png}
+\caption{The evidence behind an answer, expanded: each retrieved passage with
+its document, page, route (text layer or OCR), and OCR confidence. A citation
+chip opens the source page with the cited region boxed, which is how the
+coordinate chain is checked end to end.}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/app_corpus.png}
+\caption{Corpus view. Per-document routing is visible directly: 288 of 875
+pages (33\%) took the OCR path, and the \texttt{mixed} badge on nearly every
+document is the empirical case for routing per page rather than per document.}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/app_evaluation.png}
+\caption{Evaluation view, reading the same CSV artefacts this report cites, and
+stamped with the run's commit, seed, and wall clock. The generation panel
+carries its own caveat --- faithfulness was judged by the model that produced
+the answers --- so the limitation travels with the number rather than living
+only in a paper.}
+\end{figure}
 
 \section{Evaluation of the Generative Stack}
 
