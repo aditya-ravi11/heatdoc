@@ -1,14 +1,15 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=2.2cm]{geometry}
+\usepackage[margin=2.15cm]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
 \usepackage{textcomp}
-\usepackage[table]{xcolor}
+\usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!60!black,citecolor=black]{hyperref}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!60!black]{hyperref}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 
@@ -17,17 +18,24 @@
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
 \titlespacing*{\subsection}{0pt}{0.8em}{0.35em}
 \setlist[itemize]{leftmargin=1.4em,topsep=2pt,itemsep=1.5pt}
+\setlist[enumerate]{leftmargin=1.6em,topsep=2pt,itemsep=2pt}
 \renewcommand{\arraystretch}{1.12}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
 \pagestyle{plain}
 
+\lstdefinestyle{js}{
+  basicstyle=\ttfamily\scriptsize, breaklines=true, frame=single,
+  framesep=4pt, rulecolor=\color{black!35}, backgroundcolor=\color{black!3},
+  showstringspaces=false, columns=fullflexible, xleftmargin=0pt
+}
+
 \begin{document}
 
 \begin{center}
 {\LARGE\bfseries HeatDoc}\\[0.35em]
-{\large OCR-Aware Retrieval-Augmented Generation with Bounding-Box\\
-Citations and Calibrated Abstention}\\[0.9em]
+{\large Grounded Generation with Verifiable Citations, Calibrated Abstention,\\
+and a Fine-Tuned Byte-Level Corrector}\\[0.9em]
 
 \begin{tabular}{cc}
 \textbf{Aditya Ravi} & \textbf{Atharva Indulkar}\\
@@ -41,266 +49,436 @@ Generative AI --- Internal Assessment I\\[0.7em]
 
 \fbox{\parbox{0.86\textwidth}{\centering
 \textbf{Repository:} \url{https://github.com/aditya-ravi11/heatdoc}\\[0.2em]
-\small Source, corpus manifest, evaluation artefacts, figures, and the full research paper.
+\small Source, trained-model card, prompts, evaluation artefacts, and the full research paper.
 }}
 \end{center}
 
-\vspace{0.4em}
+\vspace{0.3em}
 
-\section{Problem and Objectives}
+\section{Overview and Generative Objectives}
 
-Public heat-wave guidance in India --- alert thresholds, departmental standard
-operating procedures, hospital preparedness checklists --- is published as PDFs
-by the India Meteorological Department (IMD), the National Disaster Management
-Authority (NDMA), state authorities, and municipal corporations. A practitioner
-asking ``what is the heat-wave criterion for coastal stations?'' needs the
-answer \emph{and} the page it came from, because acting on a misremembered
-threshold has consequences.
+A language model asked ``what is the heat-wave criterion for coastal stations?''
+will answer fluently whether or not it knows. In a public-safety domain that is
+the failure that matters: a wrong temperature threshold stated confidently is
+worse than no answer. This project therefore treats generation as something to
+be \emph{constrained and audited}, not merely prompted.
 
-The corpus makes this hard in three specific ways, each of which drove a design
-decision.
+The system answers questions over 34 Indian government heat-wave documents (875
+pages, 33\% of them scans requiring OCR). Its generative contributions are four:
 
-\begin{enumerate}[leftmargin=1.5em,topsep=2pt,itemsep=2pt]
-\item \textbf{It is mixed at the page level, not the document level.} Of our 34
-documents only two are wholly scanned, yet \textbf{32.9\% of 875 pages require
-OCR}, and 30 documents contain both kinds of page. A document-level
-``is this a scan?'' flag mishandles the large majority of the corpus.
-\item \textbf{A citation is only useful if it can be pointed at.} OCR boxes
-arrive in raster pixels at 300\,DPI, PDF text boxes in points at 72\,DPI, and
-deskewing rotates the raster again. Unreconciled, highlights land in
-\emph{plausible but wrong} places --- a failure that looks correct.
-\item \textbf{The system must be able to refuse.} A question outside the corpus,
-or one whose supporting passage is too damaged to trust, should produce a
-refusal with a reason rather than a fluent guess.
+\begin{enumerate}
+\item \textbf{A model we train ourselves} --- \texttt{byT5-small} fine-tuned for
+OCR post-correction, with a corpus-grounded synthetic-noise curriculum and
+decoding controls that contain a byte-level failure mode.
+\item \textbf{Schema-constrained grounded generation} --- numbered evidence, a
+strict JSON contract in which every claim must cite evidence identifiers, and a
+single \emph{informed} retry that feeds the validation error back to the model.
+\item \textbf{Post-hoc verification of generated claims} --- citation
+resolution, lexical and semantic support checking, and numeric containment,
+costing 0.9\,ms per question.
+\item \textbf{Calibrated abstention} --- four independent refusal paths, gated
+on a quantity that is invariant to retrieval configuration.
 \end{enumerate}
 
-\textbf{Objectives.} Build an end-to-end RAG system that (i) routes each page
-independently, (ii) attaches a document, page, and bounding-box citation to
-every claim or withholds it, (iii) abstains with a stated reason, (iv)
-incorporates a component we train ourselves, (v) runs entirely on consumer
-hardware with no CUDA and no paid service, and (vi) supports a full evaluation
-from a single command. No orchestration framework (LangChain, LlamaIndex) was
-used.
-
-\section{System Architecture}
+The document pipeline that supplies evidence --- per-page routing between text
+layer and OCR, preprocessing, layout-aware chunking, hybrid retrieval with
+cross-encoder reranking --- is described in the accompanying research paper and
+compressed here to the parts that bear on generation.
 
 \begin{center}
-\resizebox{\textwidth}{!}{%
+\resizebox{0.98\textwidth}{!}{%
 \begin{tikzpicture}[
   box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
               minimum height=9mm, inner sep=3pt, fill=white},
+  gen/.style={box, fill=black!7, very thick},
   lane/.style={font=\scriptsize\itshape, align=left, text=black!55},
   arr/.style={-{Stealth[length=2.2mm]}, thick}
 ]
-\node[box, text width=15mm] (pdf)   at ( 0.0,  0.0) {PDF page};
-\node[box, text width=21mm] (route) at ( 3.0,  0.0) {\textbf{Route}\\char density\\+ gibberish};
-\node[box, text width=21mm] (pre)   at ( 6.6,  0.0) {\textbf{Preprocess}\\deskew, denoise,\\threshold};
-\node[box, text width=19mm] (ocr)   at (10.0,  0.0) {\textbf{OCR}\\word conf\\+ bbox};
-\node[box, text width=19mm] (corr)  at (13.2,  0.0) {\textbf{Correct}\\byT5-small};
-\node[box, text width=21mm] (chunk) at (16.6,  0.0) {\textbf{Chunk}\\never spans\\a page};
-\node[box, text width=21mm] (index) at (20.0,  0.0) {\textbf{Index}\\FAISS + BM25\\+ SQLite};
-\node[box, text width=23mm] (text)  at ( 9.9,  2.3) {text layer --- 587 pages, bypasses OCR};
-\node[box, text width=17mm] (quest) at ( 0.0, -3.4) {Question};
-\node[box, text width=21mm] (ret)   at ( 3.6, -3.4) {\textbf{Retrieve}\\RRF $\rightarrow$ rerank\\$\rightarrow$ conf gate};
-\node[box, text width=21mm] (gen)   at ( 7.6, -3.4) {\textbf{Generate}\\strict JSON,\\one retry};
-\node[box, text width=21mm] (ver)   at (11.6, -3.4) {\textbf{Verify}\\citations,\\numbers};
-\node[box, text width=23mm] (out)   at (15.9, -3.4) {Answer + bbox\\citations\\\emph{or} refusal};
-\node[lane] at (-1.4,  1.15) {indexing\\(offline)};
-\node[lane] at (-1.4, -2.25) {query\\(online)};
-\draw[arr] (pdf) -- (route);   \draw[arr] (route) -- (pre);
-\draw[arr] (pre) -- (ocr);     \draw[arr] (ocr) -- (corr);
-\draw[arr] (corr) -- (chunk);  \draw[arr] (chunk) -- (index);
-\draw[arr] (route.north) |- (text.west);
-\draw[arr] (text.east)   -| (chunk.north);
-\draw[arr] (index.south) -- ++(0,-1.1) -| (ret.north);
-\draw[arr] (quest) -- (ret);   \draw[arr] (ret) -- (gen);
-\draw[arr] (gen) -- (ver);     \draw[arr] (ver) -- (out);
+\node[box, text width=17mm] (pdf)   at ( 0.0,  0.0) {875 PDF pages};
+\node[box, text width=19mm] (route) at ( 3.2,  0.0) {Route\\per page};
+\node[box, text width=19mm] (ocr)   at ( 6.4,  0.0) {OCR\\conf + bbox};
+\node[gen, text width=21mm] (corr)  at ( 9.8,  0.0) {\textbf{byT5 corrector}\\\emph{trained here}};
+\node[box, text width=19mm] (chunk) at (13.2,  0.0) {Chunk\\+ Index};
+\node[box, text width=21mm] (ret)   at (16.6,  0.0) {Retrieve\\RRF + rerank};
+\node[box, text width=17mm] (quest) at ( 0.0, -3.2) {Question};
+\node[gen, text width=23mm] (gen)   at ( 4.0, -3.2) {\textbf{Generate}\\numbered evidence,\\strict JSON schema};
+\node[gen, text width=21mm] (retry) at ( 8.2, -3.2) {\textbf{Validate}\\+ informed retry};
+\node[gen, text width=21mm] (ver)   at (12.0, -3.2) {\textbf{Verify}\\cites, overlap,\\numbers};
+\node[gen, text width=22mm] (out)   at (16.2, -3.2) {Answer + bbox\\citations\\\emph{or} refusal};
+\node[lane] at (-1.5,  0.9) {evidence\\(offline)};
+\node[lane] at (-1.5, -2.1) {generation\\(online)};
+\draw[arr] (pdf) -- (route);  \draw[arr] (route) -- (ocr);
+\draw[arr] (ocr) -- (corr);   \draw[arr] (corr) -- (chunk);
+\draw[arr] (chunk) -- (ret);
+\draw[arr] (ret.south) -- ++(0,-1.0) -| (gen.north);
+\draw[arr] (quest) -- (gen);  \draw[arr] (gen) -- (retry);
+\draw[arr] (retry) -- (ver);  \draw[arr] (ver) -- (out);
 \end{tikzpicture}}
 \end{center}
 
-Routing is per page. Word-level confidence and geometry captured during OCR
-survive all the way to the retrieval confidence gate and to the bounding box
-drawn on the cited region. A chunk never spans a page boundary, which is what
-guarantees every citation can be rendered.
+Shaded boxes are the generative components this report is about.
 
-\subsection*{Three decisions worth recording}
+\section{The Trained Component: A Byte-Level OCR Corrector}
 
-\textbf{One coordinate space.} Three spaces coexist --- PDF points, raster
-pixels, and deskewed pixels. Every page stores the affine transform applied
-during preprocessing, and all geometry is normalised back to PDF points before
-persistence. This is the most consequential decision in the system because its
-failure mode is silent.
+\subsection{Why byte-level, and why train at all}
 
-\textbf{Chunks never span pages.} A chunk maps to exactly one page image and one
-box. This costs a little context at page breaks and buys a renderable citation
-every time.
+A third of the corpus reaches the index through Tesseract, which produces
+characteristic errors: \texttt{Maxamum Tamporature}, \texttt{Whan minum
+lemparntuce}, \texttt{Departum from nornot}, \texttt{Wind spood}. A subword
+tokenizer is a poor fit for repairing these --- it shatters
+\texttt{Tamporature} into fragments sharing almost nothing with
+\texttt{Temperature}, so the model cannot exploit the fact that the two strings
+are a handful of edits apart. At byte level that proximity is directly
+representable, which is why we fine-tune \texttt{google/byt5-small}
+(300M parameters) rather than a subword seq2seq model.
 
-\textbf{Abstention is gated on corpus similarity, not retrieval score.} For one
-query the identical top-ranked chunk scored 0.032, 0.828, 8.316, and 30.772
-under four retrievers. A fixed threshold on that quantity would make refusal an
-artefact of configuration and would invalidate every cross-arm comparison. The
-gate uses a corpus-wide cosine similarity, identical across all arms.
+\subsection{Building the training curriculum}
 
-\section{Implementation}
+No parallel corpus of (noisy OCR, clean text) exists for these documents, so we
+construct one. Clean born-digital text from the same corpus is corrupted by a
+noise generator whose every substitution class was read off \emph{real}
+low-confidence lines in this corpus rather than invented:
 
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
 \toprule
-\textbf{Component} & \textbf{Choice} \\
+\textbf{Class} & \textbf{Detail} \\
 \midrule
-Language / runtime & Python 3.11, Apple Silicon (M4), CPU + MPS, no CUDA \\
-PDF and rasterisation & PyMuPDF at 300\,DPI \\
-Preprocessing & OpenCV --- deskew, denoise, adaptive threshold, border cleanup \\
-OCR & Tesseract via \texttt{image\_to\_data} (word text, confidence, bbox) \\
-Trained component & \texttt{google/byt5-small} fine-tuned for OCR correction \\
-Embeddings & \texttt{BAAI/bge-small-en-v1.5} \\
-Index & FAISS (dense) + BM25 (lexical) + SQLite (metadata) \\
-Reranker & Cross-encoder over fused candidates \\
-Generation & Ollama \texttt{llama3.2:3b}; Groq behind the same interface \\
-Interface & FastAPI backend, Vite + React + Tailwind frontend \\
-Tests & 269 passing \\
+Character confusions & 42 source characters, e.g.\ \texttt{e}$\rightarrow$\texttt{a,o,c}; \texttt{l}$\rightarrow$\texttt{i,t,1,I} \\
+Sequence confusions & 11 multi-character substitutions (e.g.\ \texttt{rn}$\rightarrow$\texttt{m}) \\
+Degree corruptions & Loss and mangling of \textdegree C markers, observed repeatedly \\
+Spacing and merges & Word splits, joins, and dropped diacritics \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{The trained component.} We fine-tuned byT5-small for OCR
-post-correction. Byte-level was chosen deliberately: a subword tokenizer
-shatters \texttt{Tamporature} into fragments sharing almost nothing with
-\texttt{Temperature}, while at byte level the two are a few edits apart.
-Training data is synthetic --- clean born-digital text corrupted by a noise
-generator whose every substitution class was read off real low-confidence lines
-in this corpus. Noise rates are sampled from the measured confidence
-distribution rather than applied uniformly. Training on CPU converged to
-\textbf{0.253 training loss and 0.093 validation loss}.
+\textbf{The noise rate is sampled, not fixed.} The corpus's 50{,}003 OCR words
+have a strongly bimodal confidence distribution ($p_{25}=49$, $p_{50}=93$,
+$p_{75}=96$): pages are either read well or read badly, rarely in between.
+Training at a single uniform corruption rate would model a corpus that does not
+exist. The generator therefore draws its rate per line from the measured
+distribution, so the model sees the same mixture of clean and severely damaged
+input it will meet at inference.
 
-\section{Evaluation and Results}
+\subsection{Training setup and result}
 
-Evaluation uses a 60-question gold set (47 answerable, 13 unanswerable; 15
-numeric-threshold, 12 table lookup, 20 factual). Every expected answer was
-verified against the source page. Ablations vary one factor at a time; all
-proportions carry bootstrap 95\% confidence intervals. Seeds are fixed and
-temperature is zero.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Base model & \texttt{google/byt5-small} & Training pairs & 14{,}000 \\
+Device & CPU (Apple M4, no CUDA) & Validation pairs & 3{,}606 \\
+Batch size & 16 & Max sequence & 128 bytes \\
+Learning rate & $3\times10^{-4}$ & Seed & 42 \\
+Epochs & 1 & Wall clock & 173.4 min \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Final: training loss 0.2525\quad$\cdot$\quad validation loss 0.0932}}\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\subsection*{Reranking is the dominant lever}
+Training ran on-device rather than on Colab. This was feasible because corpus
+lines are short ($p_{50}=80$ bytes) and padding is dynamic; a fixed 512-byte
+pad wastes four to six times the compute. Two measurements corrected our initial
+plan: an early throughput benchmark that reused one cached batch never paid
+Metal's per-shape kernel recompilation and overstated speed by more than
+$2\times$, and once measured properly CPU beat MPS (1.49 versus 1.13 pairs/s).
+
+\textbf{The validation loss must not be over-read.} It is computed on synthetic
+noise from the same generator that produced the training data, so it measures
+whether the model can invert one Python function --- not whether it repairs real
+Tesseract output. Every artefact records this, and the model card carries the
+warning explicitly. Real character error rate requires hand-verified page
+transcriptions and is reported as \texttt{NOT\_AVAILABLE} (Section~7).
+
+\subsection{Controlling generation at inference}
+
+Deploying a small generative model on adversarial input surfaced a failure that
+prompt design cannot fix.
+
+\textbf{Repetition collapse.} With a flat \texttt{max\_new\_tokens} ceiling,
+greedy decoding on a byte-level model runs to that ceiling emitting one token.
+The line \texttt{|\_\_\_ 35] KERALA AND MAHE} came back as 192 underscores ---
+exactly the ceiling --- deleting a readable state name from the index. A second
+form looped on words: \texttt{Towards Northeast Northeast Northeast}.
+
+The standard remedies do not transfer to byte level.
+\texttt{no\_repeat\_ngram\_size}$=3$ forbids ordinary English, since the byte
+trigram \texttt{"he~"} recurs constantly; \texttt{repetition\_penalty}
+penalises reusing common letters. We therefore apply two controls of our own:
+
+\begin{itemize}
+\item \textbf{Input-proportional decoding budget.} Correction is
+length-preserving, so the decoder is budgeted by the longest input in its batch
+plus a margin rather than by a flat constant. A 16-byte line can no longer
+produce a 192-byte output.
+\item \textbf{Post-hoc degeneracy guard.} A correction repeating a character run
+or word that its input did not is discarded in favour of the raw line.
+Thresholds are corpus-derived: the longest repeat-run in real raw OCR here is 28
+characters and 99\% of corrected lines sit at 3 or below, so an invented run of
+6 is outside the observed distribution.
+\end{itemize}
+
+Applied to the 2{,}930 admitted lines, the guard reverts 73 (2.5\%), cuts
+sub-0.5-similarity corrections from 69 to 31, and leaves median
+raw$\rightarrow$corrected similarity unchanged at 0.92 --- it removes damage
+without touching repairs.
+
+\subsection{Where the model is allowed to act}
+
+Not every damaged line is repairable, and a generative model handed
+unrepairable input does not decline --- it invents. We swept a 36-point grid of
+admission gates over stored input/output pairs, requiring no additional model
+calls:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Gate} & \textbf{Lines kept} & \textbf{Severe shrink} & \textbf{Emptied} \\
+\midrule
+Confidence only ($<90$) & 100\% & 5.5\% & 96 \\
+$\mathrm{conf}\geq60$ & 37\% & 3.3\% & 35 \\
+$\mathrm{len}\geq10$ & 77\% & 1.0\% & \textbf{0} \\
+$\mathrm{len}\geq15$ (adopted) & 68\% & \textbf{0.5\%} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The finding is a clean negative result about a widely used heuristic:
+\textbf{OCR confidence does not predict whether a neural corrector damages a
+line; input length does.} A confidence floor of 60 discards 63\% of the
+population to halve damage, while a length floor of 10 discards 23\% to cut it
+$5.5\times$ and eliminate every emptied line. The mechanism is that the bottom
+confidence tier of this corpus is not damaged English at all --- it is chart
+axis labels, rotated captions, and pages printed in Odia, Gujarati, and Hindi
+processed with \texttt{lang: eng}. Under the adopted gate the corrector received
+2{,}930 of 8{,}181 OCR lines and changed 2{,}272 of them (77.5\%) at 7.8
+lines/s.
+
+\section{Schema-Constrained Grounded Generation}
+
+\subsection{Prompt construction}
+
+The answering model (\texttt{llama3.2:3b} via Ollama, temperature 0) receives
+retrieved passages as \emph{numbered} evidence, so that citation becomes an
+index into a list rather than free-text attribution. The prompt states five
+rules, of which three encode the project's safety posture directly:
+
+\begin{itemize}
+\item Use only the evidence; never infer a number that is not written in it.
+\item A claim is a \emph{statement of fact}, never a restatement of the
+question; a question-shaped claim is rejected.
+\item Refusing is correct behaviour, not failure --- ``a wrong temperature
+threshold in a heat advisory is dangerous; saying the evidence does not cover
+this is not.''
+\item Evidence read by OCR may be garbled; if the supporting text is illegible,
+abstain rather than guess what it meant.
+\end{itemize}
+
+\subsection{The output contract}
+
+Free-form text cannot be verified, so the model must emit exactly:
+
+\begin{lstlisting}[style=js]
+{"answer": "one or two sentence answer, or empty when abstaining",
+ "claims": [{"text": "a single factual statement", "evidence_ids": [1, 2]}],
+ "abstained": false,
+ "reason": "why you abstained, or empty when you answered"}
+\end{lstlisting}
+
+Validation enforces that \texttt{claims} is a non-empty list whenever
+\texttt{abstained} is false, that each claim carries text and at least one
+evidence id, that every cited id exists in the evidence actually supplied, and
+that no claim merely echoes the question.
+
+\subsection{One informed retry}
+
+On a schema violation the model is re-prompted \emph{with the specific
+validation error appended} --- for example ``claim 0 cites evidence id 15, but
+only ids 1..8 exist; cite only the evidence you were given.'' This is a single
+retry, not a loop: repeated resampling would inflate cost and, at temperature 0,
+mostly reproduce the same output. Across the 60-question gold set the baseline
+incurred 26 schema retries.
+
+\subsection{Recovering from a guard that was too strict}
+
+The question-echo rule initially cost more than it saved. Measured over the gold
+set, 34 of 42 schema failures were echoes, and because the model repeats the
+mistake on retry, 7 of 15 answerable questions abstained outright --- while
+their \texttt{answer} field held a perfectly good statement. We added a repair
+step that rewrites an echoing claim using the model's own answer text before
+declaring failure, keeping verification as the real gate. False abstention fell
+from 0.467 to 0.067 and numeric match rose from 0.407 to 0.741 on the
+19-question set then in use.
+
+\section{Verifying What Was Generated}
+
+Schema validity says the output is well-formed, not that it is true.
+Verification runs three independent checks on every claim:
+
+\begin{enumerate}
+\item \textbf{Citation resolution} --- every cited identifier must resolve to a
+retrieved chunk carrying a real document, page, and bounding box.
+\item \textbf{Support checking} --- the claim must overlap its cited chunk on
+lexical (content-word Jaccard $\geq0.18$) or semantic (cosine $\geq0.55$)
+grounds.
+\item \textbf{Numeric containment} --- any number asserted in a claim must
+appear in the cited evidence. This is what catches a fluent paraphrase that
+changes 37 to 45, which the other two checks pass.
+\end{enumerate}
+
+An unsupported claim is stripped; if stripping leaves no supported claim, the
+system abstains. Verification costs \textbf{0.9\,ms median} (3.1\,ms p95)
+against 28.6\,s of generation --- five orders of magnitude below the model call,
+so grounding is effectively free. The citation contract held without exception:
+of 46 answered questions, \textbf{zero} were returned without a citation.
+
+\section{Calibrated Abstention}
+
+The system can refuse along four independent paths, and the gold set exercises
+all of them:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Path} & \textbf{Count} & \textbf{Trigger} \\
+\midrule
+\texttt{model\_abstained} & 8 & Model judged the evidence insufficient \\
+\texttt{weak\_retrieval} & 2 & Corpus similarity below floor, before generating \\
+\texttt{schema\_invalid} & 2 & No valid JSON after the informed retry \\
+\texttt{verification\_failed} & 1 & No claim survived support checking \\
+\midrule
+\textbf{Total} & \textbf{13} & of 60 questions \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The pre-generation gate is deliberately not a retrieval score.} For one
+query the identical top-ranked chunk scored 0.032, 0.828, 8.316, and 30.772
+under four retrieval configurations --- these scales are mutually
+incommensurable. A fixed threshold on that quantity would make refusal an
+artefact of which retriever is switched on, and would silently invalidate every
+cross-arm comparison in the evaluation. The gate instead uses a corpus-wide
+cosine similarity between question and nearest passage, which we verified is
+identical across all arms for all 60 questions.
+
+Outcome: \textbf{10 of 13} unanswerable questions correctly refused (true
+abstention 0.769) against \textbf{3 of 47} answerable questions wrongly refused
+(false abstention 0.064).
+
+\section{Evaluation of the Generative Stack}
+
+Sixty questions (47 answerable, 13 unanswerable; 15 numeric-threshold, 12 table
+lookup, 20 factual), every expected answer verified against its source page.
+Seeds fixed, temperature 0, bootstrap 95\% confidence intervals throughout.
+
+\subsection{Does verification cost accuracy?}
 
 \begin{center}
 \small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-\textbf{Arm} & \textbf{R@1} & \textbf{R@5} & \textbf{MRR} & \textbf{Median ms} \\
+\textbf{Arm} & \textbf{Numeric} & \textbf{Cite prec.} & \textbf{False abst.} & \textbf{Faithful} \\
 \midrule
-Dense only & 0.489 & 0.809 & 0.632 & 44 \\
-BM25 only & 0.468 & 0.787 & 0.617 & \textbf{32} \\
-Hybrid, no rerank & 0.532 & 0.894 & 0.685 & 47 \\
-\textbf{Hybrid + rerank} & \textbf{0.723} & \textbf{0.957} & \textbf{0.837} & 1{,}519 \\
+Baseline (strip) & 0.601 & 0.979 & 0.064 & 0.841 \\
+No verification & \textbf{0.630} & --- & \textbf{0.043} & 0.822 \\
+Strict (abstain) & 0.601 & 0.979 & 0.064 & 0.841 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Cross-encoder reranking lifts MRR from 0.685 to 0.837 --- more than fusion
-improves on its parts --- at $32\times$ the retrieval latency.
+Yes, slightly: disabling verification raises numeric match by 0.029 and removes
+one false abstention, in exchange for the citation guarantee. Both deltas sit
+inside their confidence intervals. The strict variant is \emph{provably}
+identical to the baseline here --- the two policies can diverge only on an
+answer holding both a supported and an unsupported claim, which occurred zero
+times, because the model emitted a single claim on 41 of 46 answers and
+stripping the only claim abstains anyway.
 
-\subsection*{Grounding is essentially free}
+\subsection{Does our trained corrector help downstream?}
 
-Generation dominates end-to-end cost at 28.6\,s of a 30.0\,s median total.
-Verification --- citation resolution, overlap checking, and numeric containment
---- costs \textbf{0.9\,ms median}, five orders of magnitude below the model
-call. The citation contract held without exception: of 46 answered questions,
-\textbf{zero} were returned without a citation.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{Metric} & \textbf{Corrected} & \textbf{Raw} & \textbf{Corrected 95\% CI} \\
+\midrule
+Numeric match & 0.601 & 0.674 & $[0.406,\,0.776]$ \\
+Fuzzy match & 0.468 & 0.489 & $[0.340,\,0.617]$ \\
+Citation precision & 0.979 & 1.000 & $[0.938,\,1.000]$ \\
+Faithfulness & 0.841 & 0.778 & $[0.705,\,0.955]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\subsection*{Two negative results}
+\textbf{No.} On every metric the raw-text value falls inside the corrected arm's
+95\% confidence interval, so no difference is distinguishable from zero at
+$n=60$. We report this as it stands rather than presenting the trained component
+favourably.
 
-\textbf{The trained corrector produces no measurable downstream benefit.} On
-every metric the raw-text arm falls \emph{inside} the corrected arm's 95\%
-confidence interval, so no difference is distinguishable from zero at $n=60$
-(numeric match 0.601 corrected versus 0.674 raw, CI $[0.406, 0.776]$). We report
-this as it stands and explain the mechanism: the two indexes genuinely differ
-(different top-5 pages on 25 of 60 questions), but the cross-encoder absorbs the
-difference --- BM25 scores moved on 60 of 60 questions while reranked positions
-moved on \emph{none}. Reranking is robust to upstream text perturbation, which
-bounds how much any text-level repair can matter downstream.
+The mechanism matters more than the null. The two indexes genuinely differ ---
+different top-five pages on 25 of 60 questions and different evidence text on 37
+--- but the cross-encoder absorbs the difference: comparing two
+differently-corrected indexes, BM25 scores moved on 60 of 60 questions while
+reranked positions moved on \emph{none}. Reranking is robust to upstream text
+perturbation, which bounds how much any text-level repair can matter downstream.
+This is a useful negative result for anyone considering OCR post-correction in
+front of a modern reranking retriever.
 
-\textbf{OCR confidence does not predict when neural correction damages text ---
-input length does.} A 36-point grid over stored correction pairs shows a
-confidence floor of 60 discards 63\% of the population to halve severe
-shrinkage, while a length floor of 10 characters discards 23\% to reduce it
-$5.5\times$ and eliminate every emptied line. The bottom confidence tier of this
-corpus is not damaged English: it is chart axis labels, rotated captions, and
-pages printed in Odia, Gujarati, and Hindi processed with \texttt{lang: eng} ---
-unrepairable input, on which a byte-level corrector does not decline, it
-invents.
+\subsection{Cost of generation}
 
-\subsection*{What is deliberately not measured}
+Generation dominates end-to-end latency at 28.6\,s median (34.3\,s p95) of a
+30.0\,s total. Everything the system does to make that generation trustworthy
+--- schema validation, retry, citation resolution, support checking, numeric
+containment --- costs under 1\,ms.
 
-Three quantities report \texttt{NOT\_AVAILABLE} rather than an imputed number:
-character and word error rate (requires verified page transcriptions);
-Ablation~6, the hosted language-model backend (requires an API key); and an
-independent faithfulness judge (same). In particular we do not substitute
-performance on the synthetic held-out set for real OCR error rate, because a
-corrector scored against the noise generator that trained it measures only
-whether it can invert one function.
+\section{Limitations}
 
-\section{Challenges and Engineering Decisions}
+\textbf{Self-graded faithfulness.} The judge is \texttt{llama3.2:3b}, the model
+that produced the answers, which inflates the score. Every results row records
+\texttt{judge\_model} and \texttt{judge\_self\_graded}; no conclusion here rests
+on that column.
 
-\textbf{Coordinate-space drift.} Reconciling three coordinate systems was the
-highest-risk part of the build precisely because errors are invisible --- a box
-lands somewhere plausible on the right page. We store the per-page affine
-transform, unit-test the round trip, and provide an endpoint that renders stored
-boxes onto the page image for visual confirmation.
+\textbf{Missing character error rate.} Without hand-verified transcriptions, the
+downstream ablation is the entire evaluation of our trained component. It shows
+correction does not change answers; it cannot show whether the corrector is
+accurate. Nineteen pages are selected and rendered with first-pass drafts
+awaiting verification. We report the quantity as unavailable rather than
+substitute the synthetic validation loss for it.
 
-\textbf{Duplicate OpenMP runtimes.} FAISS and PyTorch each ship their own
-OpenMP runtime. On this machine the first \texttt{sentence-transformers} encode
-aborts the process at 2 or 4 threads and succeeds only at 1. The failure is
-import-order dependent and therefore intermittent --- exactly the fault that
-kills a long evaluation sweep halfway through. \texttt{OMP\_NUM\_THREADS=1} is
-pinned before any submodule imports either library.
+\textbf{Single answering model and small $n$.} All generation results use one
+3B model; the strict-abstention degeneracy in particular is a property of a
+model that emits one claim per answer. With 47 answerable questions, most
+between-arm differences are not separable, and we decline to rank overlapping
+arms.
 
-\textbf{Decoder degeneration.} Greedy decoding on a byte-level model ran to the
-flat token ceiling emitting one character: \texttt{|\_\_\_ 35] KERALA AND MAHE}
-came back as 192 underscores, deleting a readable state name. The standard
-remedies do not transfer --- at byte level \texttt{no\_repeat\_ngram\_size}$=3$
-forbids ordinary English. We budget the decoder by its input's own length and
-discard any output repeating a run the input did not, falling back to the raw
-line.
+\section{Conclusion}
 
-\textbf{Evaluation-set construction.} Stratifying candidate pages by OCR
-confidence, the obvious way to span the difficulty range, systematically selects
-pages that are low-confidence for reasons unrelated to OCR difficulty: blank
-ruled note paper, non-English scripts, and handwritten forms. A dictionary
-filter fails on the first, because Tesseract reads dot leaders as
-\texttt{CERRO ERROR EERE REO} --- real English words. A repetition test catches
-it instead.
+The generative contributions of this project are a byte-level corrector trained
+on a corpus-grounded noise curriculum with decoding controls for a real
+byte-level failure mode; a schema-constrained generation loop in which claims
+must cite numbered evidence and an informed retry repairs malformed output; a
+three-check verification stage costing 0.9\,ms; and a four-path abstention
+mechanism gated on a retriever-invariant quantity.
 
-\section{Conclusion and Future Work}
+Two of the clearest findings are negative --- the trained corrector shows no
+measurable downstream benefit, and OCR confidence is the wrong admission signal
+for neural correction where input length is the right one --- and we regard
+reporting them, with mechanisms rather than excuses, as part of the
+contribution.
 
-HeatDoc grounds every claim in a document, page, and bounding box or withholds
-it, and runs end to end on consumer hardware with no hosted service. Per-page
-routing is empirically necessary rather than stylistic. Reranking is the
-dominant quality lever, and the entire verification and abstention apparatus
-costs 0.9\,ms per question against 28.6\,s of generation, which makes
-groundedness effectively free.
-
-The two clearest findings are negative, and we regard reporting them honestly as
-part of the contribution: the trained corrector shows no measurable downstream
-benefit, with a mechanism offered for why; and OCR confidence is the wrong
-admission signal for neural correction, where input length is the right one.
-
-\textbf{Immediate next step.} Character error rate against verified page
-transcriptions. Nineteen pages are selected and rendered, with first-pass drafts
-prepared and awaiting line-by-line verification. This is the measurement that
-would separate ``the corrector is accurate but irrelevant downstream'' from
-``the corrector is inaccurate'' --- a distinction the present evaluation cannot
-draw, and which we report as unavailable rather than impute.
-
-\vspace{0.6em}
-\hrule
 \vspace{0.5em}
+\hrule
+\vspace{0.4em}
 
 {\small
-\textbf{Repository:} \url{https://github.com/aditya-ravi11/heatdoc} \\
+\textbf{Repository:} \url{https://github.com/aditya-ravi11/heatdoc}\\
 Full research paper: \texttt{paper/heatdoc.pdf} \quad$\cdot$\quad
 Detailed findings: \texttt{results/RESULTS\_OUTLINE.md} \quad$\cdot$\quad
+Model card: \texttt{results/training\_card.json} \quad$\cdot$\quad
 Reproduce: \texttt{python -m eval.run\_all}
 
 Every results file records the git commit, resolved configuration hash, random
