@@ -259,6 +259,13 @@ median, five orders of magnitude below generation — so the safety machinery
 costs nothing measurable. Reranking is 5% of total but 32× the un-reranked
 retrieval cost (§2); it is cheap only relative to the LLM.
 
+**These are warm-cache figures.** The harness memoises the embedder and
+cross-encoder across questions, which is what a served application does too. A
+cold `scripts/ask.py` invocation pays roughly 15 s of model loading on top —
+observed 17.2 s retrieve on the first query versus a 1.59 s warm median. Quote
+the warm numbers for steady-state cost and say so; do not quote them as
+first-query latency.
+
 Figure: `results/figures/latency_breakdown.png`.
 
 ---
