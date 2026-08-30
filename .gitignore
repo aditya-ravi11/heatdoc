@@ -35,3 +35,6 @@ results/heatdoc.log
 paper/*.aux
 paper/*.log
 paper/*.out
+
+# Ablation-2 raw-text index; a build artefact like data/index/.
+data/index_raw/
