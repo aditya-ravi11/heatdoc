@@ -38,3 +38,7 @@ paper/*.out
 
 # Ablation-2 raw-text index; a build artefact like data/index/.
 data/index_raw/
+
+# Model checkpoints; weights are large and reproducible from train/.
+# The training card is preserved at results/training_card.json.
+models/

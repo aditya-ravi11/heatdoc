@@ -266,4 +266,4 @@ All tunables live in `configs/default.yaml`. Ablation overlays state only their 
 
 `core/__init__.py` pins `OMP_NUM_THREADS=1` before any submodule imports torch or faiss. This is not tuning — both libraries ship their own OpenMP runtime, and on this machine the first sentence-transformers encode aborts the process at 2 or 4 threads and succeeds only at 1. The failure is import-order dependent and therefore intermittent, which makes it exactly the fault that kills a long evaluation sweep halfway through.
 
-The trained model weights (`models/ocr_corrector/`, 1.1 GB) are not committed. Reproduce with `python train/train_local.py` (~173 min on CPU); the resulting losses were 0.253 training, 0.093 validation.
+The trained model weights (`models/ocr_corrector/`, 1.1 GB) are not committed. Reproduce with `python train/train_local.py` (~173 min on CPU); the resulting losses were 0.253 training, 0.093 validation. The full training record — hyperparameters, per-epoch history, seed, and git commit — is preserved at [`results/training_card.json`](results/training_card.json).
