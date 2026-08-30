@@ -80,11 +80,28 @@ def fig_retrieval_curves(ablations: list[dict], out: Path) -> Path | None:
     ks = [1, 5, 10]
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(11, 4.2))
     cmap = plt.get_cmap("tab10")
+    # Arms with identical recall draw on top of each other, and on this corpus
+    # three of them do -- hybrid+rerank, gate on, and gate off coincide exactly,
+    # which is itself the Ablation 4 result. Plotted plainly the last one drawn
+    # hides the other two and a reader cannot tell they were measured. Give each
+    # coincident arm its own dash pattern and nudge its markers apart so the
+    # overlap is visible AS overlap.
+    seen: dict[tuple, int] = {}
+    dashes = [(None, None), (5, 2), (1, 2), (6, 2, 1, 2)]
     for i, row in enumerate(rows):
         ys = [_f(row, f"recall_at_{k}") for k in ks]
         if all(y is None for y in ys):
             continue
-        ax.plot(ks, [y or 0.0 for y in ys], marker="o", label=row["arm"], color=cmap(i % 10))
+        key = tuple(round(y, 6) if y is not None else None for y in ys)
+        dup = seen.get(key, 0)
+        seen[key] = dup + 1
+        on, off = dashes[dup % len(dashes)][:2]
+        ax.plot([k * (1 + 0.012 * dup) for k in ks], [y or 0.0 for y in ys],
+                marker=["o", "s", "^", "D"][dup % 4], markersize=6 - dup,
+                linewidth=2.0 if dup == 0 else 1.6,
+                dashes=[on, off] if on else [],
+                label=row["arm"] + ("" if dup == 0 else "  (identical)"),
+                color=cmap(i % 10), alpha=1.0 if dup == 0 else 0.9)
     ax.set_xlabel("k")
     ax.set_ylabel("recall@k")
     ax.set_xticks(ks)

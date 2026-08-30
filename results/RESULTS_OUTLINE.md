@@ -1,344 +1,298 @@
 # Results outline
 
 What each measurement shows, and what it does not support. Numbers come from
-`results/ablations.csv`, `results/metrics.csv` and `results/ocr_metrics.json`;
-each file records the git commit, config hash and seed of the run that produced
+`results/ablations.csv`, `results/metrics.csv`, `results/ocr_metrics.json`,
+`results/correction_report.json` and `results/correction_gate_calibration.csv`.
+Every file records the git commit, config hash and seed of the run that produced
 it.
 
-This is an outline of findings, not paper prose.
+**This is an outline of findings, not paper prose.**
+
+Run: 11 arms, 600 per-item rows, 60 gold questions. Ten arms from the
+03:14–06:04 sweep; `raw_ocr_text` re-run afterwards against its own index and
+merged (provenance in `run_card.json` → `merged_arms`).
 
 ---
 
 ## 0. Reading these numbers
 
-The gold set is **19 questions, 15 answerable**. That is small. Every proportion
-below carries a bootstrap confidence interval in `ablations.csv`, and most
-between-arm differences are inside those intervals. Where a difference is not
-separable, this outline says so rather than ranking the arms.
+The gold set is **60 questions — 47 answerable, 13 unanswerable** (numeric 15,
+table 12, factual 20, unanswerable 13). Every proportion in `ablations.csv`
+carries a bootstrap 95% CI. **Most between-arm differences sit inside those
+intervals.** Where a difference is not separable, this outline says so instead
+of ranking the arms.
 
-A second caveat applies to anything labelled *faithfulness*: by default the
-judge is `llama3.2:3b`, the same model that produced the answers. Every results
-row records `judge_model` and `judge_self_graded` for this reason. Treat the
-faithfulness column as indicative only; the metrics that do not depend on a
-judge — retrieval recall, citation precision, abstention rates, latency — carry
-the analysis.
+Three arms share config hash `40210671ace6` — `retrieval_hybrid_rerank`,
+`confidence_gate_on`, `baseline`. That is correct, not an error: all three are
+the default configuration, measured in three different roles.
+
+**Faithfulness is self-graded.** The judge is `llama3.2:3b`, the model that
+produced the answers. Every row records `judge_model` and `judge_self_graded`.
+Treat that column as indicative only. The judge-free metrics — retrieval recall,
+citation precision, abstention rates, latency — carry the analysis.
 
 ---
 
 ## 1. Corpus and per-page routing
 
-**What it shows.** Routing per page rather than per document is necessary, not a
-refinement.
+**Shows:** routing per *page* rather than per document is necessary, not a refinement.
 
 | Measure | Value |
 | --- | --- |
 | Documents | 34 |
 | Pages | 875 |
 | Pages routed to OCR | 288 (32.9%) |
-| Documents that are *fully* scanned | 2 |
-| Indexed chunks | 1,056 (29% from OCR) |
-| OCR words captured with confidence and geometry | 206,398 |
+| Documents *fully* scanned | 2 |
+| Indexed chunks | 1,053 corrected / 1,056 raw |
+| OCR words with confidence + geometry | 206,398 |
 
-**The point.** Only 2 of 34 documents are wholly scanned, yet a third of all
-pages needed OCR. Document-level classification would have mislabelled the
-mixed majority — born-digital reports with scanned annexures, figure pages, and
-stamped covers. `results/figures/corpus_routing.png`.
+Only 2 of 34 documents are wholly scanned, yet 33% of pages need OCR. A
+document-level flag would mis-handle the mixed majority.
 
-**Supporting detail.** Word confidence over the 50,003 OCR words is strongly
-bimodal: p25 = 49, p50 = 93. Half of all OCR *lines* fall below 90% mean
-confidence. This distribution is what the noise generator samples from, and it
-is the reason correction is applied selectively rather than to everything.
+Figure: `results/figures/corpus_routing.png`. Calibration: `results/routing_calibration.csv`.
 
 ---
 
-## 1b. Ablation 1 — image preprocessing
+## 2. Ablation 3 — retrieval (no LLM in any arm)
 
-**What it shows.** Thresholding is the whole story, and it trades reported
-confidence for text recall. Deskew and denoise are near no-ops on this corpus.
-
-16 sampled OCR pages, 8 arms, 0 page failures. `results/preprocessing_ablation.csv`.
-
-| Arm | mean conf | words/page | vs baseline |
-| --- | --- | --- | --- |
-| **full_preprocessing** | 73.28 | **368.8** | — |
-| no_deskew | 73.03 | 369.7 | conf −0.25, words +0.9 |
-| deskew_hough | 73.03 | 369.7 | conf −0.25, words +0.9 |
-| deskew_min_area_rect | 72.68 | 371.9 | conf −0.60, words +3.1 |
-| no_denoise | 72.04 | 374.1 | conf −1.24, words +5.3 |
-| no_threshold | 81.74 | 224.1 | conf **+8.46**, words **−144.7** |
-| no_preprocess | 81.58 | 216.8 | conf **+8.30**, words **−152.0** |
-| deskew_only | 81.79 | 216.5 | conf **+8.51**, words **−152.3** |
-
-**Finding 1 — the arms split cleanly in two, on thresholding alone.** Every arm
-that keeps adaptive thresholding reads ~369 words per page at ~73% confidence;
-every arm without it reads ~219 words at ~81.7%. Nothing else moves either
-number appreciably.
-
-**Finding 2 — this is a confidence/recall trade, not an improvement.** Removing
-thresholding *raises* mean confidence by 8.5 points while *losing 40% of the
-text*. Tesseract reports higher confidence when it reads less: thresholding
-recovers faint characters on degraded scans and reads them less certainly.
-Reporting confidence alone would have made "no preprocessing" look like the
-winning configuration. For a retrieval system the direction is clear — text that
-is never extracted can never be retrieved — but **the direction is an argument,
-not a measurement.** Only CER against hand-transcribed pages settles it, and
-that column currently reads `n/a`.
-
-**Finding 3 — deskew does nothing here, and that is a corpus fact.** All three
-estimators agree, and `deskew_hough` produces numbers identical to `no_deskew`
-because it estimates below the 0.1° application floor on every sampled page.
-Measured skew on these scans is ~0.1°; they were digitised from flatbed scans
-rather than photographed. The deskew machinery is still load-bearing for the
-coordinate chain (its affine transform is what maps OCR boxes back to PDF
-points), but on this corpus it is not improving OCR.
-
-**A bug this ablation caught.** The `hough` estimator shipped broken and would
-crash on any page: it indexed `lines[:, 0]` assuming OpenCV's `(N, 1, 4)`
-`HoughLinesP` return shape, but `opencv-python-headless` 5.x returns `(N, 4)`,
-so the index yielded scalars and unpacking raised `TypeError`. It sat latent
-because the config default is `projection_profile` and nothing else ever
-selected the alternatives. Worth reporting as method: a configuration option the
-system advertised did not work, and only running the ablation revealed it.
-
----
-
-## 2. Ablation 3 — retrieval configuration
-
-**What it shows.** Reranking is what makes retrieval work here; fusion alone
-does not.
-
-| Arm | R@1 | R@5 | R@10 | MRR | p50 latency |
+| Arm | R@1 | R@5 | R@10 | MRR | median ms |
 | --- | --- | --- | --- | --- | --- |
-| dense only | 0.533 | 0.800 | 0.867 | 0.665 | 43 ms |
-| BM25 only | 0.667 | 1.000 | 1.000 | 0.774 | 32 ms |
-| hybrid, no rerank | 0.600 | 0.933 | 1.000 | 0.741 | 47 ms |
-| **hybrid + rerank** | **0.800** | **1.000** | **1.000** | **0.889** | 1,481 ms |
+| dense only | 0.489 | 0.809 | 0.851 | 0.632 | 44 |
+| BM25 only | 0.468 | 0.787 | 0.894 | 0.617 | **33** |
+| hybrid, no rerank | 0.532 | 0.894 | 0.915 | 0.685 | 48 |
+| **hybrid + rerank** | **0.723** | **0.957** | **0.957** | **0.837** | 1,519 |
 
-**Three findings.**
+**Shows:** cross-encoder reranking is the single largest lever in the pipeline —
+MRR 0.685 → 0.837, R@1 0.532 → 0.723 — and costs **32× retrieval latency**
+(48 ms → 1,519 ms). Fusion alone beats either retriever alone; reranking beats
+fusion by more than fusion beats its parts.
 
-1. **BM25 alone beats hybrid-without-reranking** (MRR 0.774 vs 0.741). RRF
-   fusion *hurt* before reranking was applied. The gold set is threshold-heavy —
-   exact tokens like `40`, `4.5`, `Section 3.2` — which is BM25's strength, and
-   mixing in a weaker dense ranking diluted it. This contradicts the usual
-   assumption that hybrid retrieval dominates its components, and it is
-   corpus-specific: it should be reported as such, not generalised.
+**Correction to an earlier claim.** On the 19-question set BM25 alone appeared to
+beat hybrid fusion. At n=60 it is the **worst** arm (MRR 0.617 vs 0.685). The
+earlier set was threshold-heavy and favoured exact lexical matching. *This is the
+first of two conclusions the small gold set got wrong — see §8.*
 
-2. **The cross-encoder recovers and then exceeds it** (MRR 0.889). Reranking is
-   doing the work that fusion alone did not.
-
-3. **That gain costs 30–45× in latency** (1,481 ms vs 33–49 ms) for +0.13 R@1.
-   Whether that trade is worth making depends on the deployment, and the
-   evidence for both sides is in the table.
-
-**Caveat.** n = 15 answerable questions. The R@5 = 1.000 entries mean every
-answerable question had its source page in the top five, which is a ceiling
-effect — a harder or larger gold set would separate the arms better at k = 5.
-
-`results/figures/retrieval_curves.png`.
+Figure: `results/figures/retrieval_curves.png`.
 
 ---
 
 ## 3. Ablation 4 — OCR confidence gate
 
-**What it shows.** A null result.
+Recall@1, recall@5 and MRR are **identical** with the gate on and off (0.723 /
+0.957 / 0.837). That is not evidence the gate does nothing:
 
-| Arm | R@1 | MRR |
+| | gate on | gate off |
 | --- | --- | --- |
-| confidence gate on | 0.800 | 0.889 |
-| confidence gate off | 0.800 | 0.889 |
+| OCR chunks in top-10 (summed over 60 questions) | **97** | 118 |
+| lowest top-chunk mean confidence | **89.6** | 65.0 |
+| items with a different `top_score` | 1 / 60 | — |
+| items with a different `first_hit_rank` | **0 / 60** | — |
 
-**The point.** The gate changed nothing measurable on this gold set. The
-explanation is in the index: only 10% of chunks fall below the 65% confidence
-floor, and none of them is the top-ranked chunk for any gold question. The gate
-is a safety mechanism whose cost is zero here and whose benefit this gold set
-cannot demonstrate.
+**Shows:** the gate demonstrably down-weights low-confidence passages — it
+removes 21 OCR chunks from the top-10 and lifts the worst top-ranked chunk's
+confidence from 65.0 to 89.6 — but on this question set it never changed *which*
+page ranked first, so recall and MRR cannot move.
 
-**What would be needed to test it properly.** Questions whose only supporting
-evidence sits on a low-confidence page. `fac_003` is the single gold entry of
-that shape (its NDMA source is an OCR page at ~65% confidence); one question is
-not enough to move an aggregate. This is a gap in the gold set, not evidence
-that the gate is useless — and it should be described that way.
+**Do not report this as "no effect."** Report it as measured: the gate changes
+what is surfaced, not what is ranked first, at n=60.
 
 ---
 
-## 4. Ablation 5 — verification and abstention
+## 4. Ablation 2 — OCR correction (corrected vs raw text)
 
-**What it shows.** Perfect abstention discrimination, and a clean null result
-for verification.
+The headline result, and it is **negative**.
 
-| Arm | numeric match | citation precision | faithful | true abst. | false abst. |
+| Metric | corrected | raw | Δ | corrected 95% CI | raw inside CI? |
 | --- | --- | --- | --- | --- | --- |
-| baseline | 0.852 | 1.000 | 0.800 | **1.000** | **0.000** |
-| no_verify | 0.852 | n/a (not run) | 0.800 | 1.000 | 0.000 |
-| verify_strict_abstain | 0.852 | 1.000 | 0.800 | 1.000 | 0.000 |
+| recall@1 | 0.723 | 0.723 | +0.000 | — | — |
+| MRR | 0.837 | 0.833 | +0.004 | — | — |
+| numeric match | 0.601 | **0.674** | −0.072 | [0.406, 0.776] n=23 | yes |
+| fuzzy match | 0.468 | **0.489** | −0.021 | [0.340, 0.617] n=47 | yes |
+| content recall | 0.553 | **0.577** | −0.024 | [0.448, 0.652] n=47 | yes |
+| citation precision | 0.979 | **1.000** | −0.021 | [0.938, 1.000] n=48 | yes |
+| faithfulness | **0.841** | 0.778 | +0.063 | [0.705, 0.955] n=44 | yes |
+| false abstention | 0.064 | **0.043** | +0.021 | — | — |
+| true abstention | 0.769 | **0.923** | −0.154 | — | — |
 
-n = 15 answerable, 4 unanswerable. `numeric_match` 95% bootstrap CI
-[0.630, 1.000] over the 9 items that state expected numbers.
+**Shows:** the trained corrector produces **no measurable downstream benefit** on
+this corpus. The raw-text value falls inside the corrected arm's 95% CI on
+*every* metric, so none of these differences is distinguishable from zero at
+n=60. The directional tendency is mildly negative on answer quality and mildly
+positive on self-graded faithfulness.
 
-**Finding 1 — abstention separates the two classes completely.** All 4
-unanswerable questions were declined and all 15 answerable ones were answered.
-Note *how* the four were declined: two by the pre-generation similarity gate
-(`weak_retrieval`, ~3 s, no LLM call) and two by the model itself
-(`model_abstained`, ~25 s). The two the gate caught are the plainly
-out-of-corpus ones; the two it missed are the adversarial entries deliberately
-written to sit close to the corpus — a threshold for Reykjavik, and one for
-Chennai in 2031. **The cheap similarity gate does not catch topically-adjacent
-questions; grounded generation does.** That is a defensible division of labour
-and worth stating as such, rather than claiming the gate handles everything.
+**What this does and does not license.**
+- Supported: "correction did not improve end-to-end answer quality here."
+- **Not** supported: "correction makes answers worse." No delta clears its CI.
+- **Not** supported: any claim about correction *accuracy*. That needs CER
+  against hand transcriptions, which is `NOT_AVAILABLE` (§9).
 
-**Finding 2 — verification changed nothing measurable.** All three arms score
-identically. Citation precision is 1.000, meaning verification found no
-unsupported claim to strip, so `no_verify` had nothing to differ on. On this
-gold set verification is neither helping nor hurting.
-
-The honest reading: this shows verification is **not costly**, not that it is
-unnecessary. Demonstrating its value needs questions where the model actually
-produces an unsupported claim, and the 15 answerable entries here did not
-provoke one. A larger or adversarially-written gold set is the way to test it.
-
-**Finding 3 — two bugs found by reading these numbers, not the code.** Both are
-worth reporting as method, because in each case an ablation arm behaving
-impossibly is what exposed them.
-
-*The first:* the initial sweep abstained on 7 of 15 answerable questions. The
-per-item `abstain_reason` column showed all 7 as `schema_invalid`, and the logs
-showed 34 of 42 schema failures were the question-echo guard — `llama3.2:3b`
-put the question in the `claims` field, was rejected, repeated the mistake on
-retry, and a sound answer was discarded. The guard was right to reject (a
-question-shaped claim shares most of its content words with the evidence that
-answers it, so overlap checks pass and citation precision inflates); the remedy
-was wrong. Repairing rather than rejecting moved false abstention 0.467 → 0.067,
-numeric match 0.407 → 0.741, faithfulness 0.625 → 0.786.
-
-*The second:* after that fix, `no_verify` scored **higher** than `baseline` on
-numeric match (0.852 vs 0.741) — verification should never make answers worse.
-Tracing the one failing claim showed `missing_numbers=['37']` against a page
-that visibly contains 37. The cause was in the document, not the model:
-PyMuPDF extracts `37°C` as `370 C`, the degree sign dropping and its digits
-merging with the number. The same Surat page yields 370, 520, 410, 510, 330,
-400, 270, 320 and 430 — every temperature on it. Numeric containment was
-therefore failing on temperature values corpus-wide, which is exactly the
-content this system exists to answer about. Recovering the reading on the
-evidence side only, and narrowly, restored baseline to 0.852 / 1.000 / 0.000.
-
-**Why this belongs in the paper.** A document-encoding artifact silently
-defeated a correctness check, and it was discoverable only because an ablation
-arm scored better than the baseline in a way that made no sense. Per-item
-abstention reasons and per-claim verdicts are what made both diagnosable; a
-single aggregate rate would have hidden them.
-
-`results/figures/abstention_rates.png`, `results/figures/answer_quality.png`.
+**Why the effect is small despite large text changes.** The two indexes return
+different top-5 pages on 25/60 questions and different top-5 evidence text on
+37/60 — the corpora genuinely differ. But the cross-encoder absorbs it: across
+two different corrected indexes, BM25 top-scores moved on 60/60 questions while
+the reranked arm changed rank on **0/60**. The reranker is robust to the
+corrector's edits, which is itself a finding.
 
 ---
 
-## 5. Latency
+## 5. Ablation 5 — verification and abstention
 
-Measured on a clean machine with nothing else running. An earlier run had the
-test suite executing concurrently and reported 3,290 ms where the clean figure
-is 1,481 ms; those numbers were discarded rather than published with a caveat.
+| Arm | numeric | fuzzy | content recall | citation precision | false abst. | true abst. |
+| --- | --- | --- | --- | --- | --- | --- |
+| baseline (verify on, strip) | 0.601 | 0.468 | 0.553 | 0.979 | 0.064 | 0.769 |
+| no verification | **0.630** | **0.489** | **0.574** | not computed | **0.043** | 0.769 |
+| strict (abstain not strip) | 0.601 | 0.468 | 0.553 | 0.979 | 0.064 | 0.769 |
 
-**Retrieval, per arm (p50 / p95, ms):**
+**Shows a real trade-off:** verification *costs* answer quality (numeric 0.630 →
+0.601) and adds one false abstention (3 vs 2 of 47), in exchange for enforcing
+the citation contract. Both deltas are inside their CIs.
 
-| Arm | p50 | p95 |
+**`verify_strict_abstain` is degenerate on this data, and provably so.** Strip
+and abstain can only diverge on an answer holding *both* a supported and an
+unsupported claim. That state occurred **0 / 60 times**: `llama3.2:3b` emitted a
+single claim on 41 of 46 answers, and stripping the only claim leaves 0 supported
+claims, below `min_supported_claims: 1`, which abstains anyway. The two arms
+differ only in the logged label (`abstained_after_stripping` vs `abstained`).
+
+Report the mechanism, not the null. The arm would separate only on multi-claim
+answers, which this model rarely produces.
+
+**Citation contract holds:** 46 answered items, **0** with zero citations.
+
+Figure: `results/figures/abstention_rates.png`, `results/figures/answer_quality.png`.
+
+---
+
+## 6. Citation page precision needs a denominator
+
+Raw value is **0.501**. Reported bare it reads as "half the citations are wrong."
+It is not.
+
+| n_citations | items | mean page precision |
 | --- | --- | --- |
-| BM25 only | 33 | 38 |
-| dense only | 46 | 946 |
-| hybrid, no rerank | 49 | 54 |
-| hybrid + rerank | 1,481 | 2,316 |
+| 1 | 12 | **0.833** |
+| 2 | 16 | 0.406 |
+| 3+ | 16 | 0.14–0.42 |
 
-**Full pipeline, per stage (baseline arm, ms):**
+35 of 47 answerable gold items list **exactly one** accepted page; the model
+cites a median of **two**. An answer citing two chunks is capped at 0.5 even when
+both citations are correct.
 
-| Stage | p50 | p95 |
+| | value |
+| --- | --- |
+| mean *achievable* page precision given gold list sizes | 0.620 |
+| mean observed | 0.501 |
+| **fraction of achievable attained** | **0.803** |
+
+**Shows:** the shortfall is part structural cap, part genuine over-citation — 22
+items cited extra pages *despite the gold page already ranking first*. Report
+0.501 against its 0.620 ceiling, or report page precision at one citation
+(0.833). Never report 0.501 alone.
+
+---
+
+## 7. Latency (baseline, per question)
+
+| Stage | median ms | p95 ms |
 | --- | --- | --- |
-| retrieve | 1,600 | 1,924 |
-| generate | 25,460 | 29,986 |
-| verify | **1** | **2** |
-| **total** | **26,925** | **31,560** |
+| retrieve (incl. rerank) | 1,590 | 1,642 |
+| generate | 28,604 | 34,321 |
+| verify | **0.9** | 3.1 |
+| **total** | **30,042** | 35,855 |
 
-**Finding 1 — verification is free.** 1 ms against a 26,925 ms total: four
-orders of magnitude below generation. The case for keeping the verification
-stage is therefore not a cost-benefit trade at all. Whatever it buys, it buys
-for nothing.
+**Shows:** generation is 95% of wall clock. Verification is free — 0.9 ms
+median, five orders of magnitude below generation — so the safety machinery
+costs nothing measurable. Reranking is 5% of total but 32× the un-reranked
+retrieval cost (§2); it is cheap only relative to the LLM.
 
-**Finding 2 — generation dominates completely**, at 95% of wall clock. This is
-what justifies running Ablations 1, 3 and 4 with no LLM call: those arms finish
-in seconds rather than the ~12 minutes a generation arm takes, and the full
-sweep lands in ~36 minutes instead of hours.
-
-**Finding 3 — reranking is the only meaningful retrieval cost**, 1,481 ms
-against 33–49 ms for every other configuration. Against a 25 s generation step
-it disappears; in a retrieval-only deployment it would be the dominant cost, and
-the R@1 gain of +0.13 would have to justify it.
-
-**Two engineering faults found while measuring latency**, both of which would
-have corrupted this table:
-
-1. The query embedder was rebuilt from disk on every call. Retrieval measured
-   5,240 ms; memoising it gives 16 ms without reranking. The table would have
-   been reporting model loading rather than retrieval.
-2. FAISS and PyTorch each bundle their own OpenMP runtime and the process aborts
-   when the second initialises. Measured on this machine, it survives only at
-   `OMP_NUM_THREADS=1`. The failure is import-order dependent and therefore
-   intermittent — the worst kind for a long sweep.
-
-**Reproducibility note.** This run's quality metrics are identical to the
-previous one to three decimal places (numeric 0.852, citation precision 1.000,
-faithfulness 0.800, abstention 1.000/0.000) despite different machine load,
-which is the fixed seeds and temperature 0 behaving as intended. Only latency
-moved.
-
-`results/figures/latency_breakdown.png`.
+Figure: `results/figures/latency_breakdown.png`.
 
 ---
 
-## 6. OCR error rate — NOT AVAILABLE
+## 8. The trained component: gate and guard, both corpus-derived
 
-`results/ocr_metrics.json` reads `NOT_AVAILABLE`, and the corresponding figure
-renders an explicit "NOT AVAILABLE" panel rather than plotting a zero.
+`scripts/calibrate_correction_gate.py` sweeps 36 gates over the stored
+raw/corrected pairs with **no model calls**. Output:
+`results/correction_gate_calibration.csv`.
 
-**Why there is no number.** CER and WER require the 20 hand-transcribed pages in
-`eval/ocr_gold/`, which do not exist yet. The synthetic held-out set is
-deliberately not substituted: a corrector trained on `noise_generator.py` and
-scored against the same generator measures whether it can invert one Python
-function, not whether it repairs Tesseract.
+| gate | lines kept | severe shrink (>30% chars lost) | emptied |
+| --- | --- | --- | --- |
+| none (conf<90 only) | 100% | 5.5% | 96 |
+| conf ≥ 60 | 37% | 3.3% | 35 |
+| **len ≥ 10** | **77%** | **1.0%** | **0** |
+| len ≥ 15 (chosen) | 68% | 0.5% | 0 |
+| conf ≥ 40, len ≥ 25 | 30% | 0.2% | 0 |
 
-**What exists instead.** `scripts/pick_ocr_gold.py` has selected the 20 pages,
-stratified across confidence bands (4 very low / 6 low / 6 medium / 4 high,
-spanning 12 documents) and rendered them for transcription. Worst-first
-selection would have measured only uncorrectable chart axes; random selection
-would have drawn mostly from the clean mode.
+**Shows — and this is a reportable finding in its own right: OCR confidence does
+not predict whether a neural corrector damages a line; input length does.** A
+confidence floor of 60 costs 63% of coverage to halve severe shrink; a length
+floor of 10 costs 23% to cut it 5.5× and eliminate every emptied line.
+`apply_above_conf` is retained but set to 0 and documented as
+measured-unnecessary.
 
-**Consequence for the paper.** Ablation 2 (raw vs corrected text) is also
-`SKIPPED`, because with no trained corrector the two texts are identical and the
-comparison is vacuous. Both rows are recorded as skipped with their reason. This
-is the honest state: the trained component is built, tested and integrated, but
-its effect on real OCR is unmeasured.
+**Second failure mode — repetition collapse.** With a flat `max_new_tokens: 192`,
+greedy decoding on a byte-level model ran to the ceiling emitting one token:
+
+| raw | corrected |
+| --- | --- |
+| `\|___ 35] KERALA AND MAHE` | 192 underscores |
+| `e Tow sia szcNveleil` | `Towards Northeast Northeast Northeast…` |
+
+Longest repeat-run in real raw OCR here is 28 characters; corrected output
+reached 192 — exactly the ceiling. Fixed at source (decoder budgeted by its
+input length) plus an `is_degenerate` fallback to raw text. Retrospectively the
+guard reverts 73 of 2,930 corrections (2.5%), cuts sub-0.5-similarity
+corrections from 69 to 31, and leaves median similarity unchanged at 0.92 —
+damage removed, repairs untouched.
+
+Correction pass under the final gate: 8,181 OCR lines seen, 2,930 sent, 2,272
+changed (77.5%), 1,388 skipped by the gate, 38 over-width; 7.8 lines/s, 377 s.
 
 ---
 
-## 7. Ablation 6 — LLM backend: SKIPPED
+## 9. Deliberately not measured
 
-`SKIPPED: no GROQ_API_KEY`. No number is imputed from the local arm.
+Three things report `NOT_AVAILABLE` rather than a number.
 
-**Why it is worth running.** Every generation-side weakness measured so far is
-plausibly model-capability-bound: the schema failures, the question echoing, and
-the faithfulness self-grading problem all involve a 3B model. Adding the key and
-re-running fills this row *and* gives an independent judge for the faithfulness
-column, which is currently self-graded.
+- **CER/WER** — needs the 20 hand transcriptions in `eval/ocr_gold/`; pages are
+  already selected and rendered. **This is the only measurement that can settle
+  whether the corrector is accurate**, as opposed to §4's finding that it does
+  not help downstream. Without it, §4 is the whole of the corrector's evaluation.
+- **Ablation 6 (Groq)** — no `GROQ_API_KEY`. Logged `SKIPPED`, never imputed.
+- **An independent faithfulness judge** — same key. Currently
+  `judge_self_graded=True`.
+
+Also stale, not wrong: `results/preprocessing_ablation.csv` (Ablation 1) is from
+an earlier run and has not been regenerated since the Hough fix.
 
 ---
 
-## Open threats to validity
+## 10. Methodological note — four defects found by reading results, not code
 
-1. **Gold set size.** 19 questions, 15 answerable. Most ablation differences are
-   inside their bootstrap intervals.
-2. **Self-graded faithfulness.** Judge and generator are the same model by
-   default. Recorded in every row; fixed by supplying a Groq key.
-3. **No real OCR ground truth yet.** Sections 6 and Ablation 2 are unmeasured.
-4. **Corpus skew.** 17 of 34 documents are IMD bulletins; municipal advisories
-   are 4. Retrieval results are weighted toward IMD phrasing.
-5. **Only 2 fully-scanned documents.** Per-page routing still yields 288 OCR
-   pages, but document-level scanned/born-digital claims rest on a very small
-   sample.
-6. **The confidence-gate null result is untested rather than disproven.** The
-   gold set contains almost no questions whose only evidence is low-confidence.
+Worth a paragraph in the paper, because each produced *plausible* numbers.
+
+1. **Ablation 2 measured nothing.** `run_all` loaded one index at startup and
+   passed it to every arm, so the arm that was supposed to index raw text
+   queried the corrected index and reproduced the baseline to three decimals
+   under a different config hash. Detected by noticing ten metrics matching
+   exactly, not by reading the code.
+2. **The first fix was incomplete and the guard confirmed it.** Giving the arm
+   its own `paths.index` and asserting the *path* differed passed — the path did
+   differ — while the loaded data did not. A config check cannot catch this;
+   the guard now asserts identity of the loaded index object.
+3. **The corrector was deleting content** (§8), found by inspecting the
+   most-changed lines rather than aggregate change rate.
+4. **An analysis of my own was invalid** — comparing chunks by `row_id` across
+   two indexes with different chunk counts (1,052 vs 1,056) diffed misaligned
+   passages and produced a confident "61% of chunks rewritten, median similarity
+   0.024." At the line level, the correct unit, median similarity is 0.919.
+
+**Transferable lesson:** in an ablation harness, identical numbers across arms
+that differ in configuration are a defect signature, not a null result. Assert
+on the data the arm actually consumed, never on the configuration it declared.
+
+A second lesson from §2 and §4: the 19-question gold set produced **two**
+conclusions that did not survive expansion to 60 — that BM25 beat hybrid fusion,
+and a numeric-match figure of 0.741 (n=9 numeric questions) that is 0.601 at
+n=23. Neither was a bug; both were small-n noise reported with too much
+confidence.

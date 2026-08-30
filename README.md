@@ -22,7 +22,7 @@ to answer when the evidence behind an answer is too weak or too damaged.
 | | |
 | --- | --- |
 | Corpus | 34 documents, 875 pages, 288 (33%) routed to OCR |
-| Index | 1,056 chunks, FAISS + BM25 + SQLite |
+| Index | 1,053 chunks, FAISS + BM25 + SQLite |
 | OCR records | 206,398 words with confidence and bounding boxes |
 | Backends | Ollama `llama3.2:3b` (default), Groq (optional) |
 | Runs on | Apple Silicon, CPU/MPS, no CUDA |
@@ -243,8 +243,18 @@ python scripts/export_training_data.py   # writes train/data/
 unzip ~/Downloads/ocr_corrector.zip -d models/
 ```
 
-If the corrector turns out to hurt performance, that result is reported as it
-stands. A negative result with analysis is a valid finding.
+The corrector's downstream effect is measured and **negative-to-neutral**: on
+the 60-question set the raw-text arm's value falls inside the corrected arm's
+95% confidence interval on every metric, so no difference is distinguishable
+from zero. That result is reported as it stands — see `results/RESULTS_OUTLINE.md` §4.
+
+Two of its failure modes are contained rather than ignored. Lines shorter than
+`correct.min_chars` are never sent, because the corpus grid in
+`results/correction_gate_calibration.csv` shows **length, not confidence**,
+predicts whether the model damages a line. And a correction that degenerated
+into a repetition loop — greedy byte-level decoding emitting one token to the
+length ceiling, turning `|___ 35] KERALA AND MAHE` into 192 underscores — is
+discarded in favour of the raw line.
 
 ---
 
@@ -270,9 +280,11 @@ Three things report `NOT_AVAILABLE` rather than a number:
 - **CER/WER** until `eval/ocr_gold/` contains hand-transcribed pages. The
   synthetic held-out set is development signal only — a corrector scored against
   the noise generator that trained it measures whether it can invert one Python
-  function.
-- **Ablation 2** (raw vs corrected text) until the corrector is trained.
-- **Ablation 6** (Groq) without `GROQ_API_KEY`.
+  function. This is the only measurement that can establish whether the
+  corrector is *accurate*; Ablation 2 below establishes only that it does not
+  change downstream answers.
+- **Ablation 6** (Groq) without `GROQ_API_KEY`, and with it the independent
+  faithfulness judge — `judge_self_graded` is currently `true`.
 
 To produce the OCR ground truth:
 
