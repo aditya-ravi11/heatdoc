@@ -1,9 +1,9 @@
 arm,note,pages,failed_pages,mean_conf,median_conf,mean_words_per_page,total_words,median_ms_per_page,deskew,deskew_method,denoise,threshold,preprocess_enabled,config_hash,cer_mean,wer_mean,cer_pages,ground_truth,wall_clock_s,git_commit,seed
-full_preprocessing,all steps enabled (baseline),16,0,73.28,79.29,368.8,5901,3640.3,True,projection_profile,True,True,True,ae10d75d2340,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,60.0,34bce67-dirty,42
-no_preprocess,raw raster straight to Tesseract,16,0,81.58,85.61,216.8,3468,1508.0,True,projection_profile,True,True,False,5c670f08c987,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,25.5,34bce67-dirty,42
-no_deskew,everything except page straightening,16,0,73.03,79.29,369.7,5915,3590.7,False,projection_profile,True,True,True,adf6a8d8db76,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,59.1,34bce67-dirty,42
-deskew_only,straightening alone,16,0,81.79,86.4,216.5,3464,1571.2,True,projection_profile,False,False,True,020d78b7eb25,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,26.4,34bce67-dirty,42
-no_denoise,everything except denoising,16,0,72.04,79.03,374.1,5985,2248.3,True,projection_profile,False,True,True,db9e2936a58d,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,38.6,34bce67-dirty,42
-no_threshold,everything except binarisation,16,0,81.74,86.79,224.1,3585,2834.6,True,projection_profile,True,False,True,1da4a09a3b48,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,47.7,34bce67-dirty,42
-deskew_hough,Hough skew estimator,16,0,73.03,79.29,369.7,5915,3630.6,True,hough,True,True,True,7de7c7658cd7,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,59.2,34bce67-dirty,42
-deskew_min_area_rect,minAreaRect skew estimator,16,0,72.68,79.26,371.9,5951,3727.6,True,min_area_rect,True,True,True,25e56ca7a8b9,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,61.2,34bce67-dirty,42
+full_preprocessing,all steps enabled (baseline),16,0,73.28,79.29,368.8,5901,3755.1,True,projection_profile,True,True,True,40210671ace6,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,60.7,70fbf12,42
+no_preprocess,raw raster straight to Tesseract,16,0,81.58,85.61,216.8,3468,1514.5,True,projection_profile,True,True,False,4b0a7fb9b4a1,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,25.5,70fbf12,42
+no_deskew,everything except page straightening,16,0,73.03,79.29,369.7,5915,3535.6,False,projection_profile,True,True,True,828e15b2bc92,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,58.6,70fbf12,42
+deskew_only,straightening alone,16,0,81.79,86.4,216.5,3464,1567.9,True,projection_profile,False,False,True,f8e736c08d17,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,26.5,70fbf12,42
+no_denoise,everything except denoising,16,0,72.04,79.03,374.1,5985,2262.1,True,projection_profile,False,True,True,a687a14aa659,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,39.0,70fbf12,42
+no_threshold,everything except binarisation,16,0,81.74,86.79,224.1,3585,2876.8,True,projection_profile,True,False,True,a703f8522206,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,48.0,70fbf12,42
+deskew_hough,Hough skew estimator,16,0,73.03,79.29,369.7,5915,3775.1,True,hough,True,True,True,7a418846c061,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,60.5,70fbf12,42
+deskew_min_area_rect,minAreaRect skew estimator,16,0,72.68,79.26,371.9,5951,3707.6,True,min_area_rect,True,True,True,a77ea0b72fe2,,,0,NOT_AVAILABLE: no hand transcriptions in eval/ocr_gold/,60.4,70fbf12,42

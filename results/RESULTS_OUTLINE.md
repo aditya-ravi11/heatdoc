@@ -53,6 +53,60 @@ Figure: `results/figures/corpus_routing.png`. Calibration: `results/routing_cali
 
 ---
 
+## 1b. Ablation 1 — image preprocessing (16 sampled OCR pages, 8 arms)
+
+Run separately from `eval.run_all`: each arm re-OCRs the pages, so it cannot
+share the harness. `results/preprocessing_ablation.csv`.
+
+| Arm | mean conf | words/page | CER |
+| --- | --- | --- | --- |
+| full preprocessing | 73.28 | **368.8** | n/a |
+| no preprocessing | 81.58 | 216.8 | n/a |
+| no deskew | 73.03 | 369.7 | n/a |
+| deskew only | 81.79 | 216.5 | n/a |
+| no denoise | 72.04 | **374.1** | n/a |
+| no threshold | 81.74 | 224.1 | n/a |
+| deskew (Hough) | 73.03 | 369.7 | n/a |
+| deskew (minAreaRect) | 72.68 | 371.9 | n/a |
+
+**Shows: binarisation is the whole of the preprocessing effect, and the
+confidence/yield trade-off runs the opposite way to the usual warning.** The
+arms *with* thresholding read ~152 more words per page (+70%, 217 → 369) at 8.5
+fewer confidence points. Every arm that drops thresholding collapses to the
+same ~217 words and ~81.6 confidence.
+
+The standard caution is that a configuration can raise confidence by erasing
+faint characters. Here the *higher*-confidence arms are the ones reading less,
+so the caution applies to the no-threshold arms. **Whether the extra 152
+words/page are recovered text or noise cannot be settled without CER** (§9).
+Report the trade-off; do not rank these arms.
+
+**Deskew does nothing measurable on this corpus, for two separate reasons.**
+
+Measured skew over the 16 sampled pages:
+
+| estimator | pages with \|angle\| > 0.01° | mean \|angle\| | max \|angle\| |
+| --- | --- | --- | --- |
+| projection profile (default) | 16/16 | 0.053° | 0.100° |
+| Hough | **0/16** | 0.000° | 0.000° |
+| minAreaRect | 8/16 | 0.341° | 1.255° |
+
+- The pages are barely skewed. The default estimator reports 0.05°, one fine
+  grid step, which is a sub-pixel rotation. `no_deskew` differs from full
+  preprocessing by −0.25 confidence and +0.9 words/page.
+- **Hough returns exactly 0.000 on every page, and the mechanism is diagnostic,
+  not a null.** With `minLineLength = width/6 = 413 px`, the only segments long
+  enough to qualify are table rules and page borders, which are axis-aligned:
+  53/61, 760/762 and 207/207 near-horizontal segments measured exactly 0.000° on
+  three inspected pages. Text baselines, which carry the skew signal, are far
+  shorter and are excluded. `deskew_hough` is therefore *identical* to
+  `no_deskew` by construction on this corpus.
+
+This is what the weaker estimators were retained to quantify: Hough is not
+merely worse here, it is inapplicable, and the reason is measurable.
+
+---
+
 ## 2. Ablation 3 — retrieval (no LLM in any arm)
 
 | Arm | R@1 | R@5 | R@10 | MRR | median ms |
@@ -262,8 +316,9 @@ Three things report `NOT_AVAILABLE` rather than a number.
 - **An independent faithfulness judge** — same key. Currently
   `judge_self_graded=True`.
 
-Also stale, not wrong: `results/preprocessing_ablation.csv` (Ablation 1) is from
-an earlier run and has not been regenerated since the Hough fix.
+Ablation 1 (§1b) reports CER as `n/a` for the same reason: none of the 16
+sampled pages carries a transcription, so its confidence and word-yield columns
+are proxies and are labelled as such in the CSV.
 
 ---
 
