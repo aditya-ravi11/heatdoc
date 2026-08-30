@@ -404,8 +404,23 @@ def main(argv: list[str] | None = None) -> int:
         by_type[g.type] = by_type.get(g.type, 0) + 1
     print(f"by type: {by_type}")
 
+    # Keyed by resolved index directory, not by arm: nine of the ten arms share
+    # the default index and reloading it per arm would cost minutes for nothing.
+    # But an arm that overrides paths.index MUST get its own, which is the whole
+    # of Ablation 2 -- chunk.use_corrected_text is consumed by the chunker at
+    # build time, so an arm handed the default index silently re-runs the
+    # baseline. Loading once and passing the object to every arm is what made
+    # that failure invisible: the config hash differed while the data did not.
+    _indexes: dict[Path, Any] = {}
+
+    def index_for(cfg: Config) -> Any:
+        path = cfg.path("paths.index")
+        if path not in _indexes:
+            _indexes[path] = load_index(cfg)
+        return _indexes[path]
+
     try:
-        index = load_index(base_cfg)
+        index = index_for(base_cfg)
     except (FileNotFoundError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -433,10 +448,24 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[{arm.name}] {arm.note} ({'retrieval only' if not arm.needs_generation else 'generation'})")
         reset_timings()
         started = time.perf_counter()
+        arm_index = index_for(cfg)
+        # Check the DATA, not the config. The first version of this guard
+        # compared paths.index against the default and passed -- the overlay
+        # did change the path -- while run_all went on handing every arm one
+        # index object loaded from the base config. The config hash differed,
+        # the numbers were byte-identical, and the arm looked like a null
+        # result. Only an identity check on the loaded index catches that.
+        if arm.name == "raw_ocr_text" and arm_index is index:
+            raise RuntimeError(
+                "raw_ocr_text was handed the default index; Ablation 2 would "
+                "report the baseline under a different config hash")
+        if arm_index is not index:
+            print(f"    using its own index at {cfg.path('paths.index')} "
+                  f"({len(arm_index)} chunks)")
         if arm.needs_generation:
-            rows = evaluate_generation(arm, cfg, gold, index, judge=not args.no_judge)
+            rows = evaluate_generation(arm, cfg, gold, arm_index, judge=not args.no_judge)
         else:
-            rows = evaluate_retrieval(arm, cfg, gold, index)
+            rows = evaluate_retrieval(arm, cfg, gold, arm_index)
         elapsed = time.perf_counter() - started
         per_item.extend(rows)
         summary = aggregate(arm, rows, cfg)

@@ -1,12 +1,12 @@
 {
   "chunk_config_hash": "de68f1dd808b",
   "chunk_count": 1056,
-  "config_hash": "e4d0be7d373b",
+  "config_hash": "aa97e9f06fa1",
   "config_sources": "/Users/aditya/Downloads/genai IA1/heatdoc/configs/default.yaml;/Users/aditya/Downloads/genai IA1/heatdoc/configs/ablations/raw_ocr_text.yaml",
   "embedding_dim": 384,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "faiss_index_type": "flat_ip",
   "fingerprint": "82347a78f26e56cbd4d88cf5df8af9850a4c5936ab137bc419972da6716763aa",
-  "git_commit": "6f7c65bba50d999f68fa8774bb24e306454aad99-dirty",
+  "git_commit": "87ba9705169bdc026ac50518fec3c55daec69972-dirty",
   "seed": 42
 }
